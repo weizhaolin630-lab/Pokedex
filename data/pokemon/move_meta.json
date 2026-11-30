@@ -1,0 +1,5408 @@
+{
+  "拍击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "physical"
+  },
+  "空手劈": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 50,
+    "category": "physical"
+  },
+  "连环巴掌": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 15,
+    "category": "physical"
+  },
+  "连续拳": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 18,
+    "category": "physical"
+  },
+  "百万吨重拳": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 80,
+    "category": "physical"
+  },
+  "聚宝功": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "physical"
+  },
+  "火焰拳": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 75,
+    "category": "physical"
+  },
+  "冰冻拳": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 75,
+    "category": "physical"
+  },
+  "雷电拳": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 75,
+    "category": "physical"
+  },
+  "抓": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "physical"
+  },
+  "夹住": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 55,
+    "category": "physical"
+  },
+  "断头钳": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "旋风刀": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 80,
+    "category": "special"
+  },
+  "剑舞": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "居合斩": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 50,
+    "category": "physical"
+  },
+  "起风": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 40,
+    "category": "special"
+  },
+  "翅膀攻击": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 60,
+    "category": "physical"
+  },
+  "吹飞": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "飞翔": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 90,
+    "category": "physical"
+  },
+  "绑紧": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 15,
+    "category": "physical"
+  },
+  "摔打": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 80,
+    "category": "physical"
+  },
+  "藤鞭": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 45,
+    "category": "physical"
+  },
+  "踩踏": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 65,
+    "category": "physical"
+  },
+  "二连踢": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 30,
+    "category": "physical"
+  },
+  "百万吨重踢": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 120,
+    "category": "physical"
+  },
+  "飞踢": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 100,
+    "category": "physical"
+  },
+  "回旋踢": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 60,
+    "category": "physical"
+  },
+  "泼沙": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 0,
+    "category": "status"
+  },
+  "头锤": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 70,
+    "category": "physical"
+  },
+  "角撞": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 65,
+    "category": "physical"
+  },
+  "乱击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 15,
+    "category": "physical"
+  },
+  "角钻": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "撞击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "physical"
+  },
+  "泰山压顶": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 85,
+    "category": "physical"
+  },
+  "紧束": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 15,
+    "category": "physical"
+  },
+  "猛撞": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 90,
+    "category": "physical"
+  },
+  "大闹一番": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 120,
+    "category": "physical"
+  },
+  "舍身冲撞": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 120,
+    "category": "physical"
+  },
+  "摇尾巴": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "毒针": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 15,
+    "category": "physical"
+  },
+  "双针": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 25,
+    "category": "physical"
+  },
+  "飞弹针": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 25,
+    "category": "physical"
+  },
+  "瞪眼": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "咬住": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 60,
+    "category": "physical"
+  },
+  "叫声": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "吼叫": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "唱歌": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "超音波": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "音爆": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "special"
+  },
+  "定身法": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "溶解液": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 40,
+    "category": "special"
+  },
+  "火花": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 40,
+    "category": "special"
+  },
+  "喷射火焰": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 90,
+    "category": "special"
+  },
+  "白雾": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 0,
+    "category": "status"
+  },
+  "水枪": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 40,
+    "category": "special"
+  },
+  "水炮": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 110,
+    "category": "special"
+  },
+  "冲浪": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 90,
+    "category": "special"
+  },
+  "冰冻光束": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 90,
+    "category": "special"
+  },
+  "暴风雪": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 110,
+    "category": "special"
+  },
+  "幻象光线": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 65,
+    "category": "special"
+  },
+  "泡沫光线": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 65,
+    "category": "special"
+  },
+  "极光束": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 65,
+    "category": "special"
+  },
+  "破坏光线": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 150,
+    "category": "special"
+  },
+  "啄": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 35,
+    "category": "physical"
+  },
+  "啄钻": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 80,
+    "category": "physical"
+  },
+  "地狱翻滚": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 80,
+    "category": "physical"
+  },
+  "踢倒": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "physical"
+  },
+  "双倍奉还": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "physical"
+  },
+  "地球上投": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "physical"
+  },
+  "怪力": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 80,
+    "category": "physical"
+  },
+  "吸取": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 20,
+    "category": "special"
+  },
+  "超级吸取": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 40,
+    "category": "special"
+  },
+  "寄生种子": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "生长": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "飞叶快刀": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 55,
+    "category": "physical"
+  },
+  "日光束": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 120,
+    "category": "special"
+  },
+  "毒粉": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "麻痹粉": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "催眠粉": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "花瓣舞": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 120,
+    "category": "special"
+  },
+  "吐丝": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "龙之怒": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 0,
+    "category": "special"
+  },
+  "火焰旋涡": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 35,
+    "category": "special"
+  },
+  "电击": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 40,
+    "category": "special"
+  },
+  "十万伏特": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 90,
+    "category": "special"
+  },
+  "电磁波": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "status"
+  },
+  "打雷": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 110,
+    "category": "special"
+  },
+  "落石": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 50,
+    "category": "physical"
+  },
+  "地震": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 100,
+    "category": "physical"
+  },
+  "地裂": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 0,
+    "category": "physical"
+  },
+  "挖洞": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 80,
+    "category": "physical"
+  },
+  "剧毒": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "念力": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 50,
+    "category": "special"
+  },
+  "精神强念": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 90,
+    "category": "special"
+  },
+  "催眠术": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "瑜伽姿势": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "高速移动": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "电光一闪": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "physical"
+  },
+  "愤怒": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 20,
+    "category": "physical"
+  },
+  "瞬间移动": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "黑夜魔影": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "special"
+  },
+  "模仿": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "刺耳声": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "影子分身": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "自我再生": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "变硬": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "变小": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "烟幕": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "奇异之光": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "status"
+  },
+  "缩入壳中": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 0,
+    "category": "status"
+  },
+  "变圆": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "屏障": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "光墙": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "黑雾": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 0,
+    "category": "status"
+  },
+  "反射壁": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "聚气": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "忍耐": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "挥指": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "鹦鹉学舌": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 0,
+    "category": "status"
+  },
+  "自爆": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 200,
+    "category": "physical"
+  },
+  "炸蛋": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 100,
+    "category": "physical"
+  },
+  "舌舔": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 30,
+    "category": "physical"
+  },
+  "浊雾": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 30,
+    "category": "special"
+  },
+  "污泥攻击": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 65,
+    "category": "special"
+  },
+  "骨棒": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 65,
+    "category": "physical"
+  },
+  "大字爆炎": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 110,
+    "category": "special"
+  },
+  "攀瀑": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 80,
+    "category": "physical"
+  },
+  "贝壳夹击": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 35,
+    "category": "physical"
+  },
+  "高速星星": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 60,
+    "category": "special"
+  },
+  "火箭头锤": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 130,
+    "category": "physical"
+  },
+  "尖刺加农炮": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 20,
+    "category": "physical"
+  },
+  "缠绕": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 10,
+    "category": "physical"
+  },
+  "瞬间失忆": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "折弯汤匙": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "生蛋": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "飞膝踢": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 130,
+    "category": "physical"
+  },
+  "大蛇瞪眼": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "食梦": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 100,
+    "category": "special"
+  },
+  "毒瓦斯": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "投球": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 15,
+    "category": "physical"
+  },
+  "吸血": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 80,
+    "category": "physical"
+  },
+  "恶魔之吻": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "神鸟猛击": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 140,
+    "category": "physical"
+  },
+  "变身": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "泡沫": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 40,
+    "category": "special"
+  },
+  "迷昏拳": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 70,
+    "category": "physical"
+  },
+  "蘑菇孢子": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "闪光": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "精神波": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "special"
+  },
+  "跃起": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "溶化": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "蟹钳锤": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 100,
+    "category": "physical"
+  },
+  "大爆炸": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 250,
+    "category": "physical"
+  },
+  "乱抓": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 18,
+    "category": "physical"
+  },
+  "骨头回力镖": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 50,
+    "category": "physical"
+  },
+  "睡觉": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "岩崩": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 75,
+    "category": "physical"
+  },
+  "必杀门牙": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 80,
+    "category": "physical"
+  },
+  "棱角化": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "纹理": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "三重攻击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 80,
+    "category": "special"
+  },
+  "愤怒门牙": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "劈开": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 70,
+    "category": "physical"
+  },
+  "替身": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "挣扎": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 50,
+    "category": "physical"
+  },
+  "写生": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "三连踢": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 10,
+    "category": "physical"
+  },
+  "小偷": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 60,
+    "category": "physical"
+  },
+  "蛛网": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "心之眼": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "恶梦": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "status"
+  },
+  "火焰轮": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 60,
+    "category": "physical"
+  },
+  "打鼾": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 50,
+    "category": "special"
+  },
+  "诅咒": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "status"
+  },
+  "抓狂": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "纹理２": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "气旋攻击": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 100,
+    "category": "special"
+  },
+  "棉孢子": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "起死回生": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "physical"
+  },
+  "怨恨": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "status"
+  },
+  "细雪": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 40,
+    "category": "special"
+  },
+  "守住": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "音速拳": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 40,
+    "category": "physical"
+  },
+  "鬼面": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "出奇一击": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 60,
+    "category": "physical"
+  },
+  "天使之吻": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "腹鼓": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "污泥炸弹": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 90,
+    "category": "special"
+  },
+  "掷泥": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 20,
+    "category": "special"
+  },
+  "章鱼桶炮": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 65,
+    "category": "special"
+  },
+  "撒菱": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 0,
+    "category": "status"
+  },
+  "电磁炮": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 120,
+    "category": "special"
+  },
+  "识破": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "同命": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "status"
+  },
+  "灭亡之歌": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "冰冻之风": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 55,
+    "category": "special"
+  },
+  "看穿": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "status"
+  },
+  "骨棒乱打": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 25,
+    "category": "physical"
+  },
+  "锁定": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "逆鳞": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 120,
+    "category": "physical"
+  },
+  "沙暴": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 0,
+    "category": "status"
+  },
+  "终极吸取": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 75,
+    "category": "special"
+  },
+  "挺住": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "撒娇": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "滚动": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 30,
+    "category": "physical"
+  },
+  "点到为止": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "physical"
+  },
+  "虚张声势": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "喝牛奶": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "电光": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 65,
+    "category": "physical"
+  },
+  "连斩": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 40,
+    "category": "physical"
+  },
+  "钢翼": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 70,
+    "category": "physical"
+  },
+  "黑色目光": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "迷人": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "梦话": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "治愈铃声": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "报恩": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "礼物": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "迁怒": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "神秘守护": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "分担痛楚": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "神圣之火": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 100,
+    "category": "physical"
+  },
+  "震级": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 0,
+    "category": "physical"
+  },
+  "爆裂拳": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 100,
+    "category": "physical"
+  },
+  "超级角击": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 120,
+    "category": "physical"
+  },
+  "龙息": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 60,
+    "category": "special"
+  },
+  "接棒": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "再来一次": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "追打": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 40,
+    "category": "physical"
+  },
+  "高速旋转": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 50,
+    "category": "physical"
+  },
+  "甜甜香气": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "铁尾": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 100,
+    "category": "physical"
+  },
+  "金属爪": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 50,
+    "category": "physical"
+  },
+  "借力摔": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 70,
+    "category": "physical"
+  },
+  "晨光": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "光合作用": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "月光": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "觉醒力量": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 60,
+    "category": "special"
+  },
+  "十字劈": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 100,
+    "category": "physical"
+  },
+  "龙卷风": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 40,
+    "category": "special"
+  },
+  "求雨": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 0,
+    "category": "status"
+  },
+  "大晴天": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 0,
+    "category": "status"
+  },
+  "咬碎": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 80,
+    "category": "physical"
+  },
+  "镜面反射": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "special"
+  },
+  "自我暗示": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "神速": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 80,
+    "category": "physical"
+  },
+  "原始之力": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 60,
+    "category": "special"
+  },
+  "暗影球": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 80,
+    "category": "special"
+  },
+  "预知未来": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 120,
+    "category": "special"
+  },
+  "碎岩": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 40,
+    "category": "physical"
+  },
+  "潮旋": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 35,
+    "category": "special"
+  },
+  "围攻": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "physical"
+  },
+  "击掌奇袭": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "physical"
+  },
+  "吵闹": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 90,
+    "category": "special"
+  },
+  "蓄力": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "喷出": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "special"
+  },
+  "吞下": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "热风": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 95,
+    "category": "special"
+  },
+  "冰雹": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 0,
+    "category": "status"
+  },
+  "无理取闹": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "吹捧": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "鬼火": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 0,
+    "category": "status"
+  },
+  "临别礼物": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "硬撑": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 70,
+    "category": "physical"
+  },
+  "真气拳": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 150,
+    "category": "physical"
+  },
+  "清醒": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 70,
+    "category": "physical"
+  },
+  "看我嘛": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "自然之力": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "充电": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "status"
+  },
+  "挑衅": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "帮助": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "戏法": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "扮演": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "祈愿": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "借助": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "扎根": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "蛮力": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 120,
+    "category": "physical"
+  },
+  "魔法反射": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "回收利用": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "报复": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 60,
+    "category": "physical"
+  },
+  "劈瓦": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 75,
+    "category": "physical"
+  },
+  "哈欠": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "拍落": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 65,
+    "category": "physical"
+  },
+  "蛮干": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "喷火": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 150,
+    "category": "special"
+  },
+  "特性互换": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "封印": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "焕然一新": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "怨念": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "status"
+  },
+  "抢夺": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "秘密之力": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 70,
+    "category": "physical"
+  },
+  "潜水": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 80,
+    "category": "physical"
+  },
+  "猛推": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 15,
+    "category": "physical"
+  },
+  "保护色": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "萤火": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "洁净光芒": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 95,
+    "category": "special"
+  },
+  "薄雾球": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 95,
+    "category": "special"
+  },
+  "羽毛舞": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 0,
+    "category": "status"
+  },
+  "摇晃舞": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "火焰踢": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 85,
+    "category": "physical"
+  },
+  "玩泥巴": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 0,
+    "category": "status"
+  },
+  "冰球": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 30,
+    "category": "physical"
+  },
+  "尖刺臂": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 60,
+    "category": "physical"
+  },
+  "偷懒": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "巨声": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 90,
+    "category": "special"
+  },
+  "剧毒牙": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 50,
+    "category": "physical"
+  },
+  "撕裂爪": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 75,
+    "category": "physical"
+  },
+  "爆炸烈焰": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 150,
+    "category": "special"
+  },
+  "加农水炮": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 150,
+    "category": "special"
+  },
+  "彗星拳": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 90,
+    "category": "physical"
+  },
+  "惊吓": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 30,
+    "category": "physical"
+  },
+  "气象球": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 50,
+    "category": "special"
+  },
+  "芳香治疗": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "假哭": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "空气利刃": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 60,
+    "category": "special"
+  },
+  "过热": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 130,
+    "category": "special"
+  },
+  "气味侦测": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "岩石封锁": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 60,
+    "category": "physical"
+  },
+  "银色旋风": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 60,
+    "category": "special"
+  },
+  "金属音": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "status"
+  },
+  "草笛": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "挠痒": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "宇宙力量": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "喷水": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 150,
+    "category": "special"
+  },
+  "信号光束": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 75,
+    "category": "special"
+  },
+  "暗影拳": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 60,
+    "category": "physical"
+  },
+  "神通力": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "special"
+  },
+  "冲天拳": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 85,
+    "category": "physical"
+  },
+  "流沙地狱": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 35,
+    "category": "physical"
+  },
+  "绝对零度": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 0,
+    "category": "special"
+  },
+  "浊流": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 90,
+    "category": "special"
+  },
+  "种子机关枪": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 25,
+    "category": "physical"
+  },
+  "燕返": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 60,
+    "category": "physical"
+  },
+  "冰锥": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 25,
+    "category": "physical"
+  },
+  "铁壁": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "status"
+  },
+  "挡路": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "长嚎": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "龙爪": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 80,
+    "category": "physical"
+  },
+  "疯狂植物": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 150,
+    "category": "special"
+  },
+  "健美": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "status"
+  },
+  "弹跳": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 85,
+    "category": "physical"
+  },
+  "泥巴射击": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 55,
+    "category": "special"
+  },
+  "毒尾": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 50,
+    "category": "physical"
+  },
+  "渴望": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 60,
+    "category": "physical"
+  },
+  "伏特攻击": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 120,
+    "category": "physical"
+  },
+  "魔法叶": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 60,
+    "category": "special"
+  },
+  "玩水": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 0,
+    "category": "status"
+  },
+  "冥想": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "叶刃": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 90,
+    "category": "physical"
+  },
+  "龙之舞": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 0,
+    "category": "status"
+  },
+  "岩石爆击": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 25,
+    "category": "physical"
+  },
+  "电击波": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 60,
+    "category": "special"
+  },
+  "水之波动": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 60,
+    "category": "special"
+  },
+  "破灭之愿": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 140,
+    "category": "special"
+  },
+  "精神突进": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 140,
+    "category": "special"
+  },
+  "羽栖": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 0,
+    "category": "status"
+  },
+  "重力": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "奇迹之眼": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "唤醒巴掌": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 70,
+    "category": "physical"
+  },
+  "臂锤": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 100,
+    "category": "physical"
+  },
+  "陀螺球": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "physical"
+  },
+  "治愈之愿": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "盐水": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 65,
+    "category": "special"
+  },
+  "自然之恩": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "佯攻": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 30,
+    "category": "physical"
+  },
+  "啄食": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 60,
+    "category": "physical"
+  },
+  "顺风": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 0,
+    "category": "status"
+  },
+  "点穴": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "金属爆炸": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "physical"
+  },
+  "急速折返": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 70,
+    "category": "physical"
+  },
+  "近身战": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 120,
+    "category": "physical"
+  },
+  "以牙还牙": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 50,
+    "category": "physical"
+  },
+  "恶意追击": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 60,
+    "category": "physical"
+  },
+  "查封": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "投掷": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "physical"
+  },
+  "精神转移": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "王牌": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "special"
+  },
+  "回复封锁": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "绞紧": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "special"
+  },
+  "力量戏法": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "胃液": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "幸运咒语": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "抢先一步": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "仿效": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "力量互换": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "防守互换": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "惩罚": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "physical"
+  },
+  "珍藏": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 140,
+    "category": "physical"
+  },
+  "烦恼种子": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "突袭": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 70,
+    "category": "physical"
+  },
+  "毒菱": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "心灵互换": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "水流环": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 0,
+    "category": "status"
+  },
+  "电磁飘浮": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "status"
+  },
+  "闪焰冲锋": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 120,
+    "category": "physical"
+  },
+  "发劲": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 60,
+    "category": "physical"
+  },
+  "波导弹": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 80,
+    "category": "special"
+  },
+  "岩石打磨": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 0,
+    "category": "status"
+  },
+  "毒击": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 80,
+    "category": "physical"
+  },
+  "恶之波动": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 80,
+    "category": "special"
+  },
+  "暗袭要害": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 70,
+    "category": "physical"
+  },
+  "水流尾": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 90,
+    "category": "physical"
+  },
+  "种子炸弹": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 80,
+    "category": "physical"
+  },
+  "空气斩": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 75,
+    "category": "special"
+  },
+  "十字剪": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 80,
+    "category": "physical"
+  },
+  "虫鸣": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 90,
+    "category": "special"
+  },
+  "龙之波动": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 85,
+    "category": "special"
+  },
+  "龙之俯冲": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 100,
+    "category": "physical"
+  },
+  "力量宝石": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 80,
+    "category": "special"
+  },
+  "吸取拳": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 75,
+    "category": "physical"
+  },
+  "真空波": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 40,
+    "category": "special"
+  },
+  "真气弹": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 120,
+    "category": "special"
+  },
+  "能量球": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 90,
+    "category": "special"
+  },
+  "勇鸟猛攻": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 120,
+    "category": "physical"
+  },
+  "大地之力": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 90,
+    "category": "special"
+  },
+  "掉包": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "终极冲击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 150,
+    "category": "physical"
+  },
+  "诡计": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "子弹拳": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 40,
+    "category": "physical"
+  },
+  "雪崩": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 60,
+    "category": "physical"
+  },
+  "冰砾": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 40,
+    "category": "physical"
+  },
+  "暗影爪": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 70,
+    "category": "physical"
+  },
+  "雷电牙": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 65,
+    "category": "physical"
+  },
+  "冰冻牙": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 65,
+    "category": "physical"
+  },
+  "火焰牙": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 65,
+    "category": "physical"
+  },
+  "影子偷袭": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 40,
+    "category": "physical"
+  },
+  "泥巴炸弹": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 65,
+    "category": "special"
+  },
+  "精神利刃": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 70,
+    "category": "physical"
+  },
+  "意念头锤": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "physical"
+  },
+  "镜光射击": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 65,
+    "category": "special"
+  },
+  "加农光炮": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 80,
+    "category": "special"
+  },
+  "攀岩": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 90,
+    "category": "physical"
+  },
+  "清除浓雾": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 0,
+    "category": "status"
+  },
+  "戏法空间": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "流星群": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 130,
+    "category": "special"
+  },
+  "放电": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 80,
+    "category": "special"
+  },
+  "喷烟": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 80,
+    "category": "special"
+  },
+  "飞叶风暴": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 130,
+    "category": "special"
+  },
+  "强力鞭打": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 120,
+    "category": "physical"
+  },
+  "岩石炮": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 150,
+    "category": "physical"
+  },
+  "十字毒刃": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 70,
+    "category": "physical"
+  },
+  "垃圾射击": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 120,
+    "category": "physical"
+  },
+  "铁头": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 80,
+    "category": "physical"
+  },
+  "磁铁炸弹": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 60,
+    "category": "physical"
+  },
+  "尖石攻击": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 100,
+    "category": "physical"
+  },
+  "诱惑": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "隐形岩": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 0,
+    "category": "status"
+  },
+  "打草结": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "special"
+  },
+  "喋喋不休": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 65,
+    "category": "special"
+  },
+  "制裁光砾": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 100,
+    "category": "special"
+  },
+  "虫咬": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 60,
+    "category": "physical"
+  },
+  "充电光束": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 50,
+    "category": "special"
+  },
+  "木槌": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 120,
+    "category": "physical"
+  },
+  "水流喷射": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 40,
+    "category": "physical"
+  },
+  "攻击指令": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 90,
+    "category": "physical"
+  },
+  "防御指令": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "回复指令": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "双刃头锤": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 150,
+    "category": "physical"
+  },
+  "二连击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 35,
+    "category": "physical"
+  },
+  "时光咆哮": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 150,
+    "category": "special"
+  },
+  "亚空裂斩": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 100,
+    "category": "special"
+  },
+  "新月舞": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "捏碎": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "熔岩风暴": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 100,
+    "category": "special"
+  },
+  "暗黑洞": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "种子闪光": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 120,
+    "category": "special"
+  },
+  "奇异之风": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 60,
+    "category": "special"
+  },
+  "暗影潜袭": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 120,
+    "category": "physical"
+  },
+  "磨爪": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "广域防守": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 0,
+    "category": "status"
+  },
+  "防守平分": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "力量平分": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "奇妙空间": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "精神冲击": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "special"
+  },
+  "毒液冲击": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 65,
+    "category": "special"
+  },
+  "身体轻量化": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "status"
+  },
+  "愤怒粉": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "意念移物": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "魔法空间": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "击落": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 50,
+    "category": "physical"
+  },
+  "山岚摔": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 60,
+    "category": "physical"
+  },
+  "烈焰溅射": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 70,
+    "category": "special"
+  },
+  "污泥波": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 95,
+    "category": "special"
+  },
+  "蝶舞": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "重磅冲撞": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "physical"
+  },
+  "同步干扰": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 120,
+    "category": "special"
+  },
+  "电球": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "special"
+  },
+  "浸水": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 0,
+    "category": "status"
+  },
+  "蓄能焰袭": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 50,
+    "category": "physical"
+  },
+  "盘蜷": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "下盘踢": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 65,
+    "category": "physical"
+  },
+  "酸液炸弹": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 40,
+    "category": "special"
+  },
+  "欺诈": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 95,
+    "category": "physical"
+  },
+  "单纯光束": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "找伙伴": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "您先请": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "轮唱": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 60,
+    "category": "special"
+  },
+  "回声": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "special"
+  },
+  "逐步击破": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 70,
+    "category": "physical"
+  },
+  "清除之烟": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 50,
+    "category": "special"
+  },
+  "辅助力量": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 20,
+    "category": "special"
+  },
+  "快速防守": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "status"
+  },
+  "交换场地": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "热水": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 80,
+    "category": "special"
+  },
+  "破壳": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "治愈波动": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "祸不单行": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 65,
+    "category": "special"
+  },
+  "自由落体": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 60,
+    "category": "physical"
+  },
+  "换档": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "status"
+  },
+  "巴投": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 60,
+    "category": "physical"
+  },
+  "烧尽": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 60,
+    "category": "special"
+  },
+  "延后": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "杂技": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 55,
+    "category": "physical"
+  },
+  "镜面属性": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "报仇": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 70,
+    "category": "physical"
+  },
+  "搏命": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "special"
+  },
+  "传递礼物": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "炼狱": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 100,
+    "category": "special"
+  },
+  "水之誓约": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 80,
+    "category": "special"
+  },
+  "火之誓约": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 80,
+    "category": "special"
+  },
+  "草之誓约": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 80,
+    "category": "special"
+  },
+  "伏特替换": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 70,
+    "category": "special"
+  },
+  "虫之抵抗": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 50,
+    "category": "special"
+  },
+  "重踏": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 60,
+    "category": "physical"
+  },
+  "冰息": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 60,
+    "category": "special"
+  },
+  "龙尾": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 60,
+    "category": "physical"
+  },
+  "自我激励": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "电网": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 55,
+    "category": "special"
+  },
+  "疯狂伏特": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 90,
+    "category": "physical"
+  },
+  "直冲钻": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 80,
+    "category": "physical"
+  },
+  "二连劈": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 40,
+    "category": "physical"
+  },
+  "爱心印章": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 60,
+    "category": "physical"
+  },
+  "木角": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 75,
+    "category": "physical"
+  },
+  "圣剑": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 90,
+    "category": "physical"
+  },
+  "贝壳刃": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 75,
+    "category": "physical"
+  },
+  "高温重压": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 0,
+    "category": "physical"
+  },
+  "青草搅拌器": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 65,
+    "category": "special"
+  },
+  "疯狂滚压": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 65,
+    "category": "physical"
+  },
+  "棉花防守": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "暗黑爆破": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 85,
+    "category": "special"
+  },
+  "精神击破": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 100,
+    "category": "special"
+  },
+  "扫尾拍打": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 25,
+    "category": "physical"
+  },
+  "暴风": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 110,
+    "category": "special"
+  },
+  "爆炸头突击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 120,
+    "category": "physical"
+  },
+  "齿轮飞盘": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 50,
+    "category": "physical"
+  },
+  "火焰弹": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 100,
+    "category": "special"
+  },
+  "高科技光炮": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 120,
+    "category": "special"
+  },
+  "古老之歌": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 75,
+    "category": "special"
+  },
+  "神秘之剑": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 85,
+    "category": "special"
+  },
+  "冰封世界": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 65,
+    "category": "special"
+  },
+  "雷击": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 130,
+    "category": "physical"
+  },
+  "青焰": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 130,
+    "category": "special"
+  },
+  "火之舞": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 80,
+    "category": "special"
+  },
+  "冰冻伏特": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 140,
+    "category": "physical"
+  },
+  "极寒冷焰": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 140,
+    "category": "special"
+  },
+  "大声咆哮": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 55,
+    "category": "special"
+  },
+  "冰柱坠击": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 85,
+    "category": "physical"
+  },
+  "Ｖ热焰": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 180,
+    "category": "physical"
+  },
+  "交错火焰": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 100,
+    "category": "special"
+  },
+  "交错闪电": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 100,
+    "category": "physical"
+  },
+  "飞身重压": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 100,
+    "category": "physical"
+  },
+  "掀榻榻米": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "status"
+  },
+  "打嗝": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 120,
+    "category": "special"
+  },
+  "耕地": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 0,
+    "category": "status"
+  },
+  "黏黏网": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "致命针刺": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 50,
+    "category": "physical"
+  },
+  "潜灵奇袭": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 90,
+    "category": "physical"
+  },
+  "万圣夜": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "status"
+  },
+  "战吼": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "等离子浴": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "status"
+  },
+  "抛物面充电": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 65,
+    "category": "special"
+  },
+  "森林诅咒": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "落英缤纷": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 90,
+    "category": "physical"
+  },
+  "冷冻干燥": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 70,
+    "category": "special"
+  },
+  "魅惑之声": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 40,
+    "category": "special"
+  },
+  "抛下狠话": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "颠倒": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "吸取之吻": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 50,
+    "category": "special"
+  },
+  "戏法防守": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "鲜花防守": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "青草场地": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "薄雾场地": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "输电": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "status"
+  },
+  "嬉闹": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 90,
+    "category": "physical"
+  },
+  "妖精之风": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 40,
+    "category": "special"
+  },
+  "月亮之力": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 95,
+    "category": "special"
+  },
+  "爆音波": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 140,
+    "category": "special"
+  },
+  "妖精之锁": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "王者盾牌": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "status"
+  },
+  "和睦相处": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "密语": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "钻石风暴": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 100,
+    "category": "physical"
+  },
+  "蒸汽爆炸": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 110,
+    "category": "special"
+  },
+  "异次元洞": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "special"
+  },
+  "飞水手里剑": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 15,
+    "category": "special"
+  },
+  "魔法火焰": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 75,
+    "category": "special"
+  },
+  "尖刺防守": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "芳香薄雾": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "怪异电波": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "status"
+  },
+  "毒液陷阱": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "粉尘": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "大地掌控": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "磁场操控": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "status"
+  },
+  "欢乐时光": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "电气场地": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "status"
+  },
+  "魔法闪耀": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 80,
+    "category": "special"
+  },
+  "庆祝": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "牵手": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "圆瞳": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "蹭蹭脸颊": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 20,
+    "category": "physical"
+  },
+  "手下留情": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 40,
+    "category": "physical"
+  },
+  "死缠烂打": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 20,
+    "category": "special"
+  },
+  "增强拳": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 40,
+    "category": "physical"
+  },
+  "死亡之翼": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 80,
+    "category": "special"
+  },
+  "千箭齐发": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 90,
+    "category": "physical"
+  },
+  "千波激荡": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 90,
+    "category": "physical"
+  },
+  "大地神力": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 90,
+    "category": "physical"
+  },
+  "破灭之光": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 140,
+    "category": "special"
+  },
+  "根源波动": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 110,
+    "category": "special"
+  },
+  "断崖之剑": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 120,
+    "category": "physical"
+  },
+  "画龙点睛": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 120,
+    "category": "physical"
+  },
+  "异次元猛攻": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 100,
+    "category": "physical"
+  },
+  "究极无敌大冲撞": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "special"
+  },
+  "全力无双激烈拳": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "special"
+  },
+  "极速俯冲轰烈撞": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 0,
+    "category": "special"
+  },
+  "强酸剧毒灭绝雨": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "special"
+  },
+  "地隆啸天大终结": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 0,
+    "category": "special"
+  },
+  "毁天灭地巨岩坠": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 0,
+    "category": "special"
+  },
+  "绝对捕食回旋斩": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "special"
+  },
+  "无尽暗夜之诱惑": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 0,
+    "category": "special"
+  },
+  "超绝螺旋连击": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "special"
+  },
+  "超强极限爆焰弹": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 0,
+    "category": "special"
+  },
+  "超级水流大漩涡": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 0,
+    "category": "special"
+  },
+  "绚烂缤纷花怒放": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "special"
+  },
+  "终极伏特狂雷闪": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "special"
+  },
+  "至高精神破坏波": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "special"
+  },
+  "激狂大地万里冰": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 0,
+    "category": "special"
+  },
+  "究极巨龙震天地": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 0,
+    "category": "special"
+  },
+  "黑洞吞噬万物灭": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "special"
+  },
+  "可爱星星飞天撞": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "special"
+  },
+  "皮卡皮卡必杀击": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 210,
+    "category": "physical"
+  },
+  "集沙": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 0,
+    "category": "status"
+  },
+  "迎头一击": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 90,
+    "category": "physical"
+  },
+  "碉堡": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "缝影": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 80,
+    "category": "physical"
+  },
+  "ＤＤ金勾臂": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 85,
+    "category": "physical"
+  },
+  "泡影的咏叹调": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 90,
+    "category": "special"
+  },
+  "冰锤": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 100,
+    "category": "physical"
+  },
+  "花疗": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "十万马力": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 95,
+    "category": "physical"
+  },
+  "吸取力量": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "日光刃": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 125,
+    "category": "physical"
+  },
+  "树叶": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 40,
+    "category": "physical"
+  },
+  "聚光灯": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "毒丝": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "磨砺": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "辅助齿轮": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "status"
+  },
+  "地狱突刺": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 80,
+    "category": "physical"
+  },
+  "花粉团": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 90,
+    "category": "special"
+  },
+  "掷锚": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 80,
+    "category": "physical"
+  },
+  "精神场地": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "猛扑": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 80,
+    "category": "physical"
+  },
+  "火焰鞭": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 80,
+    "category": "physical"
+  },
+  "嚣张": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 20,
+    "category": "physical"
+  },
+  "燃尽": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 130,
+    "category": "special"
+  },
+  "速度互换": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "修长之角": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 70,
+    "category": "physical"
+  },
+  "净化": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "觉醒之舞": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 90,
+    "category": "special"
+  },
+  "核心惩罚者": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 100,
+    "category": "special"
+  },
+  "热带踢": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 70,
+    "category": "physical"
+  },
+  "号令": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "鸟嘴加农炮": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 100,
+    "category": "physical"
+  },
+  "鳞片噪音": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 110,
+    "category": "special"
+  },
+  "龙锤": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 90,
+    "category": "physical"
+  },
+  "狂舞挥打": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 60,
+    "category": "physical"
+  },
+  "极光幕": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 0,
+    "category": "status"
+  },
+  "遮天蔽日暗影箭": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 180,
+    "category": "physical"
+  },
+  "极恶飞跃粉碎击": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 180,
+    "category": "physical"
+  },
+  "海神庄严交响乐": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 195,
+    "category": "special"
+  },
+  "巨人卫士・阿罗拉": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "special"
+  },
+  "七星夺魂腿": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 195,
+    "category": "physical"
+  },
+  "驾雷驭电戏冲浪": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 175,
+    "category": "special"
+  },
+  "认真起来大爆击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 210,
+    "category": "physical"
+  },
+  "九彩升华齐聚顶": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "起源超新星大爆炸": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 185,
+    "category": "special"
+  },
+  "陷阱甲壳": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 150,
+    "category": "special"
+  },
+  "花朵加农炮": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 130,
+    "category": "special"
+  },
+  "精神之牙": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 85,
+    "category": "physical"
+  },
+  "跺脚": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 75,
+    "category": "physical"
+  },
+  "暗影之骨": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 85,
+    "category": "physical"
+  },
+  "冲岩": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 40,
+    "category": "physical"
+  },
+  "水流裂破": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 85,
+    "category": "physical"
+  },
+  "棱镜镭射": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 160,
+    "category": "special"
+  },
+  "暗影偷盗": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 90,
+    "category": "physical"
+  },
+  "流星闪冲": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 100,
+    "category": "physical"
+  },
+  "暗影之光": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 100,
+    "category": "special"
+  },
+  "泪眼汪汪": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "麻麻刺刺": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 80,
+    "category": "physical"
+  },
+  "自然之怒": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "special"
+  },
+  "多属性攻击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 120,
+    "category": "physical"
+  },
+  "千万伏特": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 195,
+    "category": "special"
+  },
+  "惊爆大头": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 150,
+    "category": "special"
+  },
+  "等离子闪电拳": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 100,
+    "category": "physical"
+  },
+  "光子喷涌": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 100,
+    "category": "special"
+  },
+  "焚天灭世炽光爆": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 200,
+    "category": "special"
+  },
+  "日光回旋下苍穹": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 200,
+    "category": "physical"
+  },
+  "月华飞溅落灵霄": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 200,
+    "category": "special"
+  },
+  "亲密无间大乱揍": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 190,
+    "category": "physical"
+  },
+  "狼啸石牙飓风暴": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 190,
+    "category": "physical"
+  },
+  "炽魂热舞烈音爆": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 185,
+    "category": "special"
+  },
+  "电电加速": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 80,
+    "category": "physical"
+  },
+  "滔滔冲浪": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 90,
+    "category": "special"
+  },
+  "飘飘坠落": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 90,
+    "category": "physical"
+  },
+  "闪闪雷光": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 0,
+    "category": "special"
+  },
+  "活活气泡": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 60,
+    "category": "special"
+  },
+  "麻麻电击": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 60,
+    "category": "special"
+  },
+  "熊熊火爆": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 60,
+    "category": "physical"
+  },
+  "哗哗气场": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "special"
+  },
+  "坏坏领域": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 80,
+    "category": "special"
+  },
+  "茁茁轰炸": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 100,
+    "category": "physical"
+  },
+  "冰冰霜冻": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 100,
+    "category": "special"
+  },
+  "亮亮风暴": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 120,
+    "category": "special"
+  },
+  "砰砰击破": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "physical"
+  },
+  "钢拳双击": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 60,
+    "category": "physical"
+  },
+  "极巨防壁": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "极巨炮": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 100,
+    "category": "special"
+  },
+  "狙击": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 80,
+    "category": "special"
+  },
+  "紧咬不放": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 80,
+    "category": "physical"
+  },
+  "大快朵颐": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "背水一战": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "status"
+  },
+  "沥青射击": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 0,
+    "category": "status"
+  },
+  "魔法粉": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "龙箭": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 50,
+    "category": "physical"
+  },
+  "茶会": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "蛸固": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "status"
+  },
+  "电喙": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 85,
+    "category": "physical"
+  },
+  "鳃咬": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 85,
+    "category": "physical"
+  },
+  "换场": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "极巨火爆": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 100,
+    "category": "physical"
+  },
+  "极巨虫蛊": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨闪电": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨攻击": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨拳斗": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨幽魂": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨寒冰": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨酸毒": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨水流": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨飞冲": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨妖精": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨龙骑": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨超能": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨岩石": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨大地": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨恶霸": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨草原": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 10,
+    "category": "physical"
+  },
+  "极巨钢铁": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 10,
+    "category": "physical"
+  },
+  "魂舞烈音爆": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 0,
+    "category": "status"
+  },
+  "扑击": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 80,
+    "category": "physical"
+  },
+  "装饰": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 0,
+    "category": "status"
+  },
+  "鼓击": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 80,
+    "category": "physical"
+  },
+  "捕兽夹": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 35,
+    "category": "physical"
+  },
+  "火焰球": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 120,
+    "category": "physical"
+  },
+  "巨兽斩": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 100,
+    "category": "physical"
+  },
+  "巨兽弹": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 100,
+    "category": "physical"
+  },
+  "气场轮": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 110,
+    "category": "physical"
+  },
+  "广域破坏": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 60,
+    "category": "physical"
+  },
+  "木枝突刺": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 40,
+    "category": "physical"
+  },
+  "破音": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 80,
+    "category": "special"
+  },
+  "苹果酸": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 80,
+    "category": "special"
+  },
+  "万有引力": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 80,
+    "category": "physical"
+  },
+  "灵魂冲击": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 75,
+    "category": "physical"
+  },
+  "神奇蒸汽": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 90,
+    "category": "special"
+  },
+  "生命水滴": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 0,
+    "category": "status"
+  },
+  "拦堵": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 0,
+    "category": "status"
+  },
+  "假跪真撞": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 80,
+    "category": "physical"
+  },
+  "流星突击": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 150,
+    "category": "physical"
+  },
+  "无极光束": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 160,
+    "category": "special"
+  },
+  "铁蹄光线": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 140,
+    "category": "special"
+  },
+  "广域战力": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "special"
+  },
+  "铁滚轮": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 130,
+    "category": "physical"
+  },
+  "鳞射": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 25,
+    "category": "physical"
+  },
+  "流星光束": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 120,
+    "category": "special"
+  },
+  "臂贝武器": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 90,
+    "category": "special"
+  },
+  "薄雾炸裂": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 100,
+    "category": "special"
+  },
+  "青草滑梯": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 55,
+    "category": "physical"
+  },
+  "电力上升": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 70,
+    "category": "special"
+  },
+  "大地波动": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 50,
+    "category": "special"
+  },
+  "爬击": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 70,
+    "category": "physical"
+  },
+  "妒火": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 70,
+    "category": "special"
+  },
+  "泄愤": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 75,
+    "category": "physical"
+  },
+  "灵骚": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 110,
+    "category": "physical"
+  },
+  "腐蚀气体": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 0,
+    "category": "status"
+  },
+  "指导": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "status"
+  },
+  "快速折返": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 60,
+    "category": "physical"
+  },
+  "三旋击": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 20,
+    "category": "physical"
+  },
+  "双翼": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 40,
+    "category": "physical"
+  },
+  "热沙大地": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 70,
+    "category": "special"
+  },
+  "丛林治疗": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "暗冥强击": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 75,
+    "category": "physical"
+  },
+  "水流连打": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 25,
+    "category": "physical"
+  },
+  "雷电囚笼": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 80,
+    "category": "special"
+  },
+  "巨龙威能": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 150,
+    "category": "special"
+  },
+  "冰冷视线": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 90,
+    "category": "special"
+  },
+  "怒火中烧": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 90,
+    "category": "special"
+  },
+  "雷鸣蹴击": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 90,
+    "category": "physical"
+  },
+  "雪矛": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 120,
+    "category": "physical"
+  },
+  "星碎": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 120,
+    "category": "special"
+  },
+  "诡异咒语": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "special"
+  },
+  "克命爪": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 80,
+    "category": "physical"
+  },
+  "屏障猛攻": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 70,
+    "category": "physical"
+  },
+  "力量转换": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "岩斧": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 65,
+    "category": "physical"
+  },
+  "阳春风暴": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 100,
+    "category": "special"
+  },
+  "神秘之力": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 70,
+    "category": "special"
+  },
+  "大愤慨": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 120,
+    "category": "physical"
+  },
+  "波动冲": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 120,
+    "category": "physical"
+  },
+  "叶绿爆震": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 150,
+    "category": "special"
+  },
+  "冰山风": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 100,
+    "category": "physical"
+  },
+  "胜利之舞": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 0,
+    "category": "status"
+  },
+  "突飞猛扑": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 120,
+    "category": "physical"
+  },
+  "毒千针": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 60,
+    "category": "physical"
+  },
+  "气场之翼": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "special"
+  },
+  "冤冤相报": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 75,
+    "category": "special"
+  },
+  "闭关": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "status"
+  },
+  "三连箭": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 90,
+    "category": "physical"
+  },
+  "群魔乱舞": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 60,
+    "category": "special"
+  },
+  "秘剑・千重涛": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 65,
+    "category": "physical"
+  },
+  "枯叶风暴": {
+    "type": "flying",
+    "type_cn": "飞行",
+    "power": 100,
+    "category": "special"
+  },
+  "鸣雷风暴": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 100,
+    "category": "special"
+  },
+  "热沙风暴": {
+    "type": "ground",
+    "type_cn": "地面",
+    "power": 100,
+    "category": "special"
+  },
+  "新月祈祷": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "勇气填充": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 0,
+    "category": "status"
+  },
+  "太晶爆发": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 80,
+    "category": "special"
+  },
+  "线阱": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 0,
+    "category": "status"
+  },
+  "下压踢": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 120,
+    "category": "physical"
+  },
+  "扫墓": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 50,
+    "category": "physical"
+  },
+  "琉光冲激": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "special"
+  },
+  "上菜": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 80,
+    "category": "physical"
+  },
+  "喷射拳": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 60,
+    "category": "physical"
+  },
+  "辣椒精华": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 0,
+    "category": "status"
+  },
+  "疾速转轮": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 100,
+    "category": "physical"
+  },
+  "鼠数儿": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 20,
+    "category": "physical"
+  },
+  "冰旋": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 80,
+    "category": "physical"
+  },
+  "巨剑突击": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 120,
+    "category": "physical"
+  },
+  "复生祈祷": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "盐腌": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 40,
+    "category": "physical"
+  },
+  "三连钻": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 30,
+    "category": "physical"
+  },
+  "晶光转转": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 30,
+    "category": "physical"
+  },
+  "描绘": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "甩肉": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "仆刀": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 85,
+    "category": "physical"
+  },
+  "千变万花": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 70,
+    "category": "physical"
+  },
+  "闪焰高歌": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 80,
+    "category": "special"
+  },
+  "流水旋舞": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 80,
+    "category": "physical"
+  },
+  "怒牛": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 90,
+    "category": "physical"
+  },
+  "淘金潮": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 120,
+    "category": "special"
+  },
+  "精神剑": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 80,
+    "category": "physical"
+  },
+  "水蒸气": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 80,
+    "category": "special"
+  },
+  "大灾难": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 1,
+    "category": "special"
+  },
+  "全开猛撞": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 100,
+    "category": "physical"
+  },
+  "闪电猛冲": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 100,
+    "category": "special"
+  },
+  "断尾": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "冷笑话": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 0,
+    "category": "status"
+  },
+  "大扫除": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 0,
+    "category": "status"
+  },
+  "雪景": {
+    "type": "ice",
+    "type_cn": "冰",
+    "power": 0,
+    "category": "status"
+  },
+  "虫扑": {
+    "type": "bug",
+    "type_cn": "虫",
+    "power": 50,
+    "category": "physical"
+  },
+  "起草": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 50,
+    "category": "physical"
+  },
+  "泼冷水": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 50,
+    "category": "special"
+  },
+  "强力钻": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 100,
+    "category": "physical"
+  },
+  "双光束": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 40,
+    "category": "special"
+  },
+  "愤怒之拳": {
+    "type": "ghost",
+    "type_cn": "幽灵",
+    "power": 50,
+    "category": "physical"
+  },
+  "铠农炮": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 120,
+    "category": "special"
+  },
+  "悔念剑": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 90,
+    "category": "physical"
+  },
+  "电光双击": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 120,
+    "category": "physical"
+  },
+  "巨力锤": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 160,
+    "category": "physical"
+  },
+  "复仇": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 1,
+    "category": "physical"
+  },
+  "水波刀": {
+    "type": "water",
+    "type_cn": "水",
+    "power": 70,
+    "category": "physical"
+  },
+  "灼热暴冲": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 80,
+    "category": "physical"
+  },
+  "黑暗暴冲": {
+    "type": "dark",
+    "type_cn": "恶",
+    "power": 80,
+    "category": "physical"
+  },
+  "剧毒暴冲": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 100,
+    "category": "physical"
+  },
+  "格斗暴冲": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 100,
+    "category": "physical"
+  },
+  "魔法暴冲": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 100,
+    "category": "physical"
+  },
+  "血月": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 140,
+    "category": "special"
+  },
+  "刷刷茶炮": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 80,
+    "category": "special"
+  },
+  "糖浆炸弹": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 60,
+    "category": "special"
+  },
+  "棘藤棒": {
+    "type": "grass",
+    "type_cn": "草",
+    "power": 100,
+    "category": "physical"
+  },
+  "电光束": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 130,
+    "category": "special"
+  },
+  "晶光星群": {
+    "type": "normal",
+    "type_cn": "一般",
+    "power": 120,
+    "category": "special"
+  },
+  "随机光": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 80,
+    "category": "special"
+  },
+  "火焰守护": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 0,
+    "category": "status"
+  },
+  "迅雷": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 70,
+    "category": "special"
+  },
+  "强刃攻击": {
+    "type": "rock",
+    "type_cn": "岩石",
+    "power": 95,
+    "category": "physical"
+  },
+  "迅子利刃": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 50,
+    "category": "special"
+  },
+  "硬压": {
+    "type": "steel",
+    "type_cn": "钢",
+    "power": 0,
+    "category": "physical"
+  },
+  "龙声鼓舞": {
+    "type": "dragon",
+    "type_cn": "龙",
+    "power": 0,
+    "category": "status"
+  },
+  "魅诱之声": {
+    "type": "fairy",
+    "type_cn": "妖精",
+    "power": 80,
+    "category": "special"
+  },
+  "豁出去": {
+    "type": "fire",
+    "type_cn": "火",
+    "power": 75,
+    "category": "physical"
+  },
+  "闪电强袭": {
+    "type": "electric",
+    "type_cn": "电",
+    "power": 100,
+    "category": "physical"
+  },
+  "精神噪音": {
+    "type": "psychic",
+    "type_cn": "超能力",
+    "power": 75,
+    "category": "special"
+  },
+  "快手还击": {
+    "type": "fighting",
+    "type_cn": "格斗",
+    "power": 65,
+    "category": "physical"
+  },
+  "邪毒锁链": {
+    "type": "poison",
+    "type_cn": "毒",
+    "power": 100,
+    "category": "special"
+  }
+}

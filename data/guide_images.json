@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "description": "攻略图片资源映射（来源：通用资料大全），由 formatter 在知识库答案中作为补充附件引用",
+    "base": "/guide/"
+  },
+  "images": {
+    "regi_trio": {
+      "file": "regi-trio.jpg",
+      "title": "三神柱捕捉攻略",
+      "alt": "三神柱（雷吉洛克/雷吉艾斯/雷吉斯奇鲁）捕捉位置与解锁方法图解",
+      "keywords": ["三神柱", "雷吉洛克", "雷吉艾斯", "雷吉斯奇鲁", "岩神柱", "冰神柱", "钢神柱", "雷吉斯奇鲁", "布告石室", "古代坟场", "岛屿洞穴", " excavation"]
+    },
+    "type_chart": {
+      "file": "type-chart.jpg",
+      "title": "属性相克表",
+      "alt": "18 属性攻击相克完整对照表（左侧为攻击方技能，上方为被攻击方属性）",
+      "keywords": ["属性相克", "相克表", "克制", "属性表"]
+    },
+    "nature_chart": {
+      "file": "nature-chart.jpg",
+      "title": "性格修正表",
+      "alt": "25 种性格的能力值修正对照表（+表示×1.1，-表示×0.9）",
+      "keywords": ["性格", "性格修正", "性格表", "修正"]
+    },
+    "safari_zone": {
+      "file": "safari-zone.jpg",
+      "title": "绿宝石386版狩猎区捉宠资料",
+      "alt": "狩猎区可捕捉宝可梦与出现区域图解",
+      "keywords": ["狩猎区", "野生原野区", "狩猎地带"]
+    }
+  },
+  "groups": {
+    "三神柱": ["regi_trio"],
+    "三圣柱": ["regi_trio"],
+    "雷吉洛克": ["regi_trio"],
+    "雷吉艾斯": ["regi_trio"],
+    "雷吉斯奇鲁": ["regi_trio"],
+    "属性相克": ["type_chart"],
+    "相克表": ["type_chart"],
+    "性格修正": ["nature_chart"],
+    "狩猎区": ["safari_zone"],
+    "野生原野区": ["safari_zone"]
+  }
+}

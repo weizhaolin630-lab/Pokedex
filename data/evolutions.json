@@ -1,0 +1,1715 @@
+{
+  "_meta": {
+    "source": "精灵进化表（通用资料大全）",
+    "note": "386 版重编图鉴：No.001-202 为丰缘新 PM，No.203-386 为关都/城都 PM 的 386 重编号。名字为汉化版原文（部分与官方译名不同），以编号为准关联图鉴。分支进化已展开为多条记录；「生蛋获得前形态」的回链未计入进化方向。",
+    "totalLinks": 178,
+    "totalSpecies": 163
+  },
+  "byNo": {
+    "101": {
+      "name": "泥奇怪",
+      "evolvesTo": [
+        {
+          "no": 102,
+          "name": "巴库兽",
+          "condition": "Lv.33"
+        }
+      ]
+    },
+    "103": {
+      "name": "小蜗牛",
+      "evolvesTo": [
+        {
+          "no": 104,
+          "name": "蜗牛",
+          "condition": "Lv.38"
+        }
+      ]
+    },
+    "106": {
+      "name": "臭泥",
+      "evolvesTo": [
+        {
+          "no": 107,
+          "name": "臭臭泥",
+          "condition": "Lv.38"
+        }
+      ]
+    },
+    "108": {
+      "name": "瓦斯弹",
+      "evolvesTo": [
+        {
+          "no": 109,
+          "name": "双弹瓦斯",
+          "condition": "Lv.35"
+        }
+      ]
+    },
+    "110": {
+      "name": "弹弹怪",
+      "evolvesTo": [
+        {
+          "no": 111,
+          "name": "夫斯怪",
+          "condition": "Lv.32"
+        }
+      ]
+    },
+    "112": {
+      "name": "穿山鼠",
+      "evolvesTo": [
+        {
+          "no": 113,
+          "name": "穿山怪",
+          "condition": "Lv.22"
+        }
+      ]
+    },
+    "116": {
+      "name": "大头怪",
+      "evolvesTo": [
+        {
+          "no": 117,
+          "name": "巴比兽",
+          "condition": "Lv.35"
+        }
+      ]
+    },
+    "117": {
+      "name": "巴比兽",
+      "evolvesTo": [
+        {
+          "no": 118,
+          "name": "来伊兽",
+          "condition": "Lv.45"
+        }
+      ]
+    },
+    "119": {
+      "name": "沙漠兽",
+      "evolvesTo": [
+        {
+          "no": 120,
+          "name": "尼库斯",
+          "condition": "Lv.32"
+        }
+      ]
+    },
+    "121": {
+      "name": "云雀",
+      "evolvesTo": [
+        {
+          "no": 122,
+          "name": "大云雀",
+          "condition": "Lv.35"
+        }
+      ]
+    },
+    "127": {
+      "name": "泥鳅",
+      "evolvesTo": [
+        {
+          "no": 128,
+          "name": "龙鳅",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "129": {
+      "name": "奇亚蟹",
+      "evolvesTo": [
+        {
+          "no": 130,
+          "name": "大利蟹",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "131": {
+      "name": "古生兽",
+      "evolvesTo": [
+        {
+          "no": 132,
+          "name": "古洞兽",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "133": {
+      "name": "利利拉",
+      "evolvesTo": [
+        {
+          "no": 134,
+          "name": "伊道拉",
+          "condition": "Lv.40"
+        }
+      ]
+    },
+    "135": {
+      "name": "蝎子",
+      "evolvesTo": [
+        {
+          "no": 136,
+          "name": "真知兽",
+          "condition": "Lv.40"
+        }
+      ]
+    },
+    "137": {
+      "name": "布布林",
+      "evolvesTo": [
+        {
+          "no": 138,
+          "name": "胖丁",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "138": {
+      "name": "胖丁",
+      "evolvesTo": [
+        {
+          "no": 139,
+          "name": "胖丁可",
+          "condition": "月亮石"
+        }
+      ]
+    },
+    "140": {
+      "name": "大黄鱼",
+      "evolvesTo": [
+        {
+          "no": 141,
+          "name": "美蛇兽",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "143": {
+      "name": "海星星",
+      "evolvesTo": [
+        {
+          "no": 144,
+          "name": "宝石海星",
+          "condition": "水之石"
+        }
+      ]
+    },
+    "146": {
+      "name": "风偶人",
+      "evolvesTo": [
+        {
+          "no": 147,
+          "name": "小风暴",
+          "condition": "Lv.37"
+        }
+      ]
+    },
+    "148": {
+      "name": "钻墙怪",
+      "evolvesTo": [
+        {
+          "no": 149,
+          "name": "沙玛鲁",
+          "condition": "Lv.37"
+        }
+      ]
+    },
+    "153": {
+      "name": "六尾",
+      "evolvesTo": [
+        {
+          "no": 154,
+          "name": "九尾",
+          "condition": "火之石"
+        }
+      ]
+    },
+    "155": {
+      "name": "皮丘",
+      "evolvesTo": [
+        {
+          "no": 156,
+          "name": "皮卡丘",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "156": {
+      "name": "皮卡丘",
+      "evolvesTo": [
+        {
+          "no": 157,
+          "name": "雷丘",
+          "condition": "用雷之石"
+        }
+      ]
+    },
+    "158": {
+      "name": "可达鸭",
+      "evolvesTo": [
+        {
+          "no": 159,
+          "name": "哥达鸭",
+          "condition": "Lv.33"
+        }
+      ]
+    },
+    "160": {
+      "name": "快乐兽",
+      "evolvesTo": [
+        {
+          "no": 161,
+          "name": "忍耐兽",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "162": {
+      "name": "玩偶鸟",
+      "evolvesTo": [
+        {
+          "no": 163,
+          "name": "预言鸟",
+          "condition": "Lv.25"
+        }
+      ]
+    },
+    "165": {
+      "name": "短脚象",
+      "evolvesTo": [
+        {
+          "no": 166,
+          "name": "轮子象",
+          "condition": "Lv.25"
+        }
+      ]
+    },
+    "169": {
+      "name": "铁甲犀牛",
+      "evolvesTo": [
+        {
+          "no": 170,
+          "name": "铁甲暴龙",
+          "condition": "Lv.42"
+        }
+      ]
+    },
+    "171": {
+      "name": "雪纪兽",
+      "evolvesTo": [
+        {
+          "no": 172,
+          "name": "尼古利兽",
+          "condition": "Lv.42"
+        }
+      ]
+    },
+    "173": {
+      "name": "牙豹",
+      "evolvesTo": [
+        {
+          "no": 174,
+          "name": "海豹",
+          "condition": "Lv.32"
+        }
+      ]
+    },
+    "174": {
+      "name": "海豹",
+      "evolvesTo": [
+        {
+          "no": 175,
+          "name": "狂豹",
+          "condition": "Lv.44"
+        }
+      ]
+    },
+    "176": {
+      "name": "海贝",
+      "evolvesTo": [
+        {
+          "no": 177,
+          "name": "石子贝",
+          "condition": "水之石"
+        },
+        {
+          "no": 178,
+          "name": "比贝兽",
+          "condition": "美丽度"
+        }
+      ]
+    },
+    "181": {
+      "name": "双灯鱼",
+      "evolvesTo": [
+        {
+          "no": 182,
+          "name": "大双灯鱼",
+          "condition": "Lv.27"
+        }
+      ]
+    },
+    "184": {
+      "name": "墨海马",
+      "evolvesTo": [
+        {
+          "no": 185,
+          "name": "海刺龙",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "185": {
+      "name": "海刺龙",
+      "evolvesTo": [
+        {
+          "no": 186,
+          "name": "海马龙",
+          "condition": "水之石"
+        }
+      ]
+    },
+    "187": {
+      "name": "达吉马",
+      "evolvesTo": [
+        {
+          "no": 188,
+          "name": "高毛利",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "188": {
+      "name": "高毛利",
+      "evolvesTo": [
+        {
+          "no": 189,
+          "name": "马达怪",
+          "condition": "Lv.50"
+        }
+      ]
+    },
+    "190": {
+      "name": "蛋蛋怪",
+      "evolvesTo": [
+        {
+          "no": 191,
+          "name": "风木兽",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "191": {
+      "name": "风木兽",
+      "evolvesTo": [
+        {
+          "no": 192,
+          "name": "彩石怪",
+          "condition": "Lv.45"
+        }
+      ]
+    },
+    "203": {
+      "name": "妙娃种子",
+      "evolvesTo": [
+        {
+          "no": 204,
+          "name": "妙娃草",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "204": {
+      "name": "妙娃草",
+      "evolvesTo": [
+        {
+          "no": 205,
+          "name": "妙娃花",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "206": {
+      "name": "小火龙",
+      "evolvesTo": [
+        {
+          "no": 207,
+          "name": "火恐龙",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "207": {
+      "name": "火恐龙",
+      "evolvesTo": [
+        {
+          "no": 208,
+          "name": "喷火龙",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "209": {
+      "name": "杰尼龟",
+      "evolvesTo": [
+        {
+          "no": 210,
+          "name": "卡咪龟",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "210": {
+      "name": "卡咪龟",
+      "evolvesTo": [
+        {
+          "no": 211,
+          "name": "水箭龟",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "212": {
+      "name": "绿毛虫",
+      "evolvesTo": [
+        {
+          "no": 213,
+          "name": "铁甲蛹",
+          "condition": "Lv.7"
+        }
+      ]
+    },
+    "213": {
+      "name": "铁甲蛹",
+      "evolvesTo": [
+        {
+          "no": 214,
+          "name": "巴大蝴",
+          "condition": "Lv.10"
+        }
+      ]
+    },
+    "215": {
+      "name": "独角虫",
+      "evolvesTo": [
+        {
+          "no": 216,
+          "name": "铁壳虫",
+          "condition": "Lv.7"
+        }
+      ]
+    },
+    "216": {
+      "name": "铁壳虫",
+      "evolvesTo": [
+        {
+          "no": 217,
+          "name": "大针蜂",
+          "condition": "Lv.10"
+        }
+      ]
+    },
+    "218": {
+      "name": "波波",
+      "evolvesTo": [
+        {
+          "no": 219,
+          "name": "比比鸟",
+          "condition": "Lv.18"
+        }
+      ]
+    },
+    "219": {
+      "name": "比比鸟",
+      "evolvesTo": [
+        {
+          "no": 220,
+          "name": "比雕",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "221": {
+      "name": "小拉达",
+      "evolvesTo": [
+        {
+          "no": 222,
+          "name": "拉达",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "225": {
+      "name": "阿柏蛇",
+      "evolvesTo": [
+        {
+          "no": 226,
+          "name": "阿柏怪",
+          "condition": "Lv.22"
+        }
+      ]
+    },
+    "233": {
+      "name": "皮皮",
+      "evolvesTo": [
+        {
+          "no": 234,
+          "name": "皮可西",
+          "condition": "月之石"
+        }
+      ]
+    },
+    "235": {
+      "name": "派拉斯",
+      "evolvesTo": [
+        {
+          "no": 236,
+          "name": "派拉斯特",
+          "condition": "Lv.24"
+        }
+      ]
+    },
+    "237": {
+      "name": "毛球",
+      "evolvesTo": [
+        {
+          "no": 238,
+          "name": "末入蛾",
+          "condition": "Lv.31"
+        }
+      ]
+    },
+    "239": {
+      "name": "地鼠",
+      "evolvesTo": [
+        {
+          "no": 240,
+          "name": "三地鼠",
+          "condition": "Lv.26"
+        }
+      ]
+    },
+    "241": {
+      "name": "喵喵",
+      "evolvesTo": [
+        {
+          "no": 242,
+          "name": "猫老大",
+          "condition": "Lv.28"
+        }
+      ]
+    },
+    "243": {
+      "name": "猴怪",
+      "evolvesTo": [
+        {
+          "no": 244,
+          "name": "火爆猴",
+          "condition": "Lv.28"
+        }
+      ]
+    },
+    "245": {
+      "name": "卡蒂狗",
+      "evolvesTo": [
+        {
+          "no": 246,
+          "name": "风速狗",
+          "condition": "火之石"
+        },
+        {
+          "no": 249,
+          "name": "快泳蛙",
+          "condition": "水之石"
+        },
+        {
+          "no": 248,
+          "name": "蚊香蛙┤",
+          "condition": "Lv.25"
+        },
+        {
+          "no": 331,
+          "name": "大水蛙",
+          "condition": "太阳石"
+        }
+      ]
+    },
+    "250": {
+      "name": "喇叭花",
+      "evolvesTo": [
+        {
+          "no": 251,
+          "name": "口呆花",
+          "condition": "Lv.21"
+        }
+      ]
+    },
+    "251": {
+      "name": "口呆花",
+      "evolvesTo": [
+        {
+          "no": 252,
+          "name": "大食花",
+          "condition": "叶之石"
+        }
+      ]
+    },
+    "253": {
+      "name": "小火马",
+      "evolvesTo": [
+        {
+          "no": 254,
+          "name": "烈焰马",
+          "condition": "Lv.40"
+        }
+      ]
+    },
+    "255": {
+      "name": "呆呆兽",
+      "evolvesTo": [
+        {
+          "no": 256,
+          "name": "呆河马",
+          "condition": "Lv.37"
+        },
+        {
+          "no": 344,
+          "name": "河马王",
+          "condition": "水之石"
+        }
+      ]
+    },
+    "258": {
+      "name": "小海狮",
+      "evolvesTo": [
+        {
+          "no": 259,
+          "name": "白海狮",
+          "condition": "Lv.34"
+        }
+      ]
+    },
+    "260": {
+      "name": "大舌贝",
+      "evolvesTo": [
+        {
+          "no": 261,
+          "name": "铁甲贝",
+          "condition": "水之石"
+        }
+      ]
+    },
+    "262": {
+      "name": "鬼斯",
+      "evolvesTo": [
+        {
+          "no": 263,
+          "name": "高斯通",
+          "condition": "Lv.25"
+        }
+      ]
+    },
+    "263": {
+      "name": "高斯通",
+      "evolvesTo": [
+        {
+          "no": 264,
+          "name": "耿鬼",
+          "condition": "Lv.50"
+        }
+      ]
+    },
+    "265": {
+      "name": "大岩蛇",
+      "evolvesTo": [
+        {
+          "no": 351,
+          "name": "超硬虫",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "266": {
+      "name": "素利普",
+      "evolvesTo": [
+        {
+          "no": 267,
+          "name": "素利柏",
+          "condition": "Lv.26"
+        }
+      ]
+    },
+    "268": {
+      "name": "螃蟹",
+      "evolvesTo": [
+        {
+          "no": 269,
+          "name": "巨钳蟹",
+          "condition": "Lv.28"
+        }
+      ]
+    },
+    "270": {
+      "name": "蛋蛋",
+      "evolvesTo": [
+        {
+          "no": 271,
+          "name": "椰蛋树",
+          "condition": "叶之石"
+        }
+      ]
+    },
+    "272": {
+      "name": "克拉",
+      "evolvesTo": [
+        {
+          "no": 273,
+          "name": "克拉克拉",
+          "condition": "Lv.28"
+        }
+      ]
+    },
+    "277": {
+      "name": "吉利蛋",
+      "evolvesTo": [
+        {
+          "no": 377,
+          "name": "幸福蛋",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "281": {
+      "name": "飞天螳螂",
+      "evolvesTo": [
+        {
+          "no": 355,
+          "name": "坚兽",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "288": {
+      "name": "依布",
+      "evolvesTo": [
+        {
+          "no": 289,
+          "name": "水怪兽",
+          "condition": "水之石"
+        },
+        {
+          "no": 290,
+          "name": "雷怪兽",
+          "condition": "雷之石"
+        },
+        {
+          "no": 291,
+          "name": "火怪兽",
+          "condition": "火之石"
+        },
+        {
+          "no": 341,
+          "name": "双尾狐",
+          "condition": "太阳石"
+        },
+        {
+          "no": 342,
+          "name": "纹兽",
+          "condition": "月之石"
+        }
+      ]
+    },
+    "292": {
+      "name": "三D龙",
+      "evolvesTo": [
+        {
+          "no": 368,
+          "name": "三D龙2",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "293": {
+      "name": "菊石兽",
+      "evolvesTo": [
+        {
+          "no": 294,
+          "name": "菊石龙",
+          "condition": "Lv.40"
+        }
+      ]
+    },
+    "295": {
+      "name": "化石盔",
+      "evolvesTo": [
+        {
+          "no": 296,
+          "name": "镰刀盔",
+          "condition": "Lv.40"
+        }
+      ]
+    },
+    "302": {
+      "name": "迷你龙",
+      "evolvesTo": [
+        {
+          "no": 303,
+          "name": "哈克龙",
+          "condition": "Lv.35"
+        }
+      ]
+    },
+    "303": {
+      "name": "哈克龙",
+      "evolvesTo": [
+        {
+          "no": 304,
+          "name": "快龙",
+          "condition": "Lv.55"
+        }
+      ]
+    },
+    "307": {
+      "name": "奇科利",
+      "evolvesTo": [
+        {
+          "no": 308,
+          "name": "花兽",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "308": {
+      "name": "花兽",
+      "evolvesTo": [
+        {
+          "no": 309,
+          "name": "巨花兽",
+          "condition": "Lv.32"
+        }
+      ]
+    },
+    "310": {
+      "name": "火之岚",
+      "evolvesTo": [
+        {
+          "no": 311,
+          "name": "焰之岚",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "311": {
+      "name": "焰之岚",
+      "evolvesTo": [
+        {
+          "no": 312,
+          "name": "烈炎兽",
+          "condition": "Lv.32"
+        }
+      ]
+    },
+    "313": {
+      "name": "鳄鱼",
+      "evolvesTo": [
+        {
+          "no": 314,
+          "name": "原始鳄",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "314": {
+      "name": "原始鳄",
+      "evolvesTo": [
+        {
+          "no": 315,
+          "name": "怪力鳄",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "316": {
+      "name": "长尾兽",
+      "evolvesTo": [
+        {
+          "no": 317,
+          "name": "大尾兽",
+          "condition": "Lv.15"
+        }
+      ]
+    },
+    "318": {
+      "name": "小猫鹰",
+      "evolvesTo": [
+        {
+          "no": 319,
+          "name": "猫头鹰",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "320": {
+      "name": "金龟虫",
+      "evolvesTo": [
+        {
+          "no": 321,
+          "name": "昆虫兽",
+          "condition": "Lv.18"
+        }
+      ]
+    },
+    "322": {
+      "name": "独角蛛",
+      "evolvesTo": [
+        {
+          "no": 323,
+          "name": "大角蛛",
+          "condition": "Lv.22"
+        }
+      ]
+    },
+    "324": {
+      "name": "小皮皮",
+      "evolvesTo": [
+        {
+          "no": 233,
+          "name": "皮皮",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "325": {
+      "name": "波可比",
+      "evolvesTo": [
+        {
+          "no": 326,
+          "name": "飞翼兽",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "327": {
+      "name": "小绵羊",
+      "evolvesTo": [
+        {
+          "no": 328,
+          "name": "绵羊",
+          "condition": "Lv.15"
+        }
+      ]
+    },
+    "328": {
+      "name": "绵羊",
+      "evolvesTo": [
+        {
+          "no": 329,
+          "name": "天龙",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "332": {
+      "name": "叶草",
+      "evolvesTo": [
+        {
+          "no": 333,
+          "name": "花兽",
+          "condition": "Lv.18"
+        }
+      ]
+    },
+    "333": {
+      "name": "花兽",
+      "evolvesTo": [
+        {
+          "no": 334,
+          "name": "飘花兽",
+          "condition": "Lv.27"
+        }
+      ]
+    },
+    "336": {
+      "name": "草种籽",
+      "evolvesTo": [
+        {
+          "no": 337,
+          "name": "太阳花",
+          "condition": "太阳石"
+        }
+      ]
+    },
+    "339": {
+      "name": "小水怪",
+      "evolvesTo": [
+        {
+          "no": 340,
+          "name": "呆呆龙",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "347": {
+      "name": "松果兽",
+      "evolvesTo": [
+        {
+          "no": 348,
+          "name": "核果兽",
+          "condition": "Lv.31"
+        }
+      ]
+    },
+    "352": {
+      "name": "布鲁",
+      "evolvesTo": [
+        {
+          "no": 353,
+          "name": "大布鲁",
+          "condition": "Lv.23"
+        }
+      ]
+    },
+    "358": {
+      "name": "小熊",
+      "evolvesTo": [
+        {
+          "no": 359,
+          "name": "大熊",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "360": {
+      "name": "小猪怪",
+      "evolvesTo": [
+        {
+          "no": 361,
+          "name": "长毛猪",
+          "condition": "Lv.33"
+        }
+      ]
+    },
+    "362": {
+      "name": "怪蛙",
+      "evolvesTo": [
+        {
+          "no": 363,
+          "name": "乌贼",
+          "condition": "Lv.25"
+        }
+      ]
+    },
+    "366": {
+      "name": "暗犬",
+      "evolvesTo": [
+        {
+          "no": 367,
+          "name": "魔鬼兽",
+          "condition": "Lv.24"
+        },
+        {
+          "no": 274,
+          "name": "沙瓦郎",
+          "condition": "lv20，攻击力＞防御力"
+        }
+      ]
+    },
+    "371": {
+      "name": "巴拉兽┼",
+      "evolvesTo": [
+        {
+          "no": 275,
+          "name": "艾比郎",
+          "condition": "lv20，攻击力＜防御力"
+        },
+        {
+          "no": 372,
+          "name": "卡波拉",
+          "condition": "lv20，攻击力＝防御力"
+        }
+      ]
+    },
+    "373": {
+      "name": "大眼妹",
+      "evolvesTo": [
+        {
+          "no": 282,
+          "name": "迷唇姐",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "374": {
+      "name": "电力兽",
+      "evolvesTo": [
+        {
+          "no": 283,
+          "name": "电击兽",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "375": {
+      "name": "吐火兽",
+      "evolvesTo": [
+        {
+          "no": 284,
+          "name": "鸭嘴龙",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "381": {
+      "name": "幼甲兽",
+      "evolvesTo": [
+        {
+          "no": 382,
+          "name": "小甲兽",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "382": {
+      "name": "小甲兽",
+      "evolvesTo": [
+        {
+          "no": 383,
+          "name": "巨大甲兽",
+          "condition": "Lv.55"
+        }
+      ]
+    },
+    "001": {
+      "name": "青蛙",
+      "evolvesTo": [
+        {
+          "no": 2,
+          "name": "牛娃",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "002": {
+      "name": "牛娃",
+      "evolvesTo": [
+        {
+          "no": 3,
+          "name": "怪蛙",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "004": {
+      "name": "火鸟",
+      "evolvesTo": [
+        {
+          "no": 5,
+          "name": "飞速鸟",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "005": {
+      "name": "飞速鸟",
+      "evolvesTo": [
+        {
+          "no": 6,
+          "name": "超级鸟",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "007": {
+      "name": "水精灵",
+      "evolvesTo": [
+        {
+          "no": 8,
+          "name": "精灵怪",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "008": {
+      "name": "精灵怪",
+      "evolvesTo": [
+        {
+          "no": 9,
+          "name": "超精灵",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "010": {
+      "name": "皮皮犬",
+      "evolvesTo": [
+        {
+          "no": 11,
+          "name": "黑毛犬",
+          "condition": "Lv.18"
+        }
+      ]
+    },
+    "012": {
+      "name": "针鼠",
+      "evolvesTo": [
+        {
+          "no": 13,
+          "name": "大飞鼠",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "014": {
+      "name": "树皮虫",
+      "evolvesTo": [
+        {
+          "no": 15,
+          "name": "小白虫",
+          "condition": "Lv.7"
+        },
+        {
+          "no": 17,
+          "name": "小粉虫",
+          "condition": "Lv.7"
+        }
+      ]
+    },
+    "015": {
+      "name": "小白虫",
+      "evolvesTo": [
+        {
+          "no": 16,
+          "name": "黄蝶",
+          "condition": "Lv.10"
+        }
+      ]
+    },
+    "017": {
+      "name": "小粉虫",
+      "evolvesTo": [
+        {
+          "no": 18,
+          "name": "花蝶",
+          "condition": "Lv.10"
+        }
+      ]
+    },
+    "019": {
+      "name": "顶叶兽",
+      "evolvesTo": [
+        {
+          "no": 20,
+          "name": "轻叶兽",
+          "condition": "Lv.14"
+        }
+      ]
+    },
+    "020": {
+      "name": "轻叶兽",
+      "evolvesTo": [
+        {
+          "no": 21,
+          "name": "奇顶兽",
+          "condition": "水之石"
+        }
+      ]
+    },
+    "022": {
+      "name": "种子怪",
+      "evolvesTo": [
+        {
+          "no": 23,
+          "name": "芽怪",
+          "condition": "Lv.14"
+        }
+      ]
+    },
+    "023": {
+      "name": "芽怪",
+      "evolvesTo": [
+        {
+          "no": 24,
+          "name": "奇力怪",
+          "condition": "叶之石"
+        }
+      ]
+    },
+    "025": {
+      "name": "麻燕",
+      "evolvesTo": [
+        {
+          "no": 26,
+          "name": "大麻燕",
+          "condition": "Lv.22"
+        }
+      ]
+    },
+    "027": {
+      "name": "海鸥",
+      "evolvesTo": [
+        {
+          "no": 28,
+          "name": "食鱼鸟",
+          "condition": "Lv.25"
+        }
+      ]
+    },
+    "029": {
+      "name": "感知兽",
+      "evolvesTo": [
+        {
+          "no": 30,
+          "name": "神知兽",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "030": {
+      "name": "神知兽",
+      "evolvesTo": [
+        {
+          "no": 31,
+          "name": "沙夜兽",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "032": {
+      "name": "水蛛怪",
+      "evolvesTo": [
+        {
+          "no": 33,
+          "name": "巨蛛怪",
+          "condition": "Lv.22"
+        }
+      ]
+    },
+    "034": {
+      "name": "木果兽",
+      "evolvesTo": [
+        {
+          "no": 35,
+          "name": "木生兽",
+          "condition": "Lv.23"
+        }
+      ]
+    },
+    "036": {
+      "name": "食叶兽",
+      "evolvesTo": [
+        {
+          "no": 37,
+          "name": "狂猴",
+          "condition": "Lv.18"
+        }
+      ]
+    },
+    "037": {
+      "name": "狂猴",
+      "evolvesTo": [
+        {
+          "no": 38,
+          "name": "巨猛怪",
+          "condition": "Lv.36"
+        }
+      ]
+    },
+    "039": {
+      "name": "凯西",
+      "evolvesTo": [
+        {
+          "no": 40,
+          "name": "勇吉拉",
+          "condition": "Lv.16"
+        }
+      ]
+    },
+    "040": {
+      "name": "勇吉拉",
+      "evolvesTo": [
+        {
+          "no": 41,
+          "name": "胡地",
+          "condition": "Lv.35"
+        }
+      ]
+    },
+    "042": {
+      "name": "钻地虫",
+      "evolvesTo": [
+        {
+          "no": 43,
+          "name": "双翅蜂",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "045": {
+      "name": "小奇奇",
+      "evolvesTo": [
+        {
+          "no": 46,
+          "name": "高木兽",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "046": {
+      "name": "高木兽",
+      "evolvesTo": [
+        {
+          "no": 47,
+          "name": "巴林",
+          "condition": "Lv.40"
+        }
+      ]
+    },
+    "048": {
+      "name": "笑熊",
+      "evolvesTo": [
+        {
+          "no": 49,
+          "name": "大熊怪",
+          "condition": "Lv.24"
+        }
+      ]
+    },
+    "050": {
+      "name": "角金鱼",
+      "evolvesTo": [
+        {
+          "no": 51,
+          "name": "金鱼王",
+          "condition": "Lv.33"
+        }
+      ]
+    },
+    "052": {
+      "name": "鲤鱼王",
+      "evolvesTo": [
+        {
+          "no": 53,
+          "name": "暴鲤龙",
+          "condition": "Lv.20"
+        }
+      ]
+    },
+    "054": {
+      "name": "利利鼠",
+      "evolvesTo": [
+        {
+          "no": 55,
+          "name": "水鼠",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "055": {
+      "name": "水鼠",
+      "evolvesTo": [
+        {
+          "no": 56,
+          "name": "大水鼠",
+          "condition": "Lv.18"
+        }
+      ]
+    },
+    "057": {
+      "name": "小拳石",
+      "evolvesTo": [
+        {
+          "no": 58,
+          "name": "隆隆石",
+          "condition": "Lv.25"
+        }
+      ]
+    },
+    "058": {
+      "name": "隆隆石",
+      "evolvesTo": [
+        {
+          "no": 59,
+          "name": "隆隆岩",
+          "condition": "Lv.43"
+        }
+      ]
+    },
+    "061": {
+      "name": "小松鼠",
+      "evolvesTo": [
+        {
+          "no": 62,
+          "name": "大松鼠",
+          "condition": "月亮石"
+        }
+      ]
+    },
+    "063": {
+      "name": "超音蝠",
+      "evolvesTo": [
+        {
+          "no": 64,
+          "name": "大嘴蝠",
+          "condition": "Lv.22"
+        }
+      ]
+    },
+    "064": {
+      "name": "大嘴蝠",
+      "evolvesTo": [
+        {
+          "no": 65,
+          "name": "双翼蝠",
+          "condition": "亲密度"
+        }
+      ]
+    },
+    "066": {
+      "name": "玛瑙水母",
+      "evolvesTo": [
+        {
+          "no": 67,
+          "name": "毒刺水母",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "070": {
+      "name": "小小龙",
+      "evolvesTo": [
+        {
+          "no": 71,
+          "name": "小龙",
+          "condition": "Lv.32"
+        }
+      ]
+    },
+    "071": {
+      "name": "小龙",
+      "evolvesTo": [
+        {
+          "no": 72,
+          "name": "狂暴龙",
+          "condition": "Lv.42"
+        }
+      ]
+    },
+    "073": {
+      "name": "腕力",
+      "evolvesTo": [
+        {
+          "no": 74,
+          "name": "豪力",
+          "condition": "Lv.28"
+        }
+      ]
+    },
+    "074": {
+      "name": "豪力",
+      "evolvesTo": [
+        {
+          "no": 75,
+          "name": "怪力",
+          "condition": "Lv.45"
+        }
+      ]
+    },
+    "076": {
+      "name": "冥思兽",
+      "evolvesTo": [
+        {
+          "no": 77,
+          "name": "佳雷木",
+          "condition": "Lv.37"
+        }
+      ]
+    },
+    "078": {
+      "name": "电光怪",
+      "evolvesTo": [
+        {
+          "no": 79,
+          "name": "雷电兽",
+          "condition": "Lv.26"
+        }
+      ]
+    },
+    "082": {
+      "name": "小磁怪",
+      "evolvesTo": [
+        {
+          "no": 83,
+          "name": "三合一磁怪",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "084": {
+      "name": "雷电球",
+      "evolvesTo": [
+        {
+          "no": 85,
+          "name": "顽皮弹",
+          "condition": "Lv.30"
+        },
+        {
+          "no": 90,
+          "name": "大王花",
+          "condition": "叶之石"
+        },
+        {
+          "no": 89,
+          "name": "臭臭花┤",
+          "condition": "Lv.21"
+        },
+        {
+          "no": 91,
+          "name": "美丽花",
+          "condition": "太阳石"
+        }
+      ]
+    },
+    "092": {
+      "name": "多多",
+      "evolvesTo": [
+        {
+          "no": 93,
+          "name": "多多利",
+          "condition": "Lv.31"
+        }
+      ]
+    },
+    "095": {
+      "name": "库林怪",
+      "evolvesTo": [
+        {
+          "no": 96,
+          "name": "玛奇怪",
+          "condition": "Lv.26"
+        }
+      ]
+    },
+    "097": {
+      "name": "巴尼亚",
+      "evolvesTo": [
+        {
+          "no": 98,
+          "name": "尼亚兽",
+          "condition": "Lv.30"
+        }
+      ]
+    },
+    "099": {
+      "name": "皮皮鲸",
+      "evolvesTo": [
+        {
+          "no": 100,
+          "name": "巨鲸",
+          "condition": "Lv.40"
+        }
+      ]
+    }
+  }
+}

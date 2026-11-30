@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "source": "精灵繁殖指南（通用资料大全）",
+    "note": "种族相同 = 双方编号相同或双方有进化关系。生蛋分组见图鉴各 PM 的 egg_groups 字段。"
+  },
+  "eggMechanics": "将一对可生蛋的精灵放进饲育屋后，每走 256 步就有几率出现蛋，出蛋几率 = α ÷ 100",
+  "alphaTable": [
+    {
+      "trainerIdDiff": true,
+      "speciesSame": true,
+      "alpha": 70,
+      "note": "ID不同+种族相同：最容易出蛋"
+    },
+    {
+      "trainerIdDiff": false,
+      "speciesSame": true,
+      "alpha": 50,
+      "note": "自己的两只+种族相同"
+    },
+    {
+      "trainerIdDiff": true,
+      "speciesSame": false,
+      "alpha": 50,
+      "note": "ID不同+种族不同"
+    },
+    {
+      "trainerIdDiff": false,
+      "speciesSame": false,
+      "alpha": 20,
+      "note": "自己的两只+种族不同：最难出蛋"
+    }
+  ],
+  "ivInheritance": {
+    "rule": "子女的个体值任意三项遗传自父母：一项来自父方，一项来自母方，第三项随机取父方或母方"
+  }
+}

@@ -1,0 +1,3201 @@
+{
+  "_meta": {
+    "description": "第 4 世代及以后（#387–#1025）的宝可梦名称表，仅用于生成精确的「超出支持范围」提示，不用于作答。",
+    "count": 532,
+    "source": "PokeAPI pokemon_species_names.csv (zh-Hans)"
+  },
+  "names": [
+    {
+      "no": "531",
+      "name": "差不多娃娃",
+      "en": "Audino",
+      "gen": 5
+    },
+    {
+      "no": "548",
+      "name": "百合根娃娃",
+      "en": "Petilil",
+      "gen": 5
+    },
+    {
+      "no": "554",
+      "name": "火红不倒翁",
+      "en": "Darumaka",
+      "gen": 5
+    },
+    {
+      "no": "556",
+      "name": "沙铃仙人掌",
+      "en": "Maractus",
+      "gen": 5
+    },
+    {
+      "no": "577",
+      "name": "单卵细胞球",
+      "en": "Solosis",
+      "gen": 5
+    },
+    {
+      "no": "578",
+      "name": "双卵细胞球",
+      "en": "Duosion",
+      "gen": 5
+    },
+    {
+      "no": "579",
+      "name": "人造细胞卵",
+      "en": "Reuniclus",
+      "gen": 5
+    },
+    {
+      "no": "584",
+      "name": "双倍多多冰",
+      "en": "Vanilluxe",
+      "gen": 5
+    },
+    {
+      "no": "604",
+      "name": "麻麻鳗鱼王",
+      "en": "Eelektross",
+      "gen": 5
+    },
+    {
+      "no": "609",
+      "name": "水晶灯火灵",
+      "en": "Chandelure",
+      "gen": 5
+    },
+    {
+      "no": "626",
+      "name": "爆炸头水牛",
+      "en": "Bouffalant",
+      "gen": 5
+    },
+    {
+      "no": "649",
+      "name": "盖诺赛克特",
+      "en": "Genesect",
+      "gen": 5
+    },
+    {
+      "no": "716",
+      "name": "哲尔尼亚斯",
+      "en": "Xerneas",
+      "gen": 6
+    },
+    {
+      "no": "717",
+      "name": "伊裴尔塔尔",
+      "en": "Yveltal",
+      "gen": 6
+    },
+    {
+      "no": "721",
+      "name": "波尔凯尼恩",
+      "en": "Volcanion",
+      "gen": 6
+    },
+    {
+      "no": "727",
+      "name": "炽焰咆哮虎",
+      "en": "Incineroar",
+      "gen": 7
+    },
+    {
+      "no": "736",
+      "name": "强颚鸡母虫",
+      "en": "Grubbin",
+      "gen": 7
+    },
+    {
+      "no": "777",
+      "name": "托戈德玛尔",
+      "en": "Togedemaru",
+      "gen": 7
+    },
+    {
+      "no": "779",
+      "name": "磨牙彩皮鱼",
+      "en": "Bruxish",
+      "gen": 7
+    },
+    {
+      "no": "784",
+      "name": "杖尾鳞甲龙",
+      "en": "Kommo-o",
+      "gen": 7
+    },
+    {
+      "no": "785",
+      "name": "卡璞・鸣鸣",
+      "en": "Tapu Koko",
+      "gen": 7
+    },
+    {
+      "no": "786",
+      "name": "卡璞・蝶蝶",
+      "en": "Tapu Lele",
+      "gen": 7
+    },
+    {
+      "no": "787",
+      "name": "卡璞・哞哞",
+      "en": "Tapu Bulu",
+      "gen": 7
+    },
+    {
+      "no": "788",
+      "name": "卡璞・鳍鳍",
+      "en": "Tapu Fini",
+      "gen": 7
+    },
+    {
+      "no": "791",
+      "name": "索尔迦雷欧",
+      "en": "Solgaleo",
+      "gen": 7
+    },
+    {
+      "no": "800",
+      "name": "奈克洛兹玛",
+      "en": "Necrozma",
+      "gen": 7
+    },
+    {
+      "no": "812",
+      "name": "轰擂金刚猩",
+      "en": "Rillaboom",
+      "gen": 8
+    },
+    {
+      "no": "885",
+      "name": "多龙梅西亚",
+      "en": "Dreepy",
+      "gen": 8
+    },
+    {
+      "no": "887",
+      "name": "多龙巴鲁托",
+      "en": "Dragapult",
+      "gen": 8
+    },
+    {
+      "no": "894",
+      "name": "雷吉艾勒奇",
+      "en": "Regieleki",
+      "gen": 8
+    },
+    {
+      "no": "895",
+      "name": "雷吉铎拉戈",
+      "en": "Regidrago",
+      "gen": 8
+    },
+    {
+      "no": "908",
+      "name": "魔幻假面喵",
+      "en": "Meowscarada",
+      "gen": 9
+    },
+    {
+      "no": "911",
+      "name": "骨纹巨声鳄",
+      "en": "Skeledirge",
+      "gen": 9
+    },
+    {
+      "no": "914",
+      "name": "狂欢浪舞鸭",
+      "en": "Quaquaval",
+      "gen": 9
+    },
+    {
+      "no": "1024",
+      "name": "太乐巴戈斯",
+      "en": "Terapagos",
+      "gen": 9
+    },
+    {
+      "no": "494",
+      "name": "比克提尼",
+      "en": "Victini",
+      "gen": 5
+    },
+    {
+      "no": "521",
+      "name": "高傲雉鸡",
+      "en": "Unfezant",
+      "gen": 5
+    },
+    {
+      "no": "523",
+      "name": "雷电斑马",
+      "en": "Zebstrika",
+      "gen": 5
+    },
+    {
+      "no": "527",
+      "name": "滚滚蝙蝠",
+      "en": "Woobat",
+      "gen": 5
+    },
+    {
+      "no": "529",
+      "name": "螺钉地鼠",
+      "en": "Drilbur",
+      "gen": 5
+    },
+    {
+      "no": "530",
+      "name": "龙头地鼠",
+      "en": "Excadrill",
+      "gen": 5
+    },
+    {
+      "no": "532",
+      "name": "搬运小匠",
+      "en": "Timburr",
+      "gen": 5
+    },
+    {
+      "no": "533",
+      "name": "铁骨土人",
+      "en": "Gurdurr",
+      "gen": 5
+    },
+    {
+      "no": "534",
+      "name": "修建老匠",
+      "en": "Conkeldurr",
+      "gen": 5
+    },
+    {
+      "no": "543",
+      "name": "百足蜈蚣",
+      "en": "Venipede",
+      "gen": 5
+    },
+    {
+      "no": "549",
+      "name": "裙儿小姐",
+      "en": "Lilligant",
+      "gen": 5
+    },
+    {
+      "no": "550",
+      "name": "野蛮鲈鱼",
+      "en": "Basculin",
+      "gen": 5
+    },
+    {
+      "no": "555",
+      "name": "达摩狒狒",
+      "en": "Darmanitan",
+      "gen": 5
+    },
+    {
+      "no": "558",
+      "name": "岩殿居蟹",
+      "en": "Crustle",
+      "gen": 5
+    },
+    {
+      "no": "559",
+      "name": "滑滑小子",
+      "en": "Scraggy",
+      "gen": 5
+    },
+    {
+      "no": "560",
+      "name": "头巾混混",
+      "en": "Scrafty",
+      "gen": 5
+    },
+    {
+      "no": "562",
+      "name": "哭哭面具",
+      "en": "Yamask",
+      "gen": 5
+    },
+    {
+      "no": "564",
+      "name": "原盖海龟",
+      "en": "Tirtouga",
+      "gen": 5
+    },
+    {
+      "no": "565",
+      "name": "肋骨海龟",
+      "en": "Carracosta",
+      "gen": 5
+    },
+    {
+      "no": "566",
+      "name": "始祖小鸟",
+      "en": "Archen",
+      "gen": 5
+    },
+    {
+      "no": "567",
+      "name": "始祖大鸟",
+      "en": "Archeops",
+      "gen": 5
+    },
+    {
+      "no": "571",
+      "name": "索罗亚克",
+      "en": "Zoroark",
+      "gen": 5
+    },
+    {
+      "no": "572",
+      "name": "泡沫栗鼠",
+      "en": "Minccino",
+      "gen": 5
+    },
+    {
+      "no": "573",
+      "name": "奇诺栗鼠",
+      "en": "Cinccino",
+      "gen": 5
+    },
+    {
+      "no": "574",
+      "name": "哥德宝宝",
+      "en": "Gothita",
+      "gen": 5
+    },
+    {
+      "no": "575",
+      "name": "哥德小童",
+      "en": "Gothorita",
+      "gen": 5
+    },
+    {
+      "no": "576",
+      "name": "哥德小姐",
+      "en": "Gothitelle",
+      "gen": 5
+    },
+    {
+      "no": "589",
+      "name": "骑士蜗牛",
+      "en": "Escavalier",
+      "gen": 5
+    },
+    {
+      "no": "590",
+      "name": "哎呀球菇",
+      "en": "Foongus",
+      "gen": 5
+    },
+    {
+      "no": "591",
+      "name": "败露球菇",
+      "en": "Amoonguss",
+      "gen": 5
+    },
+    {
+      "no": "594",
+      "name": "保姆曼波",
+      "en": "Alomomola",
+      "gen": 5
+    },
+    {
+      "no": "597",
+      "name": "种子铁球",
+      "en": "Ferroseed",
+      "gen": 5
+    },
+    {
+      "no": "598",
+      "name": "坚果哑铃",
+      "en": "Ferrothorn",
+      "gen": 5
+    },
+    {
+      "no": "602",
+      "name": "麻麻小鱼",
+      "en": "Tynamo",
+      "gen": 5
+    },
+    {
+      "no": "608",
+      "name": "灯火幽灵",
+      "en": "Lampent",
+      "gen": 5
+    },
+    {
+      "no": "612",
+      "name": "双斧战龙",
+      "en": "Haxorus",
+      "gen": 5
+    },
+    {
+      "no": "615",
+      "name": "几何雪花",
+      "en": "Cryogonal",
+      "gen": 5
+    },
+    {
+      "no": "622",
+      "name": "泥偶小人",
+      "en": "Golett",
+      "gen": 5
+    },
+    {
+      "no": "623",
+      "name": "泥偶巨人",
+      "en": "Golurk",
+      "gen": 5
+    },
+    {
+      "no": "624",
+      "name": "驹刀小兵",
+      "en": "Pawniard",
+      "gen": 5
+    },
+    {
+      "no": "625",
+      "name": "劈斩司令",
+      "en": "Bisharp",
+      "gen": 5
+    },
+    {
+      "no": "627",
+      "name": "毛头小鹰",
+      "en": "Rufflet",
+      "gen": 5
+    },
+    {
+      "no": "628",
+      "name": "勇士雄鹰",
+      "en": "Braviary",
+      "gen": 5
+    },
+    {
+      "no": "629",
+      "name": "秃鹰丫头",
+      "en": "Vullaby",
+      "gen": 5
+    },
+    {
+      "no": "634",
+      "name": "双首暴龙",
+      "en": "Zweilous",
+      "gen": 5
+    },
+    {
+      "no": "635",
+      "name": "三首恶龙",
+      "en": "Hydreigon",
+      "gen": 5
+    },
+    {
+      "no": "638",
+      "name": "勾帕路翁",
+      "en": "Cobalion",
+      "gen": 5
+    },
+    {
+      "no": "639",
+      "name": "代拉基翁",
+      "en": "Terrakion",
+      "gen": 5
+    },
+    {
+      "no": "640",
+      "name": "毕力吉翁",
+      "en": "Virizion",
+      "gen": 5
+    },
+    {
+      "no": "643",
+      "name": "莱希拉姆",
+      "en": "Reshiram",
+      "gen": 5
+    },
+    {
+      "no": "644",
+      "name": "捷克罗姆",
+      "en": "Zekrom",
+      "gen": 5
+    },
+    {
+      "no": "647",
+      "name": "凯路迪欧",
+      "en": "Keldeo",
+      "gen": 5
+    },
+    {
+      "no": "648",
+      "name": "美洛耶塔",
+      "en": "Meloetta",
+      "gen": 5
+    },
+    {
+      "no": "651",
+      "name": "胖胖哈力",
+      "en": "Quilladin",
+      "gen": 6
+    },
+    {
+      "no": "652",
+      "name": "布里卡隆",
+      "en": "Chesnaught",
+      "gen": 6
+    },
+    {
+      "no": "654",
+      "name": "长尾火狐",
+      "en": "Braixen",
+      "gen": 6
+    },
+    {
+      "no": "655",
+      "name": "妖火红狐",
+      "en": "Delphox",
+      "gen": 6
+    },
+    {
+      "no": "656",
+      "name": "呱呱泡蛙",
+      "en": "Froakie",
+      "gen": 6
+    },
+    {
+      "no": "658",
+      "name": "甲贺忍蛙",
+      "en": "Greninja",
+      "gen": 6
+    },
+    {
+      "no": "671",
+      "name": "花洁夫人",
+      "en": "Florges",
+      "gen": 6
+    },
+    {
+      "no": "672",
+      "name": "坐骑小羊",
+      "en": "Skiddo",
+      "gen": 6
+    },
+    {
+      "no": "673",
+      "name": "坐骑山羊",
+      "en": "Gogoat",
+      "gen": 6
+    },
+    {
+      "no": "674",
+      "name": "顽皮熊猫",
+      "en": "Pancham",
+      "gen": 6
+    },
+    {
+      "no": "675",
+      "name": "霸道熊猫",
+      "en": "Pangoro",
+      "gen": 6
+    },
+    {
+      "no": "676",
+      "name": "多丽米亚",
+      "en": "Furfrou",
+      "gen": 6
+    },
+    {
+      "no": "678",
+      "name": "超能妙喵",
+      "en": "Meowstic",
+      "gen": 6
+    },
+    {
+      "no": "681",
+      "name": "坚盾剑怪",
+      "en": "Aegislash",
+      "gen": 6
+    },
+    {
+      "no": "684",
+      "name": "绵绵泡芙",
+      "en": "Swirlix",
+      "gen": 6
+    },
+    {
+      "no": "689",
+      "name": "龟足巨铠",
+      "en": "Barbaracle",
+      "gen": 6
+    },
+    {
+      "no": "692",
+      "name": "铁臂枪虾",
+      "en": "Clauncher",
+      "gen": 6
+    },
+    {
+      "no": "693",
+      "name": "钢炮臂虾",
+      "en": "Clawitzer",
+      "gen": 6
+    },
+    {
+      "no": "695",
+      "name": "光电伞蜥",
+      "en": "Heliolisk",
+      "gen": 6
+    },
+    {
+      "no": "696",
+      "name": "宝宝暴龙",
+      "en": "Tyrunt",
+      "gen": 6
+    },
+    {
+      "no": "699",
+      "name": "冰雪巨龙",
+      "en": "Aurorus",
+      "gen": 6
+    },
+    {
+      "no": "700",
+      "name": "仙子伊布",
+      "en": "Sylveon",
+      "gen": 6
+    },
+    {
+      "no": "701",
+      "name": "摔角鹰人",
+      "en": "Hawlucha",
+      "gen": 6
+    },
+    {
+      "no": "711",
+      "name": "南瓜怪人",
+      "en": "Gourgeist",
+      "gen": 6
+    },
+    {
+      "no": "718",
+      "name": "基格尔德",
+      "en": "Zygarde",
+      "gen": 6
+    },
+    {
+      "no": "724",
+      "name": "狙射树枭",
+      "en": "Decidueye",
+      "gen": 7
+    },
+    {
+      "no": "728",
+      "name": "球球海狮",
+      "en": "Popplio",
+      "gen": 7
+    },
+    {
+      "no": "729",
+      "name": "花漾海狮",
+      "en": "Brionne",
+      "gen": 7
+    },
+    {
+      "no": "730",
+      "name": "西狮海壬",
+      "en": "Primarina",
+      "gen": 7
+    },
+    {
+      "no": "732",
+      "name": "喇叭啄鸟",
+      "en": "Trumbeak",
+      "gen": 7
+    },
+    {
+      "no": "733",
+      "name": "铳嘴大鸟",
+      "en": "Toucannon",
+      "gen": 7
+    },
+    {
+      "no": "735",
+      "name": "猫鼬探长",
+      "en": "Gumshoos",
+      "gen": 7
+    },
+    {
+      "no": "738",
+      "name": "锹农炮虫",
+      "en": "Vikavolt",
+      "gen": 7
+    },
+    {
+      "no": "740",
+      "name": "好胜毛蟹",
+      "en": "Crabominable",
+      "gen": 7
+    },
+    {
+      "no": "743",
+      "name": "蝶结萌虻",
+      "en": "Ribombee",
+      "gen": 7
+    },
+    {
+      "no": "745",
+      "name": "鬃岩狼人",
+      "en": "Lycanroc",
+      "gen": 7
+    },
+    {
+      "no": "750",
+      "name": "重泥挽马",
+      "en": "Mudsdale",
+      "gen": 7
+    },
+    {
+      "no": "756",
+      "name": "灯罩夜菇",
+      "en": "Shiinotic",
+      "gen": 7
+    },
+    {
+      "no": "757",
+      "name": "夜盗火蜥",
+      "en": "Salandit",
+      "gen": 7
+    },
+    {
+      "no": "763",
+      "name": "甜冷美后",
+      "en": "Tsareena",
+      "gen": 7
+    },
+    {
+      "no": "764",
+      "name": "花疗环环",
+      "en": "Comfey",
+      "gen": 7
+    },
+    {
+      "no": "768",
+      "name": "具甲武者",
+      "en": "Golisopod",
+      "gen": 7
+    },
+    {
+      "no": "770",
+      "name": "噬沙堡爷",
+      "en": "Palossand",
+      "gen": 7
+    },
+    {
+      "no": "772",
+      "name": "属性：空",
+      "en": "Type: Null",
+      "gen": 7
+    },
+    {
+      "no": "773",
+      "name": "银伴战兽",
+      "en": "Silvally",
+      "gen": 7
+    },
+    {
+      "no": "775",
+      "name": "树枕尾熊",
+      "en": "Komala",
+      "gen": 7
+    },
+    {
+      "no": "776",
+      "name": "爆焰龟兽",
+      "en": "Turtonator",
+      "gen": 7
+    },
+    {
+      "no": "781",
+      "name": "破破舵轮",
+      "en": "Dhelmise",
+      "gen": 7
+    },
+    {
+      "no": "789",
+      "name": "科斯莫古",
+      "en": "Cosmog",
+      "gen": 7
+    },
+    {
+      "no": "790",
+      "name": "科斯莫姆",
+      "en": "Cosmoem",
+      "gen": 7
+    },
+    {
+      "no": "792",
+      "name": "露奈雅拉",
+      "en": "Lunala",
+      "gen": 7
+    },
+    {
+      "no": "793",
+      "name": "虚吾伊德",
+      "en": "Nihilego",
+      "gen": 7
+    },
+    {
+      "no": "795",
+      "name": "费洛美螂",
+      "en": "Pheromosa",
+      "gen": 7
+    },
+    {
+      "no": "797",
+      "name": "铁火辉夜",
+      "en": "Celesteela",
+      "gen": 7
+    },
+    {
+      "no": "799",
+      "name": "恶食大王",
+      "en": "Guzzlord",
+      "gen": 7
+    },
+    {
+      "no": "801",
+      "name": "玛机雅娜",
+      "en": "Magearna",
+      "gen": 7
+    },
+    {
+      "no": "804",
+      "name": "四颚针龙",
+      "en": "Naganadel",
+      "gen": 7
+    },
+    {
+      "no": "806",
+      "name": "砰头小丑",
+      "en": "Blacephalon",
+      "gen": 7
+    },
+    {
+      "no": "807",
+      "name": "捷拉奥拉",
+      "en": "Zeraora",
+      "gen": 7
+    },
+    {
+      "no": "809",
+      "name": "美录梅塔",
+      "en": "Melmetal",
+      "gen": 7
+    },
+    {
+      "no": "814",
+      "name": "腾蹴小将",
+      "en": "Raboot",
+      "gen": 8
+    },
+    {
+      "no": "815",
+      "name": "闪焰王牌",
+      "en": "Cinderace",
+      "gen": 8
+    },
+    {
+      "no": "818",
+      "name": "千面避役",
+      "en": "Inteleon",
+      "gen": 8
+    },
+    {
+      "no": "819",
+      "name": "贪心栗鼠",
+      "en": "Skwovet",
+      "gen": 8
+    },
+    {
+      "no": "820",
+      "name": "藏饱栗鼠",
+      "en": "Greedent",
+      "gen": 8
+    },
+    {
+      "no": "826",
+      "name": "以欧路普",
+      "en": "Orbeetle",
+      "gen": 8
+    },
+    {
+      "no": "832",
+      "name": "毛毛角羊",
+      "en": "Dubwool",
+      "gen": 8
+    },
+    {
+      "no": "847",
+      "name": "戽斗尖梭",
+      "en": "Barraskewda",
+      "gen": 8
+    },
+    {
+      "no": "849",
+      "name": "颤弦蝾螈",
+      "en": "Toxtricity",
+      "gen": 8
+    },
+    {
+      "no": "853",
+      "name": "八爪武师",
+      "en": "Grapploct",
+      "gen": 8
+    },
+    {
+      "no": "856",
+      "name": "迷布莉姆",
+      "en": "Hatenna",
+      "gen": 8
+    },
+    {
+      "no": "857",
+      "name": "提布莉姆",
+      "en": "Hattrem",
+      "gen": 8
+    },
+    {
+      "no": "858",
+      "name": "布莉姆温",
+      "en": "Hatterene",
+      "gen": 8
+    },
+    {
+      "no": "859",
+      "name": "捣蛋小妖",
+      "en": "Impidimp",
+      "gen": 8
+    },
+    {
+      "no": "861",
+      "name": "长毛巨魔",
+      "en": "Grimmsnarl",
+      "gen": 8
+    },
+    {
+      "no": "864",
+      "name": "魔灵珊瑚",
+      "en": "Cursola",
+      "gen": 8
+    },
+    {
+      "no": "866",
+      "name": "踏冰人偶",
+      "en": "Mr. Rime",
+      "gen": 8
+    },
+    {
+      "no": "871",
+      "name": "啪嚓海胆",
+      "en": "Pincurchin",
+      "gen": 8
+    },
+    {
+      "no": "877",
+      "name": "莫鲁贝可",
+      "en": "Morpeko",
+      "gen": 8
+    },
+    {
+      "no": "879",
+      "name": "大王铜象",
+      "en": "Copperajah",
+      "gen": 8
+    },
+    {
+      "no": "881",
+      "name": "雷鸟海兽",
+      "en": "Arctozolt",
+      "gen": 8
+    },
+    {
+      "no": "883",
+      "name": "鳃鱼海兽",
+      "en": "Arctovish",
+      "gen": 8
+    },
+    {
+      "no": "889",
+      "name": "藏玛然特",
+      "en": "Zamazenta",
+      "gen": 8
+    },
+    {
+      "no": "890",
+      "name": "无极汰那",
+      "en": "Eternatus",
+      "gen": 8
+    },
+    {
+      "no": "892",
+      "name": "武道熊师",
+      "en": "Urshifu",
+      "gen": 8
+    },
+    {
+      "no": "900",
+      "name": "劈斧螳螂",
+      "en": "Kleavor",
+      "gen": 8
+    },
+    {
+      "no": "902",
+      "name": "幽尾玄鱼",
+      "en": "Basculegion",
+      "gen": 8
+    },
+    {
+      "no": "923",
+      "name": "巴布土拨",
+      "en": "Pawmot",
+      "gen": 9
+    },
+    {
+      "no": "934",
+      "name": "盐石巨灵",
+      "en": "Garganacl",
+      "gen": 9
+    },
+    {
+      "no": "936",
+      "name": "红莲铠骑",
+      "en": "Armarouge",
+      "gen": 9
+    },
+    {
+      "no": "937",
+      "name": "苍炎刃鬼",
+      "en": "Ceruledge",
+      "gen": 9
+    },
+    {
+      "no": "941",
+      "name": "大电海燕",
+      "en": "Kilowattrel",
+      "gen": 9
+    },
+    {
+      "no": "947",
+      "name": "怖纳噬草",
+      "en": "Brambleghast",
+      "gen": 9
+    },
+    {
+      "no": "948",
+      "name": "原野水母",
+      "en": "Toedscool",
+      "gen": 9
+    },
+    {
+      "no": "949",
+      "name": "陆地水母",
+      "en": "Toedscruel",
+      "gen": 9
+    },
+    {
+      "no": "956",
+      "name": "超能艳鸵",
+      "en": "Espathra",
+      "gen": 9
+    },
+    {
+      "no": "961",
+      "name": "三海地鼠",
+      "en": "Wugtrio",
+      "gen": 9
+    },
+    {
+      "no": "963",
+      "name": "波普海豚",
+      "en": "Finizen",
+      "gen": 9
+    },
+    {
+      "no": "966",
+      "name": "普隆隆姆",
+      "en": "Revavroom",
+      "gen": 9
+    },
+    {
+      "no": "982",
+      "name": "土龙节节",
+      "en": "Dudunsparce",
+      "gen": 9
+    },
+    {
+      "no": "983",
+      "name": "仆刀将军",
+      "en": "Kingambit",
+      "gen": 9
+    },
+    {
+      "no": "1013",
+      "name": "来悲粗茶",
+      "en": "Sinistcha",
+      "gen": 9
+    },
+    {
+      "no": "1018",
+      "name": "铝钢桥龙",
+      "en": "Archaludon",
+      "gen": 9
+    },
+    {
+      "no": "1019",
+      "name": "蜜集大蛇",
+      "en": "Hydrapple",
+      "gen": 9
+    },
+    {
+      "no": "495",
+      "name": "藤藤蛇",
+      "en": "Snivy",
+      "gen": 5
+    },
+    {
+      "no": "496",
+      "name": "青藤蛇",
+      "en": "Servine",
+      "gen": 5
+    },
+    {
+      "no": "497",
+      "name": "君主蛇",
+      "en": "Serperior",
+      "gen": 5
+    },
+    {
+      "no": "498",
+      "name": "暖暖猪",
+      "en": "Tepig",
+      "gen": 5
+    },
+    {
+      "no": "499",
+      "name": "炒炒猪",
+      "en": "Pignite",
+      "gen": 5
+    },
+    {
+      "no": "500",
+      "name": "炎武王",
+      "en": "Emboar",
+      "gen": 5
+    },
+    {
+      "no": "501",
+      "name": "水水獭",
+      "en": "Oshawott",
+      "gen": 5
+    },
+    {
+      "no": "502",
+      "name": "双刃丸",
+      "en": "Dewott",
+      "gen": 5
+    },
+    {
+      "no": "503",
+      "name": "大剑鬼",
+      "en": "Samurott",
+      "gen": 5
+    },
+    {
+      "no": "504",
+      "name": "探探鼠",
+      "en": "Patrat",
+      "gen": 5
+    },
+    {
+      "no": "505",
+      "name": "步哨鼠",
+      "en": "Watchog",
+      "gen": 5
+    },
+    {
+      "no": "506",
+      "name": "小约克",
+      "en": "Lillipup",
+      "gen": 5
+    },
+    {
+      "no": "507",
+      "name": "哈约克",
+      "en": "Herdier",
+      "gen": 5
+    },
+    {
+      "no": "508",
+      "name": "长毛狗",
+      "en": "Stoutland",
+      "gen": 5
+    },
+    {
+      "no": "509",
+      "name": "扒手猫",
+      "en": "Purrloin",
+      "gen": 5
+    },
+    {
+      "no": "511",
+      "name": "花椰猴",
+      "en": "Pansage",
+      "gen": 5
+    },
+    {
+      "no": "512",
+      "name": "花椰猿",
+      "en": "Simisage",
+      "gen": 5
+    },
+    {
+      "no": "513",
+      "name": "爆香猴",
+      "en": "Pansear",
+      "gen": 5
+    },
+    {
+      "no": "514",
+      "name": "爆香猿",
+      "en": "Simisear",
+      "gen": 5
+    },
+    {
+      "no": "515",
+      "name": "冷水猴",
+      "en": "Panpour",
+      "gen": 5
+    },
+    {
+      "no": "516",
+      "name": "冷水猿",
+      "en": "Simipour",
+      "gen": 5
+    },
+    {
+      "no": "517",
+      "name": "食梦梦",
+      "en": "Munna",
+      "gen": 5
+    },
+    {
+      "no": "518",
+      "name": "梦梦蚀",
+      "en": "Musharna",
+      "gen": 5
+    },
+    {
+      "no": "519",
+      "name": "豆豆鸽",
+      "en": "Pidove",
+      "gen": 5
+    },
+    {
+      "no": "520",
+      "name": "咕咕鸽",
+      "en": "Tranquill",
+      "gen": 5
+    },
+    {
+      "no": "522",
+      "name": "斑斑马",
+      "en": "Blitzle",
+      "gen": 5
+    },
+    {
+      "no": "524",
+      "name": "石丸子",
+      "en": "Roggenrola",
+      "gen": 5
+    },
+    {
+      "no": "525",
+      "name": "地幔岩",
+      "en": "Boldore",
+      "gen": 5
+    },
+    {
+      "no": "526",
+      "name": "庞岩怪",
+      "en": "Gigalith",
+      "gen": 5
+    },
+    {
+      "no": "528",
+      "name": "心蝙蝠",
+      "en": "Swoobat",
+      "gen": 5
+    },
+    {
+      "no": "535",
+      "name": "圆蝌蚪",
+      "en": "Tympole",
+      "gen": 5
+    },
+    {
+      "no": "536",
+      "name": "蓝蟾蜍",
+      "en": "Palpitoad",
+      "gen": 5
+    },
+    {
+      "no": "537",
+      "name": "蟾蜍王",
+      "en": "Seismitoad",
+      "gen": 5
+    },
+    {
+      "no": "538",
+      "name": "投摔鬼",
+      "en": "Throh",
+      "gen": 5
+    },
+    {
+      "no": "539",
+      "name": "打击鬼",
+      "en": "Sawk",
+      "gen": 5
+    },
+    {
+      "no": "540",
+      "name": "虫宝包",
+      "en": "Sewaddle",
+      "gen": 5
+    },
+    {
+      "no": "541",
+      "name": "宝包茧",
+      "en": "Swadloon",
+      "gen": 5
+    },
+    {
+      "no": "542",
+      "name": "保姆虫",
+      "en": "Leavanny",
+      "gen": 5
+    },
+    {
+      "no": "544",
+      "name": "车轮球",
+      "en": "Whirlipede",
+      "gen": 5
+    },
+    {
+      "no": "545",
+      "name": "蜈蚣王",
+      "en": "Scolipede",
+      "gen": 5
+    },
+    {
+      "no": "546",
+      "name": "木棉球",
+      "en": "Cottonee",
+      "gen": 5
+    },
+    {
+      "no": "547",
+      "name": "风妖精",
+      "en": "Whimsicott",
+      "gen": 5
+    },
+    {
+      "no": "551",
+      "name": "黑眼鳄",
+      "en": "Sandile",
+      "gen": 5
+    },
+    {
+      "no": "552",
+      "name": "混混鳄",
+      "en": "Krokorok",
+      "gen": 5
+    },
+    {
+      "no": "553",
+      "name": "流氓鳄",
+      "en": "Krookodile",
+      "gen": 5
+    },
+    {
+      "no": "557",
+      "name": "石居蟹",
+      "en": "Dwebble",
+      "gen": 5
+    },
+    {
+      "no": "561",
+      "name": "象征鸟",
+      "en": "Sigilyph",
+      "gen": 5
+    },
+    {
+      "no": "563",
+      "name": "迭失棺",
+      "en": "Cofagrigus",
+      "gen": 5
+    },
+    {
+      "no": "568",
+      "name": "破破袋",
+      "en": "Trubbish",
+      "gen": 5
+    },
+    {
+      "no": "569",
+      "name": "灰尘山",
+      "en": "Garbodor",
+      "gen": 5
+    },
+    {
+      "no": "570",
+      "name": "索罗亚",
+      "en": "Zorua",
+      "gen": 5
+    },
+    {
+      "no": "580",
+      "name": "鸭宝宝",
+      "en": "Ducklett",
+      "gen": 5
+    },
+    {
+      "no": "581",
+      "name": "舞天鹅",
+      "en": "Swanna",
+      "gen": 5
+    },
+    {
+      "no": "582",
+      "name": "迷你冰",
+      "en": "Vanillite",
+      "gen": 5
+    },
+    {
+      "no": "583",
+      "name": "多多冰",
+      "en": "Vanillish",
+      "gen": 5
+    },
+    {
+      "no": "585",
+      "name": "四季鹿",
+      "en": "Deerling",
+      "gen": 5
+    },
+    {
+      "no": "586",
+      "name": "萌芽鹿",
+      "en": "Sawsbuck",
+      "gen": 5
+    },
+    {
+      "no": "587",
+      "name": "电飞鼠",
+      "en": "Emolga",
+      "gen": 5
+    },
+    {
+      "no": "588",
+      "name": "盖盖虫",
+      "en": "Karrablast",
+      "gen": 5
+    },
+    {
+      "no": "592",
+      "name": "轻飘飘",
+      "en": "Frillish",
+      "gen": 5
+    },
+    {
+      "no": "593",
+      "name": "胖嘟嘟",
+      "en": "Jellicent",
+      "gen": 5
+    },
+    {
+      "no": "595",
+      "name": "电电虫",
+      "en": "Joltik",
+      "gen": 5
+    },
+    {
+      "no": "596",
+      "name": "电蜘蛛",
+      "en": "Galvantula",
+      "gen": 5
+    },
+    {
+      "no": "599",
+      "name": "齿轮儿",
+      "en": "Klink",
+      "gen": 5
+    },
+    {
+      "no": "600",
+      "name": "齿轮组",
+      "en": "Klang",
+      "gen": 5
+    },
+    {
+      "no": "601",
+      "name": "齿轮怪",
+      "en": "Klinklang",
+      "gen": 5
+    },
+    {
+      "no": "603",
+      "name": "麻麻鳗",
+      "en": "Eelektrik",
+      "gen": 5
+    },
+    {
+      "no": "605",
+      "name": "小灰怪",
+      "en": "Elgyem",
+      "gen": 5
+    },
+    {
+      "no": "606",
+      "name": "大宇怪",
+      "en": "Beheeyem",
+      "gen": 5
+    },
+    {
+      "no": "607",
+      "name": "烛光灵",
+      "en": "Litwick",
+      "gen": 5
+    },
+    {
+      "no": "611",
+      "name": "斧牙龙",
+      "en": "Fraxure",
+      "gen": 5
+    },
+    {
+      "no": "613",
+      "name": "喷嚏熊",
+      "en": "Cubchoo",
+      "gen": 5
+    },
+    {
+      "no": "614",
+      "name": "冻原熊",
+      "en": "Beartic",
+      "gen": 5
+    },
+    {
+      "no": "616",
+      "name": "小嘴蜗",
+      "en": "Shelmet",
+      "gen": 5
+    },
+    {
+      "no": "617",
+      "name": "敏捷虫",
+      "en": "Accelgor",
+      "gen": 5
+    },
+    {
+      "no": "618",
+      "name": "泥巴鱼",
+      "en": "Stunfisk",
+      "gen": 5
+    },
+    {
+      "no": "619",
+      "name": "功夫鼬",
+      "en": "Mienfoo",
+      "gen": 5
+    },
+    {
+      "no": "620",
+      "name": "师父鼬",
+      "en": "Mienshao",
+      "gen": 5
+    },
+    {
+      "no": "621",
+      "name": "赤面龙",
+      "en": "Druddigon",
+      "gen": 5
+    },
+    {
+      "no": "630",
+      "name": "秃鹰娜",
+      "en": "Mandibuzz",
+      "gen": 5
+    },
+    {
+      "no": "631",
+      "name": "熔蚁兽",
+      "en": "Heatmor",
+      "gen": 5
+    },
+    {
+      "no": "633",
+      "name": "单首龙",
+      "en": "Deino",
+      "gen": 5
+    },
+    {
+      "no": "636",
+      "name": "燃烧虫",
+      "en": "Larvesta",
+      "gen": 5
+    },
+    {
+      "no": "637",
+      "name": "火神蛾",
+      "en": "Volcarona",
+      "gen": 5
+    },
+    {
+      "no": "641",
+      "name": "龙卷云",
+      "en": "Tornadus",
+      "gen": 5
+    },
+    {
+      "no": "642",
+      "name": "雷电云",
+      "en": "Thundurus",
+      "gen": 5
+    },
+    {
+      "no": "645",
+      "name": "土地云",
+      "en": "Landorus",
+      "gen": 5
+    },
+    {
+      "no": "646",
+      "name": "酋雷姆",
+      "en": "Kyurem",
+      "gen": 5
+    },
+    {
+      "no": "650",
+      "name": "哈力栗",
+      "en": "Chespin",
+      "gen": 6
+    },
+    {
+      "no": "653",
+      "name": "火狐狸",
+      "en": "Fennekin",
+      "gen": 6
+    },
+    {
+      "no": "657",
+      "name": "呱头蛙",
+      "en": "Frogadier",
+      "gen": 6
+    },
+    {
+      "no": "659",
+      "name": "掘掘兔",
+      "en": "Bunnelby",
+      "gen": 6
+    },
+    {
+      "no": "660",
+      "name": "掘地兔",
+      "en": "Diggersby",
+      "gen": 6
+    },
+    {
+      "no": "661",
+      "name": "小箭雀",
+      "en": "Fletchling",
+      "gen": 6
+    },
+    {
+      "no": "662",
+      "name": "火箭雀",
+      "en": "Fletchinder",
+      "gen": 6
+    },
+    {
+      "no": "663",
+      "name": "烈箭鹰",
+      "en": "Talonflame",
+      "gen": 6
+    },
+    {
+      "no": "664",
+      "name": "粉蝶虫",
+      "en": "Scatterbug",
+      "gen": 6
+    },
+    {
+      "no": "665",
+      "name": "粉蝶蛹",
+      "en": "Spewpa",
+      "gen": 6
+    },
+    {
+      "no": "666",
+      "name": "彩粉蝶",
+      "en": "Vivillon",
+      "gen": 6
+    },
+    {
+      "no": "667",
+      "name": "小狮狮",
+      "en": "Litleo",
+      "gen": 6
+    },
+    {
+      "no": "668",
+      "name": "火炎狮",
+      "en": "Pyroar",
+      "gen": 6
+    },
+    {
+      "no": "669",
+      "name": "花蓓蓓",
+      "en": "Flabébé",
+      "gen": 6
+    },
+    {
+      "no": "670",
+      "name": "花叶蒂",
+      "en": "Floette",
+      "gen": 6
+    },
+    {
+      "no": "679",
+      "name": "独剑鞘",
+      "en": "Honedge",
+      "gen": 6
+    },
+    {
+      "no": "680",
+      "name": "双剑鞘",
+      "en": "Doublade",
+      "gen": 6
+    },
+    {
+      "no": "682",
+      "name": "粉香香",
+      "en": "Spritzee",
+      "gen": 6
+    },
+    {
+      "no": "683",
+      "name": "芳香精",
+      "en": "Aromatisse",
+      "gen": 6
+    },
+    {
+      "no": "685",
+      "name": "胖甜妮",
+      "en": "Slurpuff",
+      "gen": 6
+    },
+    {
+      "no": "686",
+      "name": "好啦鱿",
+      "en": "Inkay",
+      "gen": 6
+    },
+    {
+      "no": "687",
+      "name": "乌贼王",
+      "en": "Malamar",
+      "gen": 6
+    },
+    {
+      "no": "688",
+      "name": "龟脚脚",
+      "en": "Binacle",
+      "gen": 6
+    },
+    {
+      "no": "690",
+      "name": "垃垃藻",
+      "en": "Skrelp",
+      "gen": 6
+    },
+    {
+      "no": "691",
+      "name": "毒藻龙",
+      "en": "Dragalge",
+      "gen": 6
+    },
+    {
+      "no": "694",
+      "name": "伞电蜥",
+      "en": "Helioptile",
+      "gen": 6
+    },
+    {
+      "no": "697",
+      "name": "怪颚龙",
+      "en": "Tyrantrum",
+      "gen": 6
+    },
+    {
+      "no": "698",
+      "name": "冰雪龙",
+      "en": "Amaura",
+      "gen": 6
+    },
+    {
+      "no": "702",
+      "name": "咚咚鼠",
+      "en": "Dedenne",
+      "gen": 6
+    },
+    {
+      "no": "703",
+      "name": "小碎钻",
+      "en": "Carbink",
+      "gen": 6
+    },
+    {
+      "no": "704",
+      "name": "黏黏宝",
+      "en": "Goomy",
+      "gen": 6
+    },
+    {
+      "no": "705",
+      "name": "黏美儿",
+      "en": "Sliggoo",
+      "gen": 6
+    },
+    {
+      "no": "706",
+      "name": "黏美龙",
+      "en": "Goodra",
+      "gen": 6
+    },
+    {
+      "no": "707",
+      "name": "钥圈儿",
+      "en": "Klefki",
+      "gen": 6
+    },
+    {
+      "no": "708",
+      "name": "小木灵",
+      "en": "Phantump",
+      "gen": 6
+    },
+    {
+      "no": "709",
+      "name": "朽木妖",
+      "en": "Trevenant",
+      "gen": 6
+    },
+    {
+      "no": "710",
+      "name": "南瓜精",
+      "en": "Pumpkaboo",
+      "gen": 6
+    },
+    {
+      "no": "713",
+      "name": "冰岩怪",
+      "en": "Avalugg",
+      "gen": 6
+    },
+    {
+      "no": "715",
+      "name": "音波龙",
+      "en": "Noivern",
+      "gen": 6
+    },
+    {
+      "no": "719",
+      "name": "蒂安希",
+      "en": "Diancie",
+      "gen": 6
+    },
+    {
+      "no": "722",
+      "name": "木木枭",
+      "en": "Rowlet",
+      "gen": 7
+    },
+    {
+      "no": "723",
+      "name": "投羽枭",
+      "en": "Dartrix",
+      "gen": 7
+    },
+    {
+      "no": "725",
+      "name": "火斑喵",
+      "en": "Litten",
+      "gen": 7
+    },
+    {
+      "no": "726",
+      "name": "炎热喵",
+      "en": "Torracat",
+      "gen": 7
+    },
+    {
+      "no": "731",
+      "name": "小笃儿",
+      "en": "Pikipek",
+      "gen": 7
+    },
+    {
+      "no": "734",
+      "name": "猫鼬少",
+      "en": "Yungoos",
+      "gen": 7
+    },
+    {
+      "no": "737",
+      "name": "虫电宝",
+      "en": "Charjabug",
+      "gen": 7
+    },
+    {
+      "no": "739",
+      "name": "好胜蟹",
+      "en": "Crabrawler",
+      "gen": 7
+    },
+    {
+      "no": "741",
+      "name": "花舞鸟",
+      "en": "Oricorio",
+      "gen": 7
+    },
+    {
+      "no": "744",
+      "name": "岩狗狗",
+      "en": "Rockruff",
+      "gen": 7
+    },
+    {
+      "no": "746",
+      "name": "弱丁鱼",
+      "en": "Wishiwashi",
+      "gen": 7
+    },
+    {
+      "no": "747",
+      "name": "好坏星",
+      "en": "Mareanie",
+      "gen": 7
+    },
+    {
+      "no": "748",
+      "name": "超坏星",
+      "en": "Toxapex",
+      "gen": 7
+    },
+    {
+      "no": "749",
+      "name": "泥驴仔",
+      "en": "Mudbray",
+      "gen": 7
+    },
+    {
+      "no": "752",
+      "name": "滴蛛霸",
+      "en": "Araquanid",
+      "gen": 7
+    },
+    {
+      "no": "753",
+      "name": "伪螳草",
+      "en": "Fomantis",
+      "gen": 7
+    },
+    {
+      "no": "754",
+      "name": "兰螳花",
+      "en": "Lurantis",
+      "gen": 7
+    },
+    {
+      "no": "755",
+      "name": "睡睡菇",
+      "en": "Morelull",
+      "gen": 7
+    },
+    {
+      "no": "758",
+      "name": "焰后蜥",
+      "en": "Salazzle",
+      "gen": 7
+    },
+    {
+      "no": "759",
+      "name": "童偶熊",
+      "en": "Stufful",
+      "gen": 7
+    },
+    {
+      "no": "760",
+      "name": "穿着熊",
+      "en": "Bewear",
+      "gen": 7
+    },
+    {
+      "no": "761",
+      "name": "甜竹竹",
+      "en": "Bounsweet",
+      "gen": 7
+    },
+    {
+      "no": "762",
+      "name": "甜舞妮",
+      "en": "Steenee",
+      "gen": 7
+    },
+    {
+      "no": "765",
+      "name": "智挥猩",
+      "en": "Oranguru",
+      "gen": 7
+    },
+    {
+      "no": "766",
+      "name": "投掷猴",
+      "en": "Passimian",
+      "gen": 7
+    },
+    {
+      "no": "767",
+      "name": "胆小虫",
+      "en": "Wimpod",
+      "gen": 7
+    },
+    {
+      "no": "769",
+      "name": "沙丘娃",
+      "en": "Sandygast",
+      "gen": 7
+    },
+    {
+      "no": "771",
+      "name": "拳海参",
+      "en": "Pyukumuku",
+      "gen": 7
+    },
+    {
+      "no": "774",
+      "name": "小陨星",
+      "en": "Minior",
+      "gen": 7
+    },
+    {
+      "no": "778",
+      "name": "谜拟丘",
+      "en": "Mimikyu",
+      "gen": 7
+    },
+    {
+      "no": "780",
+      "name": "老翁龙",
+      "en": "Drampa",
+      "gen": 7
+    },
+    {
+      "no": "782",
+      "name": "心鳞宝",
+      "en": "Jangmo-o",
+      "gen": 7
+    },
+    {
+      "no": "783",
+      "name": "鳞甲龙",
+      "en": "Hakamo-o",
+      "gen": 7
+    },
+    {
+      "no": "794",
+      "name": "爆肌蚊",
+      "en": "Buzzwole",
+      "gen": 7
+    },
+    {
+      "no": "796",
+      "name": "电束木",
+      "en": "Xurkitree",
+      "gen": 7
+    },
+    {
+      "no": "798",
+      "name": "纸御剑",
+      "en": "Kartana",
+      "gen": 7
+    },
+    {
+      "no": "802",
+      "name": "玛夏多",
+      "en": "Marshadow",
+      "gen": 7
+    },
+    {
+      "no": "803",
+      "name": "毒贝比",
+      "en": "Poipole",
+      "gen": 7
+    },
+    {
+      "no": "805",
+      "name": "垒磊石",
+      "en": "Stakataka",
+      "gen": 7
+    },
+    {
+      "no": "808",
+      "name": "美录坦",
+      "en": "Meltan",
+      "gen": 7
+    },
+    {
+      "no": "810",
+      "name": "敲音猴",
+      "en": "Grookey",
+      "gen": 8
+    },
+    {
+      "no": "811",
+      "name": "啪咚猴",
+      "en": "Thwackey",
+      "gen": 8
+    },
+    {
+      "no": "813",
+      "name": "炎兔儿",
+      "en": "Scorbunny",
+      "gen": 8
+    },
+    {
+      "no": "816",
+      "name": "泪眼蜥",
+      "en": "Sobble",
+      "gen": 8
+    },
+    {
+      "no": "817",
+      "name": "变涩蜥",
+      "en": "Drizzile",
+      "gen": 8
+    },
+    {
+      "no": "821",
+      "name": "稚山雀",
+      "en": "Rookidee",
+      "gen": 8
+    },
+    {
+      "no": "823",
+      "name": "钢铠鸦",
+      "en": "Corviknight",
+      "gen": 8
+    },
+    {
+      "no": "824",
+      "name": "索侦虫",
+      "en": "Blipbug",
+      "gen": 8
+    },
+    {
+      "no": "825",
+      "name": "天罩虫",
+      "en": "Dottler",
+      "gen": 8
+    },
+    {
+      "no": "827",
+      "name": "狡小狐",
+      "en": "Nickit",
+      "gen": 8
+    },
+    {
+      "no": "828",
+      "name": "猾大狐",
+      "en": "Thievul",
+      "gen": 8
+    },
+    {
+      "no": "829",
+      "name": "幼棉棉",
+      "en": "Gossifleur",
+      "gen": 8
+    },
+    {
+      "no": "830",
+      "name": "白蓬蓬",
+      "en": "Eldegoss",
+      "gen": 8
+    },
+    {
+      "no": "831",
+      "name": "毛辫羊",
+      "en": "Wooloo",
+      "gen": 8
+    },
+    {
+      "no": "833",
+      "name": "咬咬龟",
+      "en": "Chewtle",
+      "gen": 8
+    },
+    {
+      "no": "834",
+      "name": "暴噬龟",
+      "en": "Drednaw",
+      "gen": 8
+    },
+    {
+      "no": "835",
+      "name": "来电汪",
+      "en": "Yamper",
+      "gen": 8
+    },
+    {
+      "no": "836",
+      "name": "逐电犬",
+      "en": "Boltund",
+      "gen": 8
+    },
+    {
+      "no": "837",
+      "name": "小炭仔",
+      "en": "Rolycoly",
+      "gen": 8
+    },
+    {
+      "no": "838",
+      "name": "大炭车",
+      "en": "Carkol",
+      "gen": 8
+    },
+    {
+      "no": "839",
+      "name": "巨炭山",
+      "en": "Coalossal",
+      "gen": 8
+    },
+    {
+      "no": "840",
+      "name": "啃果虫",
+      "en": "Applin",
+      "gen": 8
+    },
+    {
+      "no": "841",
+      "name": "苹裹龙",
+      "en": "Flapple",
+      "gen": 8
+    },
+    {
+      "no": "842",
+      "name": "丰蜜龙",
+      "en": "Appletun",
+      "gen": 8
+    },
+    {
+      "no": "843",
+      "name": "沙包蛇",
+      "en": "Silicobra",
+      "gen": 8
+    },
+    {
+      "no": "844",
+      "name": "沙螺蟒",
+      "en": "Sandaconda",
+      "gen": 8
+    },
+    {
+      "no": "845",
+      "name": "古月鸟",
+      "en": "Cramorant",
+      "gen": 8
+    },
+    {
+      "no": "846",
+      "name": "刺梭鱼",
+      "en": "Arrokuda",
+      "gen": 8
+    },
+    {
+      "no": "848",
+      "name": "电音婴",
+      "en": "Toxel",
+      "gen": 8
+    },
+    {
+      "no": "850",
+      "name": "烧火蚣",
+      "en": "Sizzlipede",
+      "gen": 8
+    },
+    {
+      "no": "851",
+      "name": "焚焰蚣",
+      "en": "Centiskorch",
+      "gen": 8
+    },
+    {
+      "no": "852",
+      "name": "拳拳蛸",
+      "en": "Clobbopus",
+      "gen": 8
+    },
+    {
+      "no": "854",
+      "name": "来悲茶",
+      "en": "Sinistea",
+      "gen": 8
+    },
+    {
+      "no": "855",
+      "name": "怖思壶",
+      "en": "Polteageist",
+      "gen": 8
+    },
+    {
+      "no": "860",
+      "name": "诈唬魔",
+      "en": "Morgrem",
+      "gen": 8
+    },
+    {
+      "no": "862",
+      "name": "堵拦熊",
+      "en": "Obstagoon",
+      "gen": 8
+    },
+    {
+      "no": "863",
+      "name": "喵头目",
+      "en": "Perrserker",
+      "gen": 8
+    },
+    {
+      "no": "865",
+      "name": "葱游兵",
+      "en": "Sirfetch’d",
+      "gen": 8
+    },
+    {
+      "no": "867",
+      "name": "迭失板",
+      "en": "Runerigus",
+      "gen": 8
+    },
+    {
+      "no": "868",
+      "name": "小仙奶",
+      "en": "Milcery",
+      "gen": 8
+    },
+    {
+      "no": "869",
+      "name": "霜奶仙",
+      "en": "Alcremie",
+      "gen": 8
+    },
+    {
+      "no": "870",
+      "name": "列阵兵",
+      "en": "Falinks",
+      "gen": 8
+    },
+    {
+      "no": "872",
+      "name": "雪吞虫",
+      "en": "Snom",
+      "gen": 8
+    },
+    {
+      "no": "873",
+      "name": "雪绒蛾",
+      "en": "Frosmoth",
+      "gen": 8
+    },
+    {
+      "no": "874",
+      "name": "巨石丁",
+      "en": "Stonjourner",
+      "gen": 8
+    },
+    {
+      "no": "875",
+      "name": "冰砌鹅",
+      "en": "Eiscue",
+      "gen": 8
+    },
+    {
+      "no": "876",
+      "name": "爱管侍",
+      "en": "Indeedee",
+      "gen": 8
+    },
+    {
+      "no": "880",
+      "name": "雷鸟龙",
+      "en": "Dracozolt",
+      "gen": 8
+    },
+    {
+      "no": "882",
+      "name": "鳃鱼龙",
+      "en": "Dracovish",
+      "gen": 8
+    },
+    {
+      "no": "884",
+      "name": "铝钢龙",
+      "en": "Duraludon",
+      "gen": 8
+    },
+    {
+      "no": "886",
+      "name": "多龙奇",
+      "en": "Drakloak",
+      "gen": 8
+    },
+    {
+      "no": "891",
+      "name": "熊徒弟",
+      "en": "Kubfu",
+      "gen": 8
+    },
+    {
+      "no": "893",
+      "name": "萨戮德",
+      "en": "Zarude",
+      "gen": 8
+    },
+    {
+      "no": "896",
+      "name": "雪暴马",
+      "en": "Glastrier",
+      "gen": 8
+    },
+    {
+      "no": "897",
+      "name": "灵幽马",
+      "en": "Spectrier",
+      "gen": 8
+    },
+    {
+      "no": "898",
+      "name": "蕾冠王",
+      "en": "Calyrex",
+      "gen": 8
+    },
+    {
+      "no": "899",
+      "name": "诡角鹿",
+      "en": "Wyrdeer",
+      "gen": 8
+    },
+    {
+      "no": "901",
+      "name": "月月熊",
+      "en": "Ursaluna",
+      "gen": 8
+    },
+    {
+      "no": "903",
+      "name": "大狃拉",
+      "en": "Sneasler",
+      "gen": 8
+    },
+    {
+      "no": "904",
+      "name": "万针鱼",
+      "en": "Overqwil",
+      "gen": 8
+    },
+    {
+      "no": "905",
+      "name": "眷恋云",
+      "en": "Enamorus",
+      "gen": 8
+    },
+    {
+      "no": "906",
+      "name": "新叶喵",
+      "en": "Sprigatito",
+      "gen": 9
+    },
+    {
+      "no": "907",
+      "name": "蒂蕾喵",
+      "en": "Floragato",
+      "gen": 9
+    },
+    {
+      "no": "909",
+      "name": "呆火鳄",
+      "en": "Fuecoco",
+      "gen": 9
+    },
+    {
+      "no": "910",
+      "name": "炙烫鳄",
+      "en": "Crocalor",
+      "gen": 9
+    },
+    {
+      "no": "912",
+      "name": "润水鸭",
+      "en": "Quaxly",
+      "gen": 9
+    },
+    {
+      "no": "913",
+      "name": "涌跃鸭",
+      "en": "Quaxwell",
+      "gen": 9
+    },
+    {
+      "no": "915",
+      "name": "爱吃豚",
+      "en": "Lechonk",
+      "gen": 9
+    },
+    {
+      "no": "916",
+      "name": "飘香豚",
+      "en": "Oinkologne",
+      "gen": 9
+    },
+    {
+      "no": "917",
+      "name": "团珠蛛",
+      "en": "Tarountula",
+      "gen": 9
+    },
+    {
+      "no": "918",
+      "name": "操陷蛛",
+      "en": "Spidops",
+      "gen": 9
+    },
+    {
+      "no": "919",
+      "name": "豆蟋蟀",
+      "en": "Nymble",
+      "gen": 9
+    },
+    {
+      "no": "920",
+      "name": "烈腿蝗",
+      "en": "Lokix",
+      "gen": 9
+    },
+    {
+      "no": "922",
+      "name": "布土拨",
+      "en": "Pawmo",
+      "gen": 9
+    },
+    {
+      "no": "924",
+      "name": "一对鼠",
+      "en": "Tandemaus",
+      "gen": 9
+    },
+    {
+      "no": "925",
+      "name": "一家鼠",
+      "en": "Maushold",
+      "gen": 9
+    },
+    {
+      "no": "926",
+      "name": "狗仔包",
+      "en": "Fidough",
+      "gen": 9
+    },
+    {
+      "no": "927",
+      "name": "麻花犬",
+      "en": "Dachsbun",
+      "gen": 9
+    },
+    {
+      "no": "928",
+      "name": "迷你芙",
+      "en": "Smoliv",
+      "gen": 9
+    },
+    {
+      "no": "929",
+      "name": "奥利纽",
+      "en": "Dolliv",
+      "gen": 9
+    },
+    {
+      "no": "930",
+      "name": "奥利瓦",
+      "en": "Arboliva",
+      "gen": 9
+    },
+    {
+      "no": "931",
+      "name": "怒鹦哥",
+      "en": "Squawkabilly",
+      "gen": 9
+    },
+    {
+      "no": "932",
+      "name": "盐石宝",
+      "en": "Nacli",
+      "gen": 9
+    },
+    {
+      "no": "933",
+      "name": "盐石垒",
+      "en": "Naclstack",
+      "gen": 9
+    },
+    {
+      "no": "935",
+      "name": "炭小侍",
+      "en": "Charcadet",
+      "gen": 9
+    },
+    {
+      "no": "938",
+      "name": "光蚪仔",
+      "en": "Tadbulb",
+      "gen": 9
+    },
+    {
+      "no": "939",
+      "name": "电肚蛙",
+      "en": "Bellibolt",
+      "gen": 9
+    },
+    {
+      "no": "940",
+      "name": "电海燕",
+      "en": "Wattrel",
+      "gen": 9
+    },
+    {
+      "no": "942",
+      "name": "偶叫獒",
+      "en": "Maschiff",
+      "gen": 9
+    },
+    {
+      "no": "943",
+      "name": "獒教父",
+      "en": "Mabosstiff",
+      "gen": 9
+    },
+    {
+      "no": "944",
+      "name": "滋汁鼹",
+      "en": "Shroodle",
+      "gen": 9
+    },
+    {
+      "no": "945",
+      "name": "涂标客",
+      "en": "Grafaiai",
+      "gen": 9
+    },
+    {
+      "no": "946",
+      "name": "纳噬草",
+      "en": "Bramblin",
+      "gen": 9
+    },
+    {
+      "no": "950",
+      "name": "毛崖蟹",
+      "en": "Klawf",
+      "gen": 9
+    },
+    {
+      "no": "951",
+      "name": "热辣娃",
+      "en": "Capsakid",
+      "gen": 9
+    },
+    {
+      "no": "952",
+      "name": "狠辣椒",
+      "en": "Scovillain",
+      "gen": 9
+    },
+    {
+      "no": "953",
+      "name": "虫滚泥",
+      "en": "Rellor",
+      "gen": 9
+    },
+    {
+      "no": "954",
+      "name": "虫甲圣",
+      "en": "Rabsca",
+      "gen": 9
+    },
+    {
+      "no": "955",
+      "name": "飘飘雏",
+      "en": "Flittle",
+      "gen": 9
+    },
+    {
+      "no": "957",
+      "name": "小锻匠",
+      "en": "Tinkatink",
+      "gen": 9
+    },
+    {
+      "no": "958",
+      "name": "巧锻匠",
+      "en": "Tinkatuff",
+      "gen": 9
+    },
+    {
+      "no": "959",
+      "name": "巨锻匠",
+      "en": "Tinkaton",
+      "gen": 9
+    },
+    {
+      "no": "960",
+      "name": "海地鼠",
+      "en": "Wiglett",
+      "gen": 9
+    },
+    {
+      "no": "962",
+      "name": "下石鸟",
+      "en": "Bombirdier",
+      "gen": 9
+    },
+    {
+      "no": "964",
+      "name": "海豚侠",
+      "en": "Palafin",
+      "gen": 9
+    },
+    {
+      "no": "965",
+      "name": "噗隆隆",
+      "en": "Varoom",
+      "gen": 9
+    },
+    {
+      "no": "967",
+      "name": "摩托蜥",
+      "en": "Cyclizar",
+      "gen": 9
+    },
+    {
+      "no": "968",
+      "name": "拖拖蚓",
+      "en": "Orthworm",
+      "gen": 9
+    },
+    {
+      "no": "969",
+      "name": "晶光芽",
+      "en": "Glimmet",
+      "gen": 9
+    },
+    {
+      "no": "970",
+      "name": "晶光花",
+      "en": "Glimmora",
+      "gen": 9
+    },
+    {
+      "no": "971",
+      "name": "墓仔狗",
+      "en": "Greavard",
+      "gen": 9
+    },
+    {
+      "no": "972",
+      "name": "墓扬犬",
+      "en": "Houndstone",
+      "gen": 9
+    },
+    {
+      "no": "973",
+      "name": "纏红鹤",
+      "en": "Flamigo",
+      "gen": 9
+    },
+    {
+      "no": "975",
+      "name": "浩大鲸",
+      "en": "Cetitan",
+      "gen": 9
+    },
+    {
+      "no": "976",
+      "name": "轻身鳕",
+      "en": "Veluza",
+      "gen": 9
+    },
+    {
+      "no": "977",
+      "name": "吃吼霸",
+      "en": "Dondozo",
+      "gen": 9
+    },
+    {
+      "no": "978",
+      "name": "米立龙",
+      "en": "Tatsugiri",
+      "gen": 9
+    },
+    {
+      "no": "979",
+      "name": "弃世猴",
+      "en": "Annihilape",
+      "gen": 9
+    },
+    {
+      "no": "981",
+      "name": "奇麒麟",
+      "en": "Farigiraf",
+      "gen": 9
+    },
+    {
+      "no": "984",
+      "name": "雄伟牙",
+      "en": "Great Tusk",
+      "gen": 9
+    },
+    {
+      "no": "985",
+      "name": "吼叫尾",
+      "en": "Scream Tail",
+      "gen": 9
+    },
+    {
+      "no": "986",
+      "name": "猛恶菇",
+      "en": "Brute Bonnet",
+      "gen": 9
+    },
+    {
+      "no": "987",
+      "name": "振翼发",
+      "en": "Flutter Mane",
+      "gen": 9
+    },
+    {
+      "no": "988",
+      "name": "爬地翅",
+      "en": "Slither Wing",
+      "gen": 9
+    },
+    {
+      "no": "989",
+      "name": "沙铁皮",
+      "en": "Sandy Shocks",
+      "gen": 9
+    },
+    {
+      "no": "990",
+      "name": "铁轍迹",
+      "en": "Iron Treads",
+      "gen": 9
+    },
+    {
+      "no": "991",
+      "name": "铁包袱",
+      "en": "Iron Bundle",
+      "gen": 9
+    },
+    {
+      "no": "992",
+      "name": "铁臂膀",
+      "en": "Iron Hands",
+      "gen": 9
+    },
+    {
+      "no": "993",
+      "name": "铁脖颈",
+      "en": "Iron Jugulis",
+      "gen": 9
+    },
+    {
+      "no": "994",
+      "name": "铁毒蛾",
+      "en": "Iron Moth",
+      "gen": 9
+    },
+    {
+      "no": "995",
+      "name": "铁荆棘",
+      "en": "Iron Thorns",
+      "gen": 9
+    },
+    {
+      "no": "996",
+      "name": "凉脊龙",
+      "en": "Frigibax",
+      "gen": 9
+    },
+    {
+      "no": "997",
+      "name": "冻脊龙",
+      "en": "Arctibax",
+      "gen": 9
+    },
+    {
+      "no": "998",
+      "name": "戟脊龙",
+      "en": "Baxcalibur",
+      "gen": 9
+    },
+    {
+      "no": "999",
+      "name": "索财灵",
+      "en": "Gimmighoul",
+      "gen": 9
+    },
+    {
+      "no": "1000",
+      "name": "赛富豪",
+      "en": "Gholdengo",
+      "gen": 9
+    },
+    {
+      "no": "1001",
+      "name": "古简蜗",
+      "en": "Wo-Chien",
+      "gen": 9
+    },
+    {
+      "no": "1002",
+      "name": "古剑豹",
+      "en": "Chien-Pao",
+      "gen": 9
+    },
+    {
+      "no": "1003",
+      "name": "古鼎鹿",
+      "en": "Ting-Lu",
+      "gen": 9
+    },
+    {
+      "no": "1004",
+      "name": "古玉鱼",
+      "en": "Chi-Yu",
+      "gen": 9
+    },
+    {
+      "no": "1005",
+      "name": "轰鸣月",
+      "en": "Roaring Moon",
+      "gen": 9
+    },
+    {
+      "no": "1006",
+      "name": "铁武者",
+      "en": "Iron Valiant",
+      "gen": 9
+    },
+    {
+      "no": "1007",
+      "name": "故勒顿",
+      "en": "Koraidon",
+      "gen": 9
+    },
+    {
+      "no": "1008",
+      "name": "密勒顿",
+      "en": "Miraidon",
+      "gen": 9
+    },
+    {
+      "no": "1009",
+      "name": "波荡水",
+      "en": "Walking Wake",
+      "gen": 9
+    },
+    {
+      "no": "1010",
+      "name": "铁斑叶",
+      "en": "Iron Leaves",
+      "gen": 9
+    },
+    {
+      "no": "1011",
+      "name": "裹蜜虫",
+      "en": "Dipplin",
+      "gen": 9
+    },
+    {
+      "no": "1012",
+      "name": "斯魔茶",
+      "en": "Poltchageist",
+      "gen": 9
+    },
+    {
+      "no": "1014",
+      "name": "够赞狗",
+      "en": "Okidogi",
+      "gen": 9
+    },
+    {
+      "no": "1015",
+      "name": "愿增猿",
+      "en": "Munkidori",
+      "gen": 9
+    },
+    {
+      "no": "1016",
+      "name": "吉雉鸡",
+      "en": "Fezandipiti",
+      "gen": 9
+    },
+    {
+      "no": "1017",
+      "name": "厄诡椪",
+      "en": "Ogerpon",
+      "gen": 9
+    },
+    {
+      "no": "1020",
+      "name": "破空焰",
+      "en": "Gouging Fire",
+      "gen": 9
+    },
+    {
+      "no": "1021",
+      "name": "猛雷鼓",
+      "en": "Raging Bolt",
+      "gen": 9
+    },
+    {
+      "no": "1022",
+      "name": "铁磐岩",
+      "en": "Iron Boulder",
+      "gen": 9
+    },
+    {
+      "no": "1023",
+      "name": "铁头壳",
+      "en": "Iron Crown",
+      "gen": 9
+    },
+    {
+      "no": "1025",
+      "name": "桃歹郎",
+      "en": "Pecharunt",
+      "gen": 9
+    },
+    {
+      "no": "510",
+      "name": "酷豹",
+      "en": "Liepard",
+      "gen": 5
+    },
+    {
+      "no": "610",
+      "name": "牙牙",
+      "en": "Axew",
+      "gen": 5
+    },
+    {
+      "no": "632",
+      "name": "铁蚁",
+      "en": "Durant",
+      "gen": 5
+    },
+    {
+      "no": "677",
+      "name": "妙喵",
+      "en": "Espurr",
+      "gen": 6
+    },
+    {
+      "no": "712",
+      "name": "冰宝",
+      "en": "Bergmite",
+      "gen": 6
+    },
+    {
+      "no": "714",
+      "name": "嗡蝠",
+      "en": "Noibat",
+      "gen": 6
+    },
+    {
+      "no": "720",
+      "name": "胡帕",
+      "en": "Hoopa",
+      "gen": 6
+    },
+    {
+      "no": "742",
+      "name": "萌虻",
+      "en": "Cutiefly",
+      "gen": 7
+    },
+    {
+      "no": "751",
+      "name": "滴蛛",
+      "en": "Dewpider",
+      "gen": 7
+    },
+    {
+      "no": "822",
+      "name": "蓝鸦",
+      "en": "Corvisquire",
+      "gen": 8
+    },
+    {
+      "no": "878",
+      "name": "铜象",
+      "en": "Cufant",
+      "gen": 8
+    },
+    {
+      "no": "888",
+      "name": "苍响",
+      "en": "Zacian",
+      "gen": 8
+    },
+    {
+      "no": "921",
+      "name": "布拨",
+      "en": "Pawmi",
+      "gen": 9
+    },
+    {
+      "no": "974",
+      "name": "走鲸",
+      "en": "Cetoddle",
+      "gen": 9
+    },
+    {
+      "no": "980",
+      "name": "土王",
+      "en": "Clodsire",
+      "gen": 9
+    }
+  ]
+}

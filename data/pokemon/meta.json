@@ -1,0 +1,37 @@
+{
+  "built_at": "2026-10-17T09:09:03.506Z",
+  "source": "PokeAPI CSV mirror (data/raw)",
+  "records": 493,
+  "aliases": 4203,
+  "pinyin_chars": 952,
+  "moves_entries": 493,
+  "out_of_scope_names": 532,
+  "entry_sources": {
+    "official_zh": 95,
+    "handwritten": 12,
+    "generated": 386
+  },
+  "field_coverage": {
+    "genus": 493,
+    "entry": 493,
+    "entryEn": 493,
+    "evolutionDetail": 422,
+    "eggGroups": 493,
+    "catchRate": 493,
+    "abilityList": 493,
+    "genderRatio": 493,
+    "hatchSteps": 493,
+    "baseExperience": 493,
+    "evYield": 493,
+    "defence": 493,
+    "signatureMoves": 493,
+    "habitatCn": 386,
+    "colorCn": 493,
+    "shapeCn": 493
+  },
+  "notes": [
+    "entrySource=official_zh 使用 PokeAPI 官方简体中文图鉴文本（Kanto 部分）",
+    "entrySource=generated 由本地结构化字段合成中文描述，不含编造内容",
+    "entrySource=handwritten 保留项目内人工撰写的条目"
+  ]
+}
