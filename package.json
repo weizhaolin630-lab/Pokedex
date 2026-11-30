@@ -1,0 +1,38 @@
+{
+  "name": "pokedex-local-workflow",
+  "version": "2.3.0",
+  "description": "Local-running Pokemon Pokedex chatbot workflow system with JEV classification, hybrid RAG, offline image recognition and LLM response generation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node scripts/testApi.js --spawn && node scripts/testFrontend.js --spawn",
+    "test:api": "node scripts/testApi.js --spawn",
+    "test:frontend": "node scripts/testFrontend.js --spawn",
+    "test:retrieval": "node scripts/testRetrieval.js",
+    "test:image": "node scripts/testImageMatch.js",
+    "test:acceptance": "node scripts/testAcceptance.js",
+    "build:dataset": "node scripts/buildDataset.js",
+    "build:types": "node scripts/buildTypeChart.js",
+    "fetch:sprites": "node scripts/fetchSprites.js",
+    "fetch:moves": "node scripts/fetchMoves.js",
+    "fetch:species": "node scripts/fetchSpecies.js"
+  },
+  "keywords": [
+    "pokemon",
+    "pokedex",
+    "jev",
+    "typesafe",
+    "workflow",
+    "rag",
+    "embeddings",
+    "bm25",
+    "image-recognition"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}

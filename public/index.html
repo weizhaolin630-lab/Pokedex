@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokedex AI (Local Workflow Engine)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans SC', sans-serif; background-color: #0d0f12; color: #e2e8f0; min-height: 100vh; }
+    .vt-font { font-family: 'VT323', monospace, 'Noto Sans SC'; }
+    .pixel-font { font-family: 'Press Start 2P', monospace; }
+    .nds-console { background: linear-gradient(145deg, #1e293b, #0f172a); border: 4px solid #000; box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 2px 4px rgba(255,255,255,0.1); border-radius: 20px; }
+    .nds-screen-top { background-color: #8da487; border: 4px solid #18181b; box-shadow: inset 0 0 10px rgba(0,0,0,0.4); background-image: radial-gradient(#7e9578 15%, transparent 16%); background-size: 8px 8px; }
+    .nds-screen-bottom { background-color: #9cb395; border: 4px solid #18181b; box-shadow: inset 0 0 10px rgba(0,0,0,0.4); background-image: radial-gradient(#8ca385 15%, transparent 16%); background-size: 8px 8px; }
+    .nds-hinge { height: 16px; background: linear-gradient(90deg, #0f172a, #334155, #0f172a); border-left: 4px solid #000; border-right: 4px solid #000; margin: 4px 0; }
+    .radar-polygon { fill: rgba(16, 185, 129, 0.35); stroke: #059669; stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.6)); transition: all 0.5s ease-in-out; }
+    .radar-polygon-b { fill: rgba(217, 70, 239, 0.28); stroke: #a21caf; stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.6)); transition: all 0.5s ease-in-out; }
+    .type-badge { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 4px; color: #fff; text-shadow: 1px 1px 0px #000; border: 1px solid rgba(0,0,0,0.4); display: inline-block; }
+    .type-grass { background-color: #78C850; } .type-fire { background-color: #F08030; } .type-water { background-color: #6890F0; }
+    .type-dragon { background-color: #7038F8; } .type-flying { background-color: #A890F0; } .type-ground { background-color: #E0C068; }
+    .type-electric { background-color: #F8D030; color: #000; text-shadow: none; } .type-psychic { background-color: #F85888; }
+    .type-fighting { background-color: #C03028; } .type-rock { background-color: #B8A038; } .type-steel { background-color: #B8B8D0; color: #000; text-shadow: none; }
+    .type-ice { background-color: #98D8D8; color: #000; text-shadow: none; } .type-dark { background-color: #705848; }
+    .type-ghost { background-color: #705898; } .type-bug { background-color: #A8B820; } .type-poison { background-color: #A040A0; } .type-normal { background-color: #A8A878; } .type-fairy { background-color: #EE99AC; color: #000; text-shadow: none; }
+    .type-effectiveness { font-size: 10px; padding: 1px 4px; border-radius: 3px; display: inline-block; margin: 1px; }
+    .eff-super { background: #dc2626; color: #fff; } .eff-immune { background: #1e293b; color: #94a3b8; } .eff-weak { background: #fbbf24; color: #000; } .eff-normal { background: #64748b; color: #fff; }
+    .pokedex-scroll::-webkit-scrollbar { width: 6px; } .pokedex-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); } .pokedex-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.3); border-radius: 3px; }
+    .pixel-box { border: 3px solid #000; box-shadow: 3px 3px 0px #000; }
+    .md-body h2 { font-size: 14px; font-weight: 700; margin: 4px 0 2px; } .md-body h3 { font-size: 13px; font-weight: 700; margin: 4px 0 2px; }
+    .md-body img.guide-img { max-width: 100%; border: 1px solid #475569; border-radius: 6px; margin: 4px 0; cursor: zoom-in; }
+    .md-body p { margin: 2px 0; } .md-body strong { font-weight: 700; } .md-body table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+    .md-body th, .md-body td { border: 1px solid #475569; padding: 2px 6px; font-size: 11px; text-align: left; }
+    .md-body th { background: #1e293b; } .md-body ol { list-style: decimal; padding-left: 18px; } .md-body ul { list-style: disc; padding-left: 18px; }
+    .md-body blockquote { border-left: 3px solid #f59e0b; padding-left: 8px; margin: 4px 0; color: #78350f; }
+    .pipeline-step { display: inline-flex; align-items: center; gap: 2px; font-size: 9px; }
+    .step-dot { width: 6px; height: 6px; border-radius: 50%; background: #475569; transition: all 0.3s; }
+    .step-dot.active { background: #10b981; box-shadow: 0 0 4px #10b981; }
+    .step-dot.done { background: #3b82f6; }
+    .step-dot.error { background: #ef4444; }
+    /* Mode tabs */
+    .mode-tab { font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 3px 7px; border: 2px solid #000; border-radius: 4px; background: #1e293b; color: #94a3b8; cursor: pointer; }
+    .mode-tab.on { background: #047857; color: #fff; box-shadow: 0 0 8px rgba(16,185,129,0.6); }
+    /* Compare builder */
+    .cmp-slot { border: 2px dashed #1f2937; border-radius: 6px; background: rgba(6,78,59,0.08); }
+    .cmp-slot.filled { border-style: solid; border-color: #065f46; background: rgba(6,78,59,0.16); }
+    .cmp-slot.pick-b { border-color: #86198f; background: rgba(134,25,143,0.12); }
+    .cmp-sug { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-bottom: 1px solid rgba(6,78,59,0.2); cursor: pointer; }
+    .cmp-sug:hover { background: rgba(6,78,59,0.18); }
+    .cmp-sug img { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+    .sug-list { max-height: 132px; overflow-y: auto; position: absolute; z-index: 40; width: 100%; left: 0; top: 100%; background: #a7bfa0; border: 2px solid #065f46; border-radius: 4px; box-shadow: 0 6px 0 rgba(0,0,0,0.25); }
+    /* Stat diff bars */
+    .stat-row { display: grid; grid-template-columns: 34px 1fr 1fr 34px; align-items: center; gap: 4px; margin-bottom: 3px; }
+    .stat-bar { height: 9px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.45); }
+    .bar-a { background: #10b981; margin-left: auto; }
+    .bar-b { background: #d946ef; }
+    .win-a { color: #065f46; font-weight: 900; } .win-b { color: #86198f; font-weight: 900; }
+    .sprite-pix { image-rendering: pixelated; }
+    .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.35); background: #ecfdf5; color: #064e3b; }
+    .tag-warn { background: #fef3c7; color: #78350f; }
+    /* Battle */
+    .battle-hpbar { height: 10px; background: #1e293b; border-radius: 5px; border: 1px solid #000; overflow: hidden; }
+    .battle-hp-fill { height: 100%; background: linear-gradient(90deg,#22c55e,#4ade80); transition: width 0.4s ease; }
+    .battle-hp-fill.low { background: linear-gradient(90deg,#ef4444,#f97316); }
+    .battle-hp-fill.enemy { background: linear-gradient(90deg,#ef4444,#f87171); }
+    .battle-move-btn { border: 2px solid #000; border-radius: 4px; background: #1e293b; color: #e2e8f0; padding: 4px 6px; cursor: pointer; font-size: 11px; text-align: left; box-shadow: 2px 2px 0 #000; }
+    .battle-move-btn:hover { background: #334155; }
+    .battle-move-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .battle-team-slot { border: 2px dashed #475569; border-radius: 6px; padding: 3px; cursor: pointer; background: rgba(15,23,42,0.4); }
+    .battle-team-slot.filled { border-style: solid; border-color: #10b981; }
+    .battle-team-slot img { width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; }
+    .battle-mode-btn { font-size: 10px; padding: 2px 8px; border-radius: 4px; border: 1px solid #475569; color: #94a3b8; background: transparent; cursor: pointer; }
+    .battle-mode-btn.on { color: #fbbf24; border-color: #fbbf24; background: rgba(251,191,36,0.12); font-weight: bold; }
+    .battle-enemy-slot { border: 2px dashed #7f1d1d; border-radius: 6px; padding: 3px; cursor: pointer; background: rgba(15,23,42,0.4); }
+    .battle-enemy-slot.filled { border-style: solid; border-color: #ef4444; }
+    .battle-enemy-slot img { width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; }
+  </style>
+</head>
+<body class="flex items-center justify-center p-2 sm:p-6">
+  <div class="w-full max-w-xl mx-auto flex flex-col items-center">
+
+    <!-- Holo Card (left side, desktop only) -->
+    <div id="holoCard" class="hidden sm:flex fixed left-6 top-1/2 -translate-y-1/2 w-64 p-4 rounded-xl bg-slate-900 border-2 border-amber-400 shadow-[0_0_25px_rgba(251,191,36,0.3)] flex-col items-center text-center z-20">
+      <div class="flex items-center justify-between w-full text-amber-400 pixel-font text-[10px] mb-2">
+        <span>POKEMON CARD</span>
+        <button onclick="document.getElementById('holoCard').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="w-full bg-slate-950 p-1.5 rounded border border-slate-800 flex justify-center items-center aspect-[5/7] mb-3 overflow-hidden">
+        <img id="cardSprite" src="" alt="Pokemon" class="w-full h-full object-cover drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)]">
+      </div>
+      <h3 id="cardName" class="text-lg font-bold text-amber-300 tracking-wide">--</h3>
+      <div id="cardTypes" class="flex gap-1 my-1 flex-wrap justify-center"></div>
+      <p id="cardDesc" class="text-xs text-slate-300 vt-font leading-tight my-2"></p>
+    </div>
+
+    <!-- NDS Console -->
+    <div class="nds-console w-full p-4 sm:p-5 flex flex-col">
+
+      <!-- Top bar -->
+      <div class="flex items-center justify-between mb-2 px-2 gap-2">
+        <div class="flex items-center gap-1.5">
+          <div id="powerLed" class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-black shadow-[0_0_8px_#34d399]"></div>
+          <span class="pixel-font text-[9px] text-slate-300">POWER</span>
+        </div>
+        <!-- Mode tabs -->
+        <div class="flex items-center gap-1.5">
+          <button id="tabChat" class="mode-tab on" onclick="setMode('chat')">问答</button>
+          <button id="tabCompare" class="mode-tab" onclick="setMode('compare')">对比</button>
+          <button id="tabBattle" class="mode-tab" onclick="setMode('battle')">对战</button>
+        </div>
+        <!-- Pipeline indicator -->
+        <div class="flex items-center gap-1">
+          <div class="pipeline-step"><div class="step-dot" id="step1"></div><span class="text-slate-400">JEV</span></div>
+          <div class="pipeline-step"><div class="step-dot" id="step2"></div><span class="text-slate-400">ROUTE</span></div>
+          <div class="pipeline-step"><div class="step-dot" id="step3"></div><span class="text-slate-400">DATA</span></div>
+          <div class="pipeline-step"><div class="step-dot" id="step4"></div><span class="text-slate-400">AI</span></div>
+          <div class="pipeline-step"><div class="step-dot" id="step5"></div><span class="text-slate-400">OUT</span></div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="statusIndicator" class="vt-font text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">LOCAL ENGINE</span>
+          <button id="apiConfigBtn" onclick="openApiConfig()" class="text-slate-400 hover:text-emerald-300 p-1" title="API 设置"><i class="fa-solid fa-gear"></i></button>
+        </div>
+      </div>
+
+      <!-- TOP SCREEN -->
+      <div class="nds-screen-top rounded-lg p-3 flex flex-col justify-between min-h-[295px] relative overflow-hidden pixel-box">
+        <div class="flex items-start justify-between z-10 border-b border-emerald-950/20 pb-1">
+          <div class="flex-1 min-w-0">
+            <div class="pixel-font text-[10px] text-emerald-900">NO. <span id="topNo">---</span></div>
+            <h2 id="topName" class="text-xl font-bold text-slate-900 tracking-tight truncate">Local Engine Ready</h2>
+            <div id="topSubnames" class="vt-font text-sm text-slate-700 truncate">JEV + LLM Pipeline</div>
+          </div>
+          <div id="topTypes" class="flex flex-col gap-1 items-end">
+            <span class="type-badge type-normal">待查询</span>
+          </div>
+        </div>
+
+        <div class="my-2 flex items-center justify-center min-h-[160px] relative z-10">
+          <!-- Idle pokéball -->
+          <div id="pokeballContainer" class="flex flex-col items-center justify-center transition-all duration-300">
+            <div class="w-28 h-28 relative cursor-pointer hover:scale-105 transition-transform" onclick="resetToInitialState()">
+              <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_8px_0px_rgba(0,0,0,0.3)]">
+                <circle cx="50" cy="50" r="46" fill="#18181b" stroke="#000" stroke-width="4"/>
+                <path d="M 6,50 A 44,44 0 0,1 94,50 Z" fill="#ef4444" />
+                <path d="M 6,50 A 44,44 0 0,0 94,50 Z" fill="#f8fafc" />
+                <rect x="4" y="44" width="92" height="12" fill="#18181b"/>
+                <circle cx="50" cy="50" r="14" fill="#18181b"/>
+                <circle cx="50" cy="50" r="8" fill="#f8fafc" stroke="#d1d5db" stroke-width="1.5"/>
+                <circle cx="32" cy="26" r="6" fill="#ffffff" opacity="0.6"/>
+              </svg>
+            </div>
+            <p class="vt-font text-lg font-bold text-emerald-950 mt-1 tracking-wider">[ 输入宝可梦名称查询 ]</p>
+          </div>
+
+          <!-- Single Pokémon -->
+          <div id="pokemonDisplayContainer" class="hidden w-full grid grid-cols-2 gap-2 items-center">
+            <div class="flex flex-col items-center justify-center bg-emerald-900/10 rounded border border-emerald-950/20 p-1 h-36">
+              <img id="topSprite" src="" alt="Pokemon" class="max-h-32 object-contain sprite-pix drop-shadow-[2px_4px_0px_rgba(0,0,0,0.3)]">
+            </div>
+            <div class="flex flex-col items-center justify-center h-36 relative bg-emerald-900/10 rounded border border-emerald-950/20 p-1">
+              <div class="vt-font text-sm font-bold text-slate-900">六维种族值 (<span id="topTotalStat">0</span>)</div>
+              <svg id="radarSvg" viewBox="0 0 200 200" class="w-32 h-32"></svg>
+            </div>
+          </div>
+
+          <!-- Comparison -->
+          <div id="compareDisplayContainer" class="hidden w-full flex-col items-center">
+            <div class="w-full grid grid-cols-[1fr_auto_1fr] gap-1 items-center">
+              <div class="flex flex-col items-center justify-center bg-emerald-900/10 rounded border border-emerald-950/20 p-1 h-[104px]">
+                <img id="cmpSpriteA" src="" alt="A" class="max-h-[62px] object-contain sprite-pix">
+                <div id="cmpNameA" class="vt-font text-sm font-bold text-slate-900 leading-none mt-0.5">--</div>
+                <div id="cmpTypesA" class="flex gap-0.5 mt-0.5"></div>
+              </div>
+              <div class="pixel-font text-[11px] text-slate-900 px-1">VS</div>
+              <div class="flex flex-col items-center justify-center bg-fuchsia-900/10 rounded border border-fuchsia-950/20 p-1 h-[104px]">
+                <img id="cmpSpriteB" src="" alt="B" class="max-h-[62px] object-contain sprite-pix">
+                <div id="cmpNameB" class="vt-font text-sm font-bold text-slate-900 leading-none mt-0.5">--</div>
+                <div id="cmpTypesB" class="flex gap-0.5 mt-0.5"></div>
+              </div>
+            </div>
+            <div class="w-full flex items-center justify-center gap-2 mt-1">
+              <svg id="cmpRadarSvg" viewBox="0 0 200 200" class="w-[118px] h-[118px]"></svg>
+              <div class="flex-1 min-w-0">
+                <div id="cmpHeadline" class="vt-font text-base font-bold text-slate-900 leading-tight">--</div>
+                <div id="cmpEdgeLine" class="vt-font text-xs text-slate-800 leading-tight mt-0.5"></div>
+                <div id="cmpLegend" class="vt-font text-[11px] text-slate-700 mt-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-emerald-950/10 border border-emerald-950/20 rounded p-1.5 text-xs text-slate-800 z-10">
+          <div class="flex justify-between vt-font text-sm border-b border-emerald-950/20 pb-0.5">
+            <span>分类: <b id="topCategory">---</b></span>
+            <span>特性: <b id="topAbilities">---</b></span>
+          </div>
+          <p id="topEntry" class="vt-font text-sm leading-tight text-slate-800 line-clamp-2 mt-0.5">本地工作流引擎已就绪。JEV分类 + 程序路由 + 本地数据 + 混合检索。</p>
+        </div>
+      </div>
+
+      <div class="nds-hinge flex items-center justify-between px-6">
+        <div class="w-2 h-2 rounded-full bg-slate-700 border border-black"></div>
+        <div class="w-2 h-2 rounded-full bg-slate-700 border border-black"></div>
+      </div>
+
+      <!-- BOTTOM SCREEN -->
+      <div class="nds-screen-bottom rounded-lg p-2.5 flex flex-col justify-between h-[340px] relative pixel-box">
+
+        <!-- ── Chat panel ── -->
+        <div id="chatPanel" class="flex flex-col flex-1 min-h-0">
+          <div id="chatHistory" class="pokedex-scroll overflow-y-auto space-y-2.5 pr-1 flex-1 vt-font text-base">
+            <div class="bg-emerald-950/15 border border-emerald-950/30 p-2 rounded text-slate-900">
+              <div class="font-bold border-b border-emerald-950/20 pb-0.5 mb-1 flex items-center gap-1.5 text-xs">
+                <i class="fa-solid fa-gamepad"></i> POKEDEX LOCAL v2.3
+              </div>
+              <p class="text-xs text-slate-800 leading-snug">
+                本地工作流引擎已启动，覆盖<b>第一至第三世代 386 只</b>宝可梦（镜像 #001–#493）。<br>
+                <b>工作流</b>：JEV分类 → 程序路由 → 本地数据 + 混合检索(BM25+向量) → AI回答<br>
+                <b>图片识别</b>：相机图标上传 / 录像图标实时摄像头识别（本地卡牌匹配，基于 TheFusion21/PokemonCards 数据集，无 AI / 无识别 API）<br>
+                <b>对比模式</b>：点上方「对比」标签，任选两只并排比较<br>
+                试试：<b>裂空座</b>、<b>电老鼠</b>、<b>巨沼怪在哪抓</b>、<b>蒜头王八</b>
+              </p>
+            </div>
+          </div>
+          <div id="candidateArea" class="my-1 flex flex-wrap gap-1 min-h-[22px]"></div>
+          <div class="flex items-center gap-1.5 pt-1.5 border-t border-emerald-950/30">
+            <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-white p-2 rounded border border-black shadow-[2px_2px_0px_#000]" title="上传图片">
+              <i class="fa-solid fa-camera text-xs"></i>
+              <input type="file" id="imageInput" accept="image/*" class="hidden">
+            </label>
+            <button id="camBtn" class="bg-slate-800 hover:bg-slate-700 text-white p-2 rounded border border-black shadow-[2px_2px_0px_#000]" title="摄像头实时识别">
+              <i class="fa-solid fa-video text-xs"></i>
+            </button>
+            <input type="text" id="userInput" placeholder="输入宝可梦名称或问题..." class="flex-1 bg-emerald-100/90 border-2 border-emerald-950 rounded px-2.5 py-1.5 text-slate-900 placeholder-slate-600 focus:outline-none vt-font text-lg font-bold">
+            <button id="sendBtn" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1.5 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-lg flex items-center gap-1">
+              <span>发送</span><i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Compare panel ── -->
+        <div id="comparePanel" class="hidden flex-col flex-1 min-h-0">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <div class="pixel-font text-[8px] text-emerald-900 mb-0.5">SLOT A</div>
+              <div id="slotA" class="cmp-slot p-1.5 relative" data-slot="A">
+                <div id="slotAFilled" class="items-center gap-1.5" style="display:none">
+                  <img id="slotASprite" src="" class="w-9 h-9 object-contain sprite-pix">
+                  <div class="min-w-0 flex-1">
+                    <div id="slotAName" class="vt-font text-base font-bold text-slate-900 leading-none truncate"></div>
+                    <div id="slotATypes" class="flex gap-0.5 mt-0.5"></div>
+                  </div>
+                  <button onclick="clearSlot('A')" class="text-slate-700 hover:text-red-700"><i class="fa-solid fa-xmark text-xs"></i></button>
+                </div>
+                <div id="slotAEmpty" class="flex flex-col">
+                  <input id="inputA" type="text" placeholder="输入名称/俗称/拼音..." class="w-full bg-emerald-100/90 border-2 border-emerald-950 rounded px-1.5 py-1 text-slate-900 placeholder-slate-600 focus:outline-none vt-font text-base">
+                  <div id="sugA" class="sug-list hidden"></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="pixel-font text-[8px] text-fuchsia-900 mb-0.5">SLOT B</div>
+              <div id="slotB" class="cmp-slot pick-b p-1.5 relative" data-slot="B">
+                <div id="slotBFilled" class="items-center gap-1.5" style="display:none">
+                  <img id="slotBSprite" src="" class="w-9 h-9 object-contain sprite-pix">
+                  <div class="min-w-0 flex-1">
+                    <div id="slotBName" class="vt-font text-base font-bold text-slate-900 leading-none truncate"></div>
+                    <div id="slotBTypes" class="flex gap-0.5 mt-0.5"></div>
+                  </div>
+                  <button onclick="clearSlot('B')" class="text-slate-700 hover:text-red-700"><i class="fa-solid fa-xmark text-xs"></i></button>
+                </div>
+                <div id="slotBEmpty" class="flex flex-col">
+                  <input id="inputB" type="text" placeholder="输入名称/俗称/拼音..." class="w-full bg-fuchsia-100/90 border-2 border-fuchsia-900 rounded px-1.5 py-1 text-slate-900 placeholder-slate-600 focus:outline-none vt-font text-base">
+                  <div id="sugB" class="sug-list hidden"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 mt-2">
+            <button id="runCompareBtn" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base">
+              <i class="fa-solid fa-scale-balanced text-xs mr-1"></i>开始对比
+            </button>
+            <button onclick="swapSlots()" class="bg-slate-800 hover:bg-slate-700 text-white px-2 py-1 rounded border border-black shadow-[2px_2px_0px_#000] text-xs" title="交换 A/B"><i class="fa-solid fa-right-left"></i></button>
+            <button onclick="clearCompare()" class="bg-slate-800 hover:bg-slate-700 text-white px-2 py-1 rounded border border-black shadow-[2px_2px_0px_#000] text-xs" title="清空"><i class="fa-solid fa-eraser"></i></button>
+          </div>
+
+          <div class="flex flex-wrap gap-1 my-1.5 min-h-[20px]" id="cmpQuickPicks"></div>
+
+          <div id="compareResult" class="pokedex-scroll overflow-y-auto flex-1 pr-1 vt-font text-base text-slate-900">
+            <p class="text-xs text-slate-800 leading-snug">选择两只宝可梦后点击「开始对比」。<br>对比内容包括：基础信息、六维种族值逐项差值、双向属性伤害倍率、防御相性与对战要点。</p>
+          </div>
+        </div>
+
+        <!-- ── Battle panel ── -->
+        <div id="battlePanel" class="hidden flex-col flex-1 min-h-0">
+          <!-- 阶段1：选阵容 -->
+          <div id="battleSetup" class="flex flex-col gap-2 overflow-y-auto pokedex-scroll flex-1">
+            <div class="flex items-center justify-between">
+              <span class="pixel-font text-[9px] text-emerald-300">组建你的 6 人阵容</span>
+              <span id="battleTeamCount" class="vt-font text-sm text-emerald-300">0 / 6</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5" id="battleTeamGrid"></div>
+            <div class="flex gap-1.5">
+              <input id="battlePickInput" type="text" placeholder="搜索宝可梦加入阵容..." class="flex-1 bg-slate-800 border-2 border-slate-600 rounded px-2 py-1 text-emerald-200 placeholder-slate-500 focus:outline-none vt-font text-base">
+              <div id="battlePickSug" class="sug-list hidden"></div>
+            </div>
+            <div class="flex flex-wrap gap-1" id="battleQuickPicks"></div>
+
+            <div class="border-t border-slate-700 pt-2 mt-1">
+              <div class="flex items-center justify-between mb-1">
+                <div class="pixel-font text-[9px] text-amber-300">选择挑战对象</div>
+                <div class="flex gap-1">
+                  <button id="battleModeElite" class="battle-mode-btn on" onclick="setBattleMode('elite')">挑战天王</button>
+                  <button id="battleModeCustom" class="battle-mode-btn" onclick="setBattleMode('custom')">自定义对手</button>
+                </div>
+              </div>
+
+              <!-- 模式A：挑战四大天王 -->
+              <div id="battleEliteList">
+                <div class="grid grid-cols-1 gap-1.5" id="championList"></div>
+              </div>
+
+              <!-- 模式B：自定义敌方阵容 -->
+              <div id="battleCustomEnemy" class="hidden">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="vt-font text-xs text-slate-400">敌方阵容（1-6只）</span>
+                  <span id="battleEnemyCount" class="vt-font text-sm text-red-300">0 / 6</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5" id="battleEnemyGrid"></div>
+                <div class="flex gap-1.5 mt-1">
+                  <input id="battleEnemyInput" type="text" placeholder="搜索宝可梦加入敌方阵容..." class="flex-1 bg-slate-800 border-2 border-slate-600 rounded px-2 py-1 text-red-200 placeholder-slate-500 focus:outline-none vt-font text-base">
+                  <div id="battleEnemySug" class="sug-list hidden"></div>
+                </div>
+              </div>
+            </div>
+
+            <button id="battleStartBtn" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-2 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base mt-1">
+              <i class="fa-solid fa-bolt text-xs mr-1"></i>开始挑战
+            </button>
+            <a href="/game/?scene=%E5%9B%9B%E5%A4%A9%E7%8E%8B&warp=0010"
+               target="_blank" rel="noopener"
+               title="进入游戏后自动写入瞬移补丁：跳过开场进入房间，走出任意门即到达四天王区域"
+               class="block text-center bg-amber-800 hover:bg-amber-900 text-white font-bold px-3 py-2 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base mt-1">
+              <i class="fa-solid fa-gamepad text-xs mr-1"></i>进游戏实战
+            </a>
+          </div>
+
+          <!-- 阶段2：战斗 -->
+          <div id="battleField" class="hidden flex-col flex-1 min-h-0">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-1 mb-1">
+              <span id="battleChampionName" class="vt-font text-base font-bold text-amber-300">--</span>
+              <span id="battleTurnNo" class="vt-font text-sm text-slate-400">回合 0</span>
+            </div>
+
+            <!-- 敌方 -->
+            <div class="flex items-center gap-2 mb-1">
+              <img id="enemySprite" src="" alt="" class="w-14 h-14 object-contain sprite-pix">
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center">
+                  <span id="enemyName" class="vt-font text-sm font-bold text-slate-200">--</span>
+                  <span id="enemyHpText" class="vt-font text-xs text-slate-300">--</span>
+                </div>
+                <div class="battle-hpbar mt-0.5"><div id="enemyHpBar" class="battle-hp-fill enemy" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <!-- 玩家 -->
+            <div class="flex items-center gap-2 mb-2">
+              <img id="playerSprite" src="" alt="" class="w-14 h-14 object-contain sprite-pix">
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center">
+                  <span id="playerName" class="vt-font text-sm font-bold text-emerald-300">--</span>
+                  <span id="playerHpText" class="vt-font text-xs text-emerald-200">--</span>
+                </div>
+                <div class="battle-hpbar mt-0.5"><div id="playerHpBar" class="battle-hp-fill" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <!-- 战斗日志 -->
+            <div id="battleLog" class="flex-1 min-h-0 overflow-y-auto pokedex-scroll bg-slate-950/50 border border-slate-700 rounded p-2 vt-font text-sm text-slate-300 mb-1"></div>
+
+            <!-- 招式按钮 -->
+            <div id="battleMoves" class="grid grid-cols-2 gap-1.5"></div>
+
+            <div class="flex gap-1.5 mt-1.5">
+              <button id="battleAutoBtn" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white px-2 py-1 rounded border border-black text-xs"><i class="fa-solid fa-forward text-xs mr-1"></i>自动战斗</button>
+              <button id="battleQuitBtn" class="flex-1 bg-red-800 hover:bg-red-900 text-white px-2 py-1 rounded border border-black text-xs"><i class="fa-solid fa-flag text-xs mr-1"></i>结束挑战</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="mt-3 flex items-center justify-between px-2 pt-1 border-t border-slate-800">
+        <div class="relative w-16 h-16 flex items-center justify-center">
+          <div class="absolute w-14 h-5 bg-slate-900 border border-black rounded-sm"></div>
+          <div class="absolute w-5 h-14 bg-slate-900 border border-black rounded-sm"></div>
+          <div class="absolute w-3 h-3 rounded-full bg-slate-800 border border-slate-900 z-10"></div>
+        </div>
+        <div class="flex gap-3 items-center">
+          <div class="text-center"><div class="w-6 h-1.5 bg-slate-900 border border-black rounded-full rotate-[-20deg] mx-auto cursor-pointer" onclick="resetToInitialState()"></div><span class="pixel-font text-[7px] text-slate-400 mt-1 block">SELECT</span></div>
+          <div class="text-center"><div class="w-6 h-1.5 bg-slate-900 border border-black rounded-full rotate-[-20deg] mx-auto cursor-pointer" onclick="focusActiveInput()"></div><span class="pixel-font text-[7px] text-slate-400 mt-1 block">START</span></div>
+        </div>
+        <div class="relative w-16 h-16 flex items-center justify-center">
+          <div class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-bold flex items-center justify-center border border-black shadow-[1px_1px_0px_#000] absolute top-0">X</div>
+          <div class="w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center border border-black shadow-[1px_1px_0px_#000] absolute left-0">Y</div>
+          <div class="w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center border border-black shadow-[1px_1px_0px_#000] absolute right-0">A</div>
+          <div class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center border border-black shadow-[1px_1px_0px_#000] absolute bottom-0">B</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Live camera overlay ── -->
+  <div id="cameraOverlay" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-4 border-black rounded-xl p-3 w-full max-w-sm flex flex-col gap-2 shadow-[0_0_40px_rgba(16,185,129,0.35)]">
+      <div class="flex items-center justify-between">
+        <span class="pixel-font text-[10px] text-emerald-300">LIVE CAMERA 实时识别</span>
+        <button onclick="closeCamera()" class="text-slate-400 hover:text-white text-lg leading-none"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="relative bg-black rounded overflow-hidden border border-slate-700">
+        <video id="cameraVideo" autoplay playsinline muted class="w-full h-56 object-cover"></video>
+        <canvas id="cameraCanvas" class="hidden"></canvas>
+        <div id="cameraHint" class="absolute inset-0 flex items-center justify-center text-emerald-300 pixel-font text-[11px] pointer-events-none bg-black/60">正在启动摄像头…</div>
+      </div>
+      <div class="flex gap-2">
+        <button id="captureBtn" onclick="captureFrame()" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1.5 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base"><i class="fa-solid fa-camera-retro text-xs mr-1"></i>拍照识别</button>
+        <button onclick="closeCamera()" class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1.5 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base">取消</button>
+      </div>
+      <div id="cameraResult" class="hidden bg-emerald-950/25 border border-emerald-950/40 rounded p-2 vt-font text-sm text-slate-200 max-h-44 overflow-y-auto pokedex-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ── API config overlay (DeepSeek key, user-supplied) ── -->
+  <div id="apiConfigOverlay" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-4 border-black rounded-xl p-4 w-full max-w-md flex flex-col gap-3 shadow-[0_0_40px_rgba(16,185,129,0.3)]">
+      <div class="flex items-center justify-between">
+        <span class="pixel-font text-[10px] text-emerald-300"><i class="fa-solid fa-key mr-1"></i>API 设置</span>
+        <button onclick="closeApiConfig()" class="text-slate-400 hover:text-white text-lg leading-none"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="bg-emerald-950/30 border border-emerald-950/40 rounded p-2 text-xs text-slate-300 leading-snug">
+        本应用<b class="text-emerald-300">不内置任何 API 密钥</b>。请填写你自己的 Key 以启用完整功能。<br>
+        Key 仅保存在<b class="text-emerald-300">本设备浏览器的 localStorage</b>，每次调用时随请求使用，服务端不落盘保存。
+      </div>
+
+      <!-- ① DeepSeek（问答 AI） -->
+      <div class="border-t border-slate-700 pt-2">
+        <div class="pixel-font text-[9px] text-emerald-300 mb-1">① DEEPSEEK · 问答 AI（必填）</div>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-slate-400">API Key（sk-... 开头）</span>
+          <div class="flex gap-1">
+            <input id="apiKeyInput" type="password" placeholder="sk-xxxxxxxx" autocomplete="off" spellcheck="false"
+              class="flex-1 bg-slate-800 border border-slate-600 rounded px-2 py-1.5 text-emerald-200 placeholder-slate-500 focus:outline-none vt-font text-base">
+            <button onclick="toggleKeyVisibility()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-2 py-1.5 rounded border border-slate-600 text-xs" title="显示/隐藏"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </label>
+        <details class="text-xs text-slate-400 mt-1">
+          <summary class="cursor-pointer hover:text-slate-200 select-none">高级选项（默认 DeepSeek 官方即可）</summary>
+          <div class="flex flex-col gap-2 mt-2">
+            <label class="flex flex-col gap-1">
+              <span>接口地址 Base URL</span>
+              <input id="apiBaseInput" type="text" placeholder="https://api.deepseek.com" autocomplete="off" spellcheck="false"
+                class="bg-slate-800 border border-slate-600 rounded px-2 py-1.5 text-emerald-200 placeholder-slate-500 focus:outline-none vt-font text-base">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span>模型 Model</span>
+              <input id="apiModelInput" type="text" placeholder="deepseek-chat" autocomplete="off" spellcheck="false"
+                class="bg-slate-800 border border-slate-600 rounded px-2 py-1.5 text-emerald-200 placeholder-slate-500 focus:outline-none vt-font text-base">
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <!-- ② TypeSafe / JEV（意图分类） -->
+      <div class="border-t border-slate-700 pt-2">
+        <div class="pixel-font text-[9px] text-emerald-300 mb-1">② TYPESAFE / JEV · 意图分类（可选）</div>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-slate-400">API Key（apikey_... 开头）</span>
+          <input id="jevKeyInput" type="password" placeholder="apikey_xxxxxxxx" autocomplete="off" spellcheck="false"
+            class="bg-slate-800 border border-slate-600 rounded px-2 py-1.5 text-emerald-200 placeholder-slate-500 focus:outline-none vt-font text-base">
+        </label>
+        <p class="text-[10px] text-slate-500 mt-1">用于问答意图分类；不填则回退本地关键词分类，问答仍可用。</p>
+      </div>
+
+      <!-- ③ 视觉模型（旧版精灵图识别） -->
+      <div class="border-t border-slate-700 pt-2">
+        <div class="pixel-font text-[9px] text-emerald-300 mb-1">③ 视觉模型 · 旧版精灵图识别（可选）</div>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-slate-400">API Key（GLM-4V 等多模态模型）</span>
+          <input id="visionKeyInput" type="password" placeholder="多模态模型 Key" autocomplete="off" spellcheck="false"
+            class="bg-slate-800 border border-slate-600 rounded px-2 py-1.5 text-emerald-200 placeholder-slate-500 focus:outline-none vt-font text-base">
+        </label>
+        <p class="text-[10px] text-slate-500 mt-1">当前卡牌识别为纯本地、无需 Key；此项仅用于旧版精灵图识别链路。</p>
+      </div>
+
+      <div id="apiConfigMsg" class="hidden text-xs rounded px-2 py-1.5 border"></div>
+      <div class="flex gap-2">
+        <button onclick="testApiConnection()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base"><i class="fa-solid fa-plug text-xs mr-1"></i>测试 DeepSeek</button>
+        <button onclick="saveApiConfig()" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1.5 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base"><i class="fa-solid fa-floppy-disk text-xs mr-1"></i>保存</button>
+      </div>
+      <div class="flex items-center justify-between">
+        <button onclick="clearApiConfig()" class="text-xs text-red-400 hover:text-red-300"><i class="fa-solid fa-trash-can text-xs mr-1"></i>清除所有 Key</button>
+        <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener" class="text-xs text-emerald-400 hover:text-emerald-300 underline">获取 DeepSeek Key ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Move picker overlay (manual move selection for battle team) ── -->
+  <div id="movePickerOverlay" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-4 border-black rounded-xl p-4 w-full max-w-md flex flex-col gap-3 shadow-[0_0_40px_rgba(251,191,36,0.3)]">
+      <div class="flex items-center justify-between">
+        <span id="movePickerTitle" class="pixel-font text-[10px] text-amber-300"><i class="fa-solid fa-bolt mr-1"></i>配置招式</span>
+        <button onclick="closeMovePicker()" class="text-slate-400 hover:text-white text-lg leading-none"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="movePickerHint" class="text-[11px] text-slate-400 leading-snug">最多选择 4 个招式；不选则自动配招（按威力取本系高威力技能）。</div>
+      <div id="movePickerList" class="grid grid-cols-2 gap-1.5 max-h-72 overflow-y-auto pokedex-scroll"></div>
+      <div class="flex gap-2">
+        <button onclick="saveMovePicker()" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1.5 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base"><i class="fa-solid fa-check text-xs mr-1"></i>确定</button>
+        <button onclick="clearMovePicker()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded border border-black shadow-[2px_2px_0px_#000] vt-font text-base"><i class="fa-solid fa-wand-magic-sparkles text-xs mr-1"></i>自动配招</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin || 'http://localhost:3456';
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatHistory = document.getElementById('chatHistory');
+
+    /* ─────────────────────────── helpers ─────────────────────────── */
+
+    // Sprites come from the server's local mirror as a root-relative path
+    // ("/sprites/25.png"); upstream artwork URLs are already absolute.
+    function spriteSrc(u) {
+      if (!u) return '';
+      return /^https?:/i.test(u) ? u : API_BASE + u;
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function typeBadges(p) {
+      return (p?.typeNames || []).map((t, i) =>
+        `<span class="type-badge type-${esc(p.types[i])}">${esc(t)}</span>`).join('');
+    }
+
+    // Pipeline step indicators
+    function resetPipeline() {
+      ['step1', 'step2', 'step3', 'step4', 'step5'].forEach(id => {
+        document.getElementById(id).className = 'step-dot';
+      });
+    }
+    function setStep(step, state) {
+      document.getElementById(`step${step}`).className = `step-dot ${state}`;
+    }
+    function allSteps(state) {
+      for (let i = 1; i <= 5; i++) setStep(i, state);
+    }
+
+    /* ─────────────────────── markdown → html ─────────────────────── */
+
+    function mdToHtml(md) {
+      if (!md) return '';
+      let html = md;
+      html = html.replace(/```[\s\S]*?```/g, m => `<pre class="bg-slate-800 text-emerald-300 p-2 rounded text-[10px] overflow-x-auto">${esc(m.replace(/```\n?/g, ''))}</pre>`);
+      html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+      html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+      // markdown 图片 ![alt](url) —— 攻略图附件
+      html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (m, alt, url) =>
+        `<img src="${esc(url)}" alt="${esc(alt)}" class="guide-img" loading="lazy">`);
+      html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
+      html = html.replace(/^\|(.+)\|$/gm, (match, content) => {
+        const cells = content.split('|').map(c => c.trim());
+        if (cells.every(c => /^:?-+:?$/.test(c))) return '';
+        const tag = 'td';
+        return `<tr>${cells.map(c => `<${tag}>${c}</${tag}>`).join('')}</tr>`;
+      });
+      html = html.replace(/(<tr>[\s\S]*?<\/tr>)/g, '<table>$1</table>');
+      html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+      html = html.replace(/^[\*\-] (.+)$/gm, '<li>$1</li>');
+      html = html.replace(/(<li>[\s\S]*?<\/li>)/g, (m) => `<ol>${m}</ol>`);
+      html = html.split('\n').map(line => {
+        const t = line.trim();
+        if (t === '') return '';
+        if (/^<(h2|h3|pre|table|ol|blockquote|tr)/.test(t)) return line;
+        return `<p>${line}</p>`;
+      }).join('\n');
+      return `<div class="md-body">${html}</div>`;
+    }
+
+    function appendChatMessage(role, text, isHtml) {
+      const msgDiv = document.createElement('div');
+      if (role === 'system') {
+        msgDiv.className = 'bg-amber-100 text-amber-900 border border-amber-300 p-2 rounded text-xs vt-font';
+      } else if (role === 'user') {
+        msgDiv.className = 'bg-slate-800 text-white p-2 rounded border border-black text-xs font-bold ml-6';
+      } else {
+        msgDiv.className = 'bg-emerald-950/20 border border-emerald-950/30 text-slate-900 p-2 rounded text-xs';
+      }
+      msgDiv.innerHTML = isHtml ? text : esc(text).replace(/\n/g, '<br>');
+      chatHistory.appendChild(msgDiv);
+      chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    function appendMeta(html) {
+      const d = document.createElement('div');
+      d.className = 'text-center';
+      d.innerHTML = html;
+      chatHistory.appendChild(d);
+      chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    /* ─────────────────────── mode switching ─────────────────────── */
+
+    let MODE = 'chat';
+
+    function setMode(mode) {
+      MODE = mode;
+      const chat = mode === 'chat';
+      const compare = mode === 'compare';
+      const battle = mode === 'battle';
+      document.getElementById('tabChat').classList.toggle('on', chat);
+      document.getElementById('tabCompare').classList.toggle('on', compare);
+      document.getElementById('tabBattle').classList.toggle('on', battle);
+      document.getElementById('chatPanel').className = chat ? 'flex flex-col flex-1 min-h-0' : 'hidden';
+      document.getElementById('comparePanel').className = compare ? 'flex flex-col flex-1 min-h-0' : 'hidden';
+      document.getElementById('battlePanel').className = battle ? 'flex flex-col flex-1 min-h-0' : 'hidden';
+      if (compare) loadQuickPicks();
+      if (battle) initBattle();
+      resetTopScreen();
+    }
+
+    function focusActiveInput() {
+      if (MODE === 'chat') userInput.focus();
+      else if (MODE === 'battle') document.getElementById('battlePickInput')?.focus();
+      else document.getElementById(cmpSlot.A ? 'inputB' : 'inputA')?.focus();
+    }
+
+    /* ──────────────────── visual data rendering ──────────────────── */
+
+    function resetTopScreen() {
+      document.getElementById('pokeballContainer').classList.remove('hidden');
+      document.getElementById('pokemonDisplayContainer').classList.add('hidden');
+      document.getElementById('compareDisplayContainer').classList.add('hidden');
+      document.getElementById('compareDisplayContainer').classList.remove('flex');
+      document.getElementById('topNo').textContent = '---';
+      document.getElementById('topName').textContent = 'Local Engine Ready';
+      document.getElementById('topSubnames').textContent = 'JEV + LLM Pipeline';
+      document.getElementById('topTypes').innerHTML = '<span class="type-badge type-normal">待查询</span>';
+      document.getElementById('topEntry').textContent = '本地工作流引擎已就绪。JEV分类 + 程序路由 + 本地数据 + 混合检索。';
+      document.getElementById('topCategory').textContent = '---';
+      document.getElementById('topAbilities').textContent = '---';
+    }
+
+    /**
+     * 「进入游戏」入口：把图鉴答案变成一次可玩的跳转。
+     *
+     * 只在回答带 location_data 时出现（formatter 的 visual_data.game）。
+     * 深链参数由游戏页消费：?anchor=<锚点名>&scene=<展示名>&autoplay=1
+     */
+    function appendGameJump(g) {
+      const url = '/game/?anchor=' + encodeURIComponent(g.anchor) +
+                  '&scene=' + encodeURIComponent(g.scene || g.anchor) + '&autoplay=1';
+      appendChatMessage('system',
+        '<a href="' + url + '" target="_blank" rel="noopener" ' +
+          'class="inline-flex items-center gap-1 bg-amber-200 border border-amber-500 rounded px-2 py-1 font-bold text-amber-950 hover:bg-amber-300">' +
+          '<i class="fa-solid fa-gamepad"></i>' + esc(g.label || '进入游戏') +
+        '</a>' +
+        (g.hint ? '<span class="block mt-1 text-[9px] text-slate-500">' + esc(g.hint) + '</span>' : ''),
+        true);
+    }
+
+    function renderVisualData(vd) {
+      if (!vd) return;
+
+      // ── Comparison payload wins when present ──
+      if (vd.comparison && vd.comparison.ok) {
+        renderComparisonVisual(vd.comparison);
+      } else if (vd.pokemon) {
+        renderSingleVisual(vd);
+      }
+
+      // ── Holo card ──
+      if (vd.pokemon && vd.sprite) {
+        const cs = document.getElementById('cardSprite');
+        document.getElementById('holoCard').classList.remove('hidden');
+        cs.onerror = null;
+        cs.className = 'w-full h-full object-contain sprite-pix drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)]';
+        cs.src = spriteSrc(vd.sprite);
+        document.getElementById('cardName').textContent = `${vd.pokemon.name} #${vd.pokemon.no}`;
+        document.getElementById('cardDesc').textContent = vd.pokemon.entry || '';
+        document.getElementById('cardTypes').innerHTML = typeBadges(vd.pokemon);
+      }
+
+      // ── Candidates ──
+      const ca = document.getElementById('candidateArea');
+      const cands = vd.candidates || [];
+      ca.innerHTML = cands.slice(0, 8).map(c => {
+        const conf = c.confidence != null ? ` ${(c.confidence * 100).toFixed(0)}%` : '';
+        return `<button class="text-[10px] px-2 py-0.5 bg-amber-200 border border-amber-400 rounded hover:bg-amber-300"
+                  onclick="askAbout('${esc(c.name)}')">${esc(c.name)}${conf}</button>`;
+      }).join('');
+    }
+
+    function renderSingleVisual(vd) {
+      const p = vd.pokemon;
+      document.getElementById('pokeballContainer').classList.add('hidden');
+      document.getElementById('compareDisplayContainer').classList.add('hidden');
+      document.getElementById('compareDisplayContainer').classList.remove('flex');
+      document.getElementById('pokemonDisplayContainer').classList.remove('hidden');
+
+      document.getElementById('topNo').textContent = p.no;
+      document.getElementById('topName').textContent = p.name;
+      document.getElementById('topSubnames').textContent =
+        [p.enName, p.jpName].filter(Boolean).join(' | ');
+      document.getElementById('topSprite').src = spriteSrc(vd.sprite || p.sprite);
+      document.getElementById('topTotalStat').textContent = p.total;
+      document.getElementById('topCategory').textContent = p.genus || p.category || '---';
+      document.getElementById('topAbilities').textContent = p.abilities || '---';
+      document.getElementById('topTypes').innerHTML = typeBadges(p);
+
+      let entry = p.entry || '';
+      if (vd.image_match) {
+        const im = vd.image_match;
+        const conf = im.confidence != null ? `${(im.confidence * 100).toFixed(1)}%` : '—';
+        entry = `[${im.tier_label || im.tier}] 置信度 ${conf}${im.confident ? ' ✅' : ' ⚠️'}\n` + entry;
+      }
+      if (vd.defence || p.defence) {
+        const d = vd.defence || p.defence;
+        const cn = (a) => (a && a.length ? a.join('、') : '—');
+        entry += `\n弱点: ${cn(d.quadWeak)} / ${cn(d.weak)}　抵抗: ${cn([...(d.quadResist || []), ...(d.resist || [])])}　免疫: ${cn(d.immune)}`;
+      }
+      document.getElementById('topEntry').innerHTML = esc(entry).replace(/\n/g, '<br>');
+
+      drawRadar(document.getElementById('radarSvg'), [{ stats: p.stats, cls: 'radar-polygon' }]);
+    }
+
+    function renderComparisonVisual(cmp) {
+      document.getElementById('pokeballContainer').classList.add('hidden');
+      document.getElementById('pokemonDisplayContainer').classList.add('hidden');
+      const box = document.getElementById('compareDisplayContainer');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+
+      document.getElementById('cmpSpriteA').src = spriteSrc(cmp.a.sprite);
+      document.getElementById('cmpSpriteB').src = spriteSrc(cmp.b.sprite);
+      document.getElementById('cmpNameA').textContent = `${cmp.a.name} ${cmp.a.total}`;
+      document.getElementById('cmpNameB').textContent = `${cmp.b.name} ${cmp.b.total}`;
+      document.getElementById('cmpTypesA').innerHTML = typeBadges(cmp.a);
+      document.getElementById('cmpTypesB').innerHTML = typeBadges(cmp.b);
+
+      document.getElementById('cmpHeadline').textContent = cmp.headline;
+      const ef = cmp.effectiveness;
+      const fwdWin = ef.forward_multiplier > ef.backward_multiplier;
+      const bwdWin = ef.backward_multiplier > ef.forward_multiplier;
+      document.getElementById('cmpEdgeLine').innerHTML =
+        `<span class="${fwdWin ? 'win-a' : ''}">${esc(cmp.a.name)}→${esc(cmp.b.name)} ${ef.forward_multiplier}x</span>` +
+        ` ／ ` +
+        `<span class="${bwdWin ? 'win-b' : ''}">${esc(cmp.b.name)}→${esc(cmp.a.name)} ${ef.backward_multiplier}x</span>`;
+      document.getElementById('cmpLegend').innerHTML =
+        `<span class="win-a">▲ ${esc(cmp.a.name)}</span> 胜 ${cmp.stat_wins.a} 项 ／ ` +
+        `<span class="win-b">▼ ${esc(cmp.b.name)}</span> 胜 ${cmp.stat_wins.b} 项` +
+        (cmp.stat_wins.tie ? ` ／ 平 ${cmp.stat_wins.tie} 项` : '');
+
+      document.getElementById('topNo').textContent = `${cmp.a.no} vs ${cmp.b.no}`;
+      document.getElementById('topName').innerHTML =
+        `${esc(cmp.a.name)} <span class="text-fuchsia-700 text-base">VS</span> ${esc(cmp.b.name)}`;
+      document.getElementById('topSubnames').textContent = cmp.verdict;
+      document.getElementById('topTypes').innerHTML = typeBadges(cmp.a) + typeBadges(cmp.b);
+      document.getElementById('topCategory').textContent = `${cmp.a.genus || '—'} ／ ${cmp.b.genus || '—'}`;
+      document.getElementById('topAbilities').textContent = `${cmp.a.abilities || '—'} ／ ${cmp.b.abilities || '—'}`;
+      document.getElementById('topEntry').innerHTML =
+        esc((cmp.notes || []).slice(0, 2).join('　·　') || cmp.verdict).replace(/\n/g, '<br>');
+
+      drawRadar(document.getElementById('cmpRadarSvg'), [
+        { stats: cmp.a.stats, cls: 'radar-polygon' },
+        { stats: cmp.b.stats, cls: 'radar-polygon-b' },
+      ]);
+    }
+
+    /* ─────────────────────────── radar ─────────────────────────── */
+
+    const RADAR_KEYS = ['hp', 'atk', 'def', 'spe', 'spDef', 'spAtk'];
+
+    function radarPoints(stats, max, radius, cx, cy) {
+      const angles = [0, 60, 120, 180, 240, 300].map(a => (a - 90) * Math.PI / 180);
+      return RADAR_KEYS.map((key, i) => {
+        const val = Math.min(stats?.[key] || 0, max);
+        const r = (val / max) * radius;
+        return `${(cx + r * Math.cos(angles[i])).toFixed(1)},${(cy + r * Math.sin(angles[i])).toFixed(1)}`;
+      }).join(' ');
+    }
+
+    function drawRadar(svg, series) {
+      const max = 160, radius = 65, cx = 100, cy = 100;
+      const angles = [0, 60, 120, 180, 240, 300].map(a => (a - 90) * Math.PI / 180);
+      let grid = '';
+      [0.25, 0.5, 0.75, 1].forEach(s => {
+        const gp = angles.map(a =>
+          `${(cx + radius * s * Math.cos(a)).toFixed(1)},${(cy + radius * s * Math.sin(a)).toFixed(1)}`).join(' ');
+        grid += `<polygon points="${gp}" fill="none" stroke="#166534" stroke-width="1" opacity="0.4"/>`;
+      });
+      const shapes = series.map(s =>
+        `<polygon points="${radarPoints(s.stats, max, radius, cx, cy)}" class="${s.cls}"/>`).join('');
+      svg.innerHTML = grid + shapes;
+    }
+
+    function askAbout(name) {
+      if (MODE === 'compare') {
+        // In compare mode a candidate click fills the next empty slot.
+        const slot = cmpSlot.A ? (cmpSlot.B ? null : 'B') : 'A';
+        if (slot) selectSlot(slot, { name });
+        return;
+      }
+      userInput.value = name;
+      handleUserSend();
+    }
+
+    /* ──────────────────────── chat flow ──────────────────────── */
+
+    async function handleUserSend() {
+      const text = userInput.value.trim();
+      if (!text) return;
+      appendChatMessage('user', text);
+      userInput.value = '';
+      resetPipeline();
+      setStep(1, 'active');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, ...chatLLMOverride() }),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data = await response.json();
+        allSteps('done');
+
+        if (data.visual_data) renderVisualData(data.visual_data);
+        if (data.markdown) appendChatMessage('assistant', mdToHtml(data.markdown), true);
+        if (data.visual_data?.game) appendGameJump(data.visual_data.game);
+
+        if (data.metadata?.llm_error) {
+          const e = data.metadata.llm_error;
+          appendChatMessage('system',
+            '⚠️ ' + esc(llmErrorText(e.reason, e.message)) +
+            ' <button class="underline font-bold text-amber-900" onclick="openApiConfig()">去配置</button>', true);
+        }
+
+        if (data.metadata) {
+          const m = data.metadata;
+          const ev = m.recall_evidence?.rule ? ` | gate:${m.recall_evidence.rule}` : '';
+          const llmErr = m.llm_error ? ` | llm:${m.llm_error.reason}` : '';
+          appendMeta(`<span class="text-[9px] text-slate-600">route: ${esc(m.route)} | conf: ${(m.confidence || 0).toFixed(2)} | ${m.latency_ms || 0}ms | src: ${esc(m.source || '-')}${esc(llmErr)}${esc(ev)}</span>`);
+        }
+      } catch (err) {
+        setStep(1, 'error');
+        if (/failed to fetch|networkerror|load failed|err_internet_disconnected/i.test(err.message)) {
+          appendChatMessage('system',
+            '⚠️ 无法连接后端服务。请确认已运行 <code>node server.js</code>，并通过 ' +
+            '<code>http://localhost:3456</code> 访问（而非直接双击打开 index.html）。' +
+            ' 当前访问地址：<code>' + esc(location.origin) + '</code>', true);
+        } else {
+          appendChatMessage('system', `工作流执行失败: ${err.message}`);
+        }
+      }
+    }
+
+    /* ───────────────── image upload + preprocessing ───────────────── */
+
+    const MAX_EDGE = 512;
+
+    /**
+     * Normalise any browser-decodable image into a PNG no larger than
+     * MAX_EDGE on its longest side, composited over white.
+     *
+     * Why: the server's offline recogniser is a pure-JS PNG decoder (no npm
+     * deps), so a JPEG/BMP/HEIC straight from the file picker cannot be
+     * fingerprinted. Flattening alpha over white also matches how the sprite
+     * library is framed, which keeps the colour histogram comparable.
+     */
+    function preprocessImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const scale = Math.min(1, MAX_EDGE / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/png');
+          resolve({
+            base64: dataUrl.split(',')[1],
+            mimeType: 'image/png',
+            width: w,
+            height: h,
+            original: { width: img.width, height: img.height },
+          });
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('无法读取该图片文件')); };
+        img.src = url;
+      });
+    }
+
+    /* ─────────────── card recognition result rendering ─────────────── */
+
+    // Card images: prefer the local mirror (/cards/{id}.png); fall back to
+    // the dataset's own CDN URL if the local copy isn't cached.
+    function cardImg(m, extra) {
+      const fallback = m.image_url || m.image_url_low || '';
+      const onErr = fallback
+        ? `onerror="this.onerror=null;this.src='${esc(fallback)}'"`
+        : '';
+      return `<img src="${esc(API_BASE + (m.local_image || ''))}" ${onErr} alt="${esc(m.name)}" ${extra || ''}>`;
+    }
+
+    function cardSpeciesLink(m) {
+      if (!m.species) return '';
+      const s = m.species;
+      return `<button onclick="askAbout('${esc(s.name)}')"
+        class="mt-1 text-[10px] bg-emerald-700 hover:bg-emerald-800 text-white px-2 py-0.5 rounded border border-black">
+        ${s.in_scope ? '查看图鉴：' : '图鉴（超范围）：'}${esc(s.name)}</button>`;
+    }
+
+    // Populate the floating "POKEMON CARD" window with the matched TCG card
+    // image (served from data/cards/img via /cards/{id}.png, falling back to
+    // the dataset CDN). The card fills the whole image box (object-cover on a
+    // 5:7 portrait frame). The caption shows CARD info (name/set/HP/match%),
+    // and — only when the card maps to a Pokédex species — a button that jumps
+    // to that Pokémon's detail page.
+    function showCardHolo(m) {
+      if (!m) return;
+      const sp = m.species;
+      const img = document.getElementById('cardSprite');
+      img.className = 'w-full h-full object-cover drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)]';
+      img.src = API_BASE + (m.local_image || '');
+      const fallback = m.image_url || m.image_url_low || '';
+      img.onerror = () => {
+        if (!fallback) return;
+        img.onerror = null;
+        img.src = fallback;
+      };
+
+      document.getElementById('cardName').textContent = m.name || '--';
+      document.getElementById('cardTypes').innerHTML =
+        `<span class="text-[10px] text-slate-400 vt-font">${esc(m.set_name || '未知系列')}${m.hp ? ' · ' + esc(m.hp) + ' HP' : ''}</span>`;
+      const pct = m.score != null ? (m.score * 100).toFixed(1) + '%' : '—';
+      document.getElementById('cardDesc').innerHTML =
+        `<span class="text-slate-300 vt-font">匹配度 <b class="text-amber-300">${pct}</b></span>` +
+        (sp
+          ? `<button onclick="askAbout('${esc(sp.name)}')" class="mt-2 block w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-2 py-1.5 rounded border border-black vt-font text-sm">查看图鉴：${esc(sp.name)}</button>`
+          : '');
+      document.getElementById('holoCard').classList.remove('hidden');
+    }
+
+    function renderCardMatches(data) {
+      const matches = data?.matches || [];
+      if (!data?.success || !matches.length) {
+        appendChatMessage('system', '未识别出卡牌。请让卡牌主体占满画面、光线充足、避免反光后重试。');
+        return;
+      }
+
+      const top = matches[0];
+      const rest = matches.slice(1, 4);   // 3 runners-up
+      const meta = data.meta || {};
+
+      const pct = (m) => (m.score != null ? (m.score * 100).toFixed(1) + '%' : '—');
+
+      let html = '<div class="border-2 border-amber-400 rounded p-2 bg-amber-50/60">';
+      html += '<div class="pixel-font text-[9px] text-amber-700 mb-1">★ 匹配度最高（' +
+        (meta.library_size ? '库内 ' + meta.library_size + ' 张' : '') + '）</div>';
+      html += '<div class="flex gap-2.5">';
+      html += cardImg(top, 'class="w-24 shrink-0 rounded border border-slate-400 shadow"');
+      html += '<div class="min-w-0">';
+      html += `<div class="vt-font text-lg font-bold text-slate-900 leading-tight">${esc(top.name)}</div>`;
+      html += `<div class="text-[11px] text-slate-700 mt-0.5">系列：${esc(top.set_name || '未知')}${top.hp ? '　·　' + esc(top.hp) + ' HP' : ''}</div>`;
+      html += `<div class="text-[11px] text-slate-700">匹配度：<b class="text-emerald-700">${pct(top)}</b>　卡片编号：${esc(top.id)}</div>`;
+      html += cardSpeciesLink(top);
+      html += '</div></div>';
+
+      if (rest.length) {
+        html += '<div class="pixel-font text-[9px] text-slate-500 mt-2 mb-1">次高匹配的 3 张卡</div>';
+        html += '<div class="grid grid-cols-3 gap-1.5">';
+        rest.forEach((m) => {
+          html += '<div class="rounded border border-slate-300 bg-white/70 p-1.5 text-center">';
+          html += cardImg(m, 'class="w-full rounded"');
+          html += `<div class="vt-font text-xs font-bold text-slate-900 mt-1 leading-tight truncate" title="${esc(m.name)}">${esc(m.name)}</div>`;
+          html += `<div class="text-[9px] text-slate-600 truncate" title="${esc(m.set_name || '')}">${esc(m.set_name || '—')}</div>`;
+          html += `<div class="text-[9px] text-emerald-700 font-bold">${pct(m)}</div>`;
+          html += '</div>';
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+
+      appendChatMessage('assistant', html, true);
+      showCardHolo(top);
+    }
+
+    document.getElementById('imageInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      e.target.value = '';
+      if (MODE !== 'chat') setMode('chat');
+      appendChatMessage('user', `[已上传图片: ${file.name}]`);
+      resetPipeline();
+      setStep(1, 'active');
+
+      try {
+        const pre = await preprocessImage(file);
+        setStep(2, 'active');
+        if (pre.width !== pre.original.width || pre.height !== pre.original.height) {
+          appendChatMessage('system', `已压缩至 ${pre.width}×${pre.height} 并转为 PNG 以便离线识别`);
+        }
+
+        const response = await fetch(`${API_BASE}/api/card-search`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: pre.base64, mimeType: pre.mimeType }),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        allSteps(data.success ? 'done' : 'error');
+
+        renderCardMatches(data);
+
+        if (data.meta) {
+          const m = data.meta;
+          const conf = m.top_score != null ? `${(m.top_score * 100).toFixed(1)}%` : '—';
+          appendMeta(`<span class="text-[9px] text-slate-600">card | 本地卡牌匹配 | top: ${conf} | 库 ${m.library_size || 0} 张 | ${m.elapsed_ms || 0}ms</span>`);
+        }
+      } catch (err) {
+        setStep(1, 'error');
+        appendChatMessage('system', `图片识别失败: ${err.message}`);
+      }
+    });
+
+    /* ────────────────── camera live recognition ────────────────── */
+
+    let cameraStream = null;
+
+    async function openCamera() {
+      if (MODE !== 'chat') setMode('chat');
+      const overlay = document.getElementById('cameraOverlay');
+      const video = document.getElementById('cameraVideo');
+      const hint = document.getElementById('cameraHint');
+      const result = document.getElementById('cameraResult');
+      overlay.classList.remove('hidden');
+      result.classList.add('hidden');
+      result.innerHTML = '';
+      hint.textContent = '正在启动摄像头…';
+      hint.classList.remove('hidden');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        hint.textContent = '当前环境不支持摄像头（需 HTTPS 或 localhost）';
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment', width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false,
+        });
+        video.srcObject = cameraStream;
+        await video.play();
+        hint.classList.add('hidden');
+      } catch (err) {
+        const why = err.name === 'NotAllowedError' || err.name === 'SecurityError'
+          ? '摄像头权限被拒绝，请在浏览器地址栏允许摄像头访问'
+          : err.message;
+        hint.textContent = '无法打开摄像头：' + why;
+      }
+    }
+
+    function stopStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+    }
+
+    function closeCamera() {
+      stopStream();
+      document.getElementById('cameraOverlay').classList.add('hidden');
+    }
+
+    async function captureFrame() {
+      const video = document.getElementById('cameraVideo');
+      const canvas = document.getElementById('cameraCanvas');
+      const result = document.getElementById('cameraResult');
+      if (!cameraStream || video.readyState < 2) {
+        result.classList.remove('hidden');
+        result.innerHTML = '<p class="text-amber-300">摄像头未就绪，请稍候再试。</p>';
+        return;
+      }
+
+      // Draw the current frame (≤512px, white background, PNG) — the same
+      // normalisation the upload path uses, so the offline recogniser works.
+      const w = video.videoWidth, h = video.videoHeight;
+      const scale = Math.min(1, MAX_EDGE / Math.max(w, h));
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/png');
+      const base64 = dataUrl.split(',')[1];
+
+      result.classList.remove('hidden');
+      result.innerHTML = '<p class="text-emerald-200">识别中…</p>';
+
+      try {
+        const response = await fetch(`${API_BASE}/api/card-search`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: base64, mimeType: 'image/png' }),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        renderCameraResult(data);
+      } catch (err) {
+        result.innerHTML = `<p class="text-red-300">识别失败：${esc(err.message)}</p>`;
+      }
+    }
+
+    /**
+     * Show the card matches: top-1 card + 3 runners-up, with images and
+     * match percentages, then let the user tap a card to see its details.
+     */
+    function renderCameraResult(data) {
+      const result = document.getElementById('cameraResult');
+      const matches = data?.matches || [];
+
+      if (!data?.success || !matches.length) {
+        result.innerHTML =
+          '<p class="text-amber-300">未识别出卡牌。请让卡牌主体占满画面、避免反光后重试。</p>';
+        return;
+      }
+
+      cameraMatches = {};
+      matches.forEach((m) => { cameraMatches[m.id] = m; });
+
+      const pct = (m) => (m.score != null ? (m.score * 100).toFixed(1) + '%' : '—');
+      const imgTag = (m) => {
+        const fallback = m.image_url || m.image_url_low || '';
+        const onErr = fallback ? `onerror="this.onerror=null;this.src='${esc(fallback)}'"` : '';
+        return `<img src="${esc(API_BASE + (m.local_image || ''))}" ${onErr} alt="${esc(m.name)}" class="w-10 h-[54px] object-contain rounded">`;
+      };
+
+      let html = '<div class="pixel-font text-[9px] text-emerald-300 mb-1">匹配度排序（点击候选查看完整信息）</div>';
+      html += matches.slice(0, 4).map((m, i) => {
+        const line = `${i === 0 ? '★ ' : ''}${esc(m.name)} <span class="text-[10px] text-emerald-400">${esc(m.set_name || '')}</span>`;
+        return `<button onclick="pickCameraCard('${esc(m.id)}')"
+          class="w-full text-left bg-emerald-900/40 hover:bg-emerald-800/60 border border-emerald-700 rounded px-2 py-1.5 mb-1 flex items-center gap-2">
+          ${imgTag(m)}
+          <span class="flex-1 min-w-0">
+            <span class="vt-font text-base font-bold text-emerald-100 block truncate">${line}</span>
+            <span class="text-[10px] text-emerald-300">${m.hp ? esc(m.hp) + ' HP　·　' : ''}匹配 ${pct(m)}</span>
+          </span>
+        </button>`;
+      }).join('');
+      result.innerHTML = html;
+    }
+
+    function pickCameraCard(id) {
+      const m = cameraMatches[id];
+      closeCamera();
+      if (m) {
+        // Show the clicked card in the "POKEMON CARD" window. If it maps to a
+        // Pokédex species, the window renders a "查看图鉴" button for the jump;
+        // otherwise it simply shows the card image + its set/HP info.
+        showCardHolo(m);
+      }
+    }
+
+    let cameraMatches = {};
+
+    document.getElementById('camBtn').addEventListener('click', openCamera);
+
+    /* ─────────────────────── compare builder ─────────────────────── */
+
+    const cmpSlot = { A: null, B: null };
+    const cmpTimers = {};
+    let lastComparison = null;
+
+    const QUICK_PICKS = [
+      '巨沼怪', '火焰鸡', '蜥蜴王', '喷火龙', '皮卡丘',
+      '超梦', '烈空坐', '暴飞龙', '班基拉斯', '沙奈朵',
+      '卡比兽', '急冻鸟', '大竺葵', '巨金怪', '铁哑铃',
+    ];
+
+    function loadQuickPicks() {
+      const box = document.getElementById('cmpQuickPicks');
+      if (box.dataset.loaded) return;
+      box.dataset.loaded = '1';
+      box.innerHTML = QUICK_PICKS.map(n =>
+        `<button class="tag" onclick="fillNextSlot('${n}')">${n}</button>`
+      ).join('') + `<button class="tag tag-warn" onclick="randomPair()"><i class="fa-solid fa-shuffle"></i> 随机一组</button>`;
+    }
+
+    /** Fill whichever slot is still empty (A first, then B). */
+    function fillNextSlot(name) {
+      if (!cmpSlot.A) return selectSlot('A', { name });
+      if (!cmpSlot.B) return selectSlot('B', { name });
+      return selectSlot('A', { name });
+    }
+
+    function randomPair() {
+      const pool = QUICK_PICKS.slice();
+      const a = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      const b = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      clearSlot('A');
+      clearSlot('B');
+      selectSlot('A', { name: a });
+      selectSlot('B', { name: b });
+    }
+
+    function clearSlot(slot) {
+      cmpSlot[slot] = null;
+      const filled = document.getElementById(`slot${slot}Filled`);
+      filled.style.display = 'none';
+      document.getElementById(`slot${slot}Empty`).style.display = 'block';
+      document.getElementById(`input${slot}`).value = '';
+      document.getElementById(`sug${slot}`).classList.add('hidden');
+      document.getElementById(`slot${slot}`).classList.remove('filled');
+    }
+
+    function clearCompare() {
+      clearSlot('A');
+      clearSlot('B');
+      lastComparison = null;
+      document.getElementById('compareResult').innerHTML =
+        '<p class="text-xs text-slate-800 leading-snug">已清空。选择两只宝可梦后点击「开始对比」。</p>';
+      resetTopScreen();
+      resetPipeline();
+    }
+
+    function swapSlots() {
+      const a = cmpSlot.A, b = cmpSlot.B;
+      clearSlot('A'); clearSlot('B');
+      if (a) selectSlot('B', a);
+      if (b) selectSlot('A', b);
+      if (cmpSlot.A && cmpSlot.B) setTimeout(runCompare, 60);
+    }
+
+    function selectSlot(slot, item) {
+      if (!slot || !item?.name) return;
+      const full = item.name;
+      cmpSlot[slot] = { name: full, no: item.no, types: item.types, typeNames: item.typeNames, sprite: item.sprite };
+
+      const filled = document.getElementById(`slot${slot}Filled`);
+      const empty = document.getElementById(`slot${slot}Empty`);
+      filled.style.display = 'flex';
+      empty.style.display = 'none';
+      document.getElementById(`slot${slot}`).classList.add('filled');
+      document.getElementById(`sug${slot}`).classList.add('hidden');
+
+      const info = cmpSlot[slot];
+      const img = document.getElementById(`slot${slot}Sprite`);
+      img.onerror = () => {
+        img.onerror = null;
+        // The search payload usually carries a sprite; fall back to the
+        // detail endpoint (which resolves by name) if it did not.
+        fetch(`${API_BASE}/api/pokemon/${encodeURIComponent(full)}`)
+          .then(r => r.json())
+          .then(j => { if (j?.pokemon?.sprite) img.src = spriteSrc(j.pokemon.sprite); })
+          .catch(() => {});
+      };
+      img.src = info.sprite ? spriteSrc(info.sprite) : '';
+      if (!info.sprite) img.onerror();
+      document.getElementById(`slot${slot}Name`).textContent = full;
+      document.getElementById(`slot${slot}Types`).innerHTML = typeBadges(info);
+
+      if (cmpSlot.A && cmpSlot.B) runCompare();
+    }
+
+    function onSlotInput(slot) {
+      const input = document.getElementById(`input${slot}`);
+      const list = document.getElementById(`sug${slot}`);
+      clearTimeout(cmpTimers[slot]);
+      const q = input.value.trim();
+      if (q.length < 1) { list.classList.add('hidden'); return; }
+      cmpTimers[slot] = setTimeout(async () => {
+        try {
+          const r = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(q)}&limit=8`);
+          const j = await r.json();
+          const results = j.results || [];
+          if (!results.length) {
+            list.innerHTML = `<div class="vt-font text-sm text-slate-800 p-2">无匹配，试试俗称或拼音</div>`;
+          } else {
+            list.innerHTML = results.map((p, i) =>
+              `<div class="cmp-sug" onclick="selectSlot('${slot}', window.__sug['${slot}'][${i}])">
+                 <img src="${esc(spriteSrc(p.sprite))}" alt="">
+                 <div class="min-w-0 flex-1">
+                   <div class="vt-font text-base font-bold text-slate-900 leading-none truncate">${esc(p.name)} <span class="text-[10px] text-slate-600">No.${esc(p.no)}</span>${p.in_scope ? '' : ' <span class="tag tag-warn">超范围</span>'}</div>
+                   <div class="vt-font text-[11px] text-slate-700 truncate">${esc((p.typeNames || []).join('/'))} · ${esc(p.genus || '')} · 总和${p.total} · ${esc(p.source)}</div>
+                 </div>
+               </div>`).join('');
+          }
+          window.__sug = window.__sug || {};
+          window.__sug[slot] = results;
+          list.classList.remove('hidden');
+        } catch (e) {
+          list.classList.add('hidden');
+        }
+      }, 180);
+    }
+
+    ['A', 'B'].forEach(slot => {
+      const input = document.getElementById(`input${slot}`);
+      input.addEventListener('input', () => onSlotInput(slot));
+      input.addEventListener('focus', () => { if (input.value.trim()) onSlotInput(slot); });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const first = (window.__sug || {})[slot]?.[0];
+          if (first) selectSlot(slot, first);
+        } else if (e.key === 'Escape') {
+          document.getElementById(`sug${slot}`).classList.add('hidden');
+        }
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.cmp-slot')) {
+        document.getElementById('sugA').classList.add('hidden');
+        document.getElementById('sugB').classList.add('hidden');
+      }
+    });
+
+    async function runCompare() {
+      const a = cmpSlot.A?.name;
+      const b = cmpSlot.B?.name;
+      const out = document.getElementById('compareResult');
+      if (!a || !b) {
+        out.innerHTML = '<p class="text-xs text-amber-800 bg-amber-100 border border-amber-300 rounded p-2">请先在 SLOT A 和 SLOT B 各选一只宝可梦。</p>';
+        return;
+      }
+
+      resetPipeline();
+      setStep(1, 'active');
+      out.innerHTML = '<p class="vt-font text-sm text-slate-800">对比计算中…</p>';
+
+      try {
+        const r = await fetch(`${API_BASE}/api/compare`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ a, b }),
+        });
+        const j = await r.json();
+        allSteps(j.success ? 'done' : 'error');
+
+        if (!j.success) {
+          out.innerHTML = `<p class="text-xs text-amber-900 bg-amber-100 border border-amber-300 rounded p-2">${esc(j.error || '对比失败')}</p>`;
+          return;
+        }
+
+        lastComparison = j.comparison;
+        renderComparisonVisual(j.comparison);
+        out.innerHTML = mdToHtml(j.markdown) + renderStatBars(j.comparison) + renderNotes(j.comparison);
+        out.scrollTop = 0;
+        document.getElementById('holoCard').classList.remove('hidden');
+        const cs0 = document.getElementById('cardSprite');
+        cs0.onerror = null;
+        cs0.className = 'w-full h-full object-contain sprite-pix drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)]';
+        cs0.src = spriteSrc(j.comparison.a.sprite);
+        document.getElementById('cardName').textContent =
+          `${j.comparison.a.name} vs ${j.comparison.b.name}`;
+        document.getElementById('cardDesc').textContent = j.comparison.headline;
+        document.getElementById('cardTypes').innerHTML = typeBadges(j.comparison.a) + typeBadges(j.comparison.b);
+      } catch (err) {
+        setStep(1, 'error');
+        out.innerHTML = `<p class="text-xs text-red-800 bg-red-100 border border-red-300 rounded p-2">对比请求失败：${esc(err.message)}</p>`;
+      }
+    }
+
+    /** Visual stat diff — the same numbers the markdown table shows, as bars. */
+    function renderStatBars(cmp) {
+      // Scale every bar against the largest stat in the pair so the two
+      // Pokémon are directly comparable row to row.
+      const max = Math.max(1, ...cmp.stats.flatMap(s => [s.a, s.b]), 160);
+      const rows = cmp.stats.map(s => {
+        const wa = s.a / max * 100, wb = s.b / max * 100;
+        const markA = s.winner === 'a' ? 'win-a' : '';
+        const markB = s.winner === 'b' ? 'win-b' : '';
+        return `<div class="stat-row">
+          <div class="text-[10px] text-right text-slate-700">${esc(s.label)}</div>
+          <div class="${markA} text-[10px] text-right">${s.a}</div>
+          <div class="${markB} text-[10px]">${s.b}</div>
+          <div class="flex gap-[2px]">
+            <div class="flex-1 flex justify-end"><div class="stat-bar bar-a" style="width:${wa.toFixed(1)}%"></div></div>
+            <div class="flex-1"><div class="stat-bar bar-b" style="width:${wb.toFixed(1)}%"></div></div>
+          </div>
+        </div>`;
+      }).join('');
+      return `<div class="bg-emerald-950/10 border border-emerald-950/25 rounded p-2 mt-2">
+        <div class="vt-font text-sm font-bold text-slate-900 mb-1">六维差值（<span class="win-a">▲ ${esc(cmp.a.name)}</span> / <span class="win-b">▼ ${esc(cmp.b.name)}</span>）</div>
+        ${rows}
+      </div>`;
+    }
+
+    function renderNotes(cmp) {
+      if (!cmp.notes?.length) return '';
+      return `<div class="bg-amber-100/70 border border-amber-400 rounded p-2 mt-2">
+        <div class="vt-font text-sm font-bold text-amber-900 mb-0.5">对战要点</div>
+        <ul class="text-[11px] text-amber-900" style="list-style:disc;padding-left:16px">
+          ${cmp.notes.map(n => `<li>${esc(n)}</li>`).join('')}
+        </ul>
+      </div>`;
+    }
+
+    document.getElementById('runCompareBtn').addEventListener('click', runCompare);
+
+    /* ─────────────── API config (DeepSeek key, localStorage) ─────────────── */
+
+    const LS_KEY = 'pokedex.deepseekKey';
+    const LS_BASE = 'pokedex.deepseekBase';
+    const LS_MODEL = 'pokedex.deepseekModel';
+    const LS_JEV = 'pokedex.jevKey';
+    const LS_VISION = 'pokedex.visionKey';
+    let SERVER_HAS_KEY = false;
+
+    function getStoredLLM() {
+      return {
+        apiKey: localStorage.getItem(LS_KEY) || '',
+        baseUrl: localStorage.getItem(LS_BASE) || '',
+        model: localStorage.getItem(LS_MODEL) || '',
+        jevKey: localStorage.getItem(LS_JEV) || '',
+        visionKey: localStorage.getItem(LS_VISION) || '',
+      };
+    }
+
+    /** Override payload from localStorage — sent with every /api/chat request. */
+    function chatLLMOverride() {
+      const c = getStoredLLM();
+      const p = {};
+      if (c.apiKey) p.api_key = c.apiKey;
+      if (c.baseUrl) p.api_base = c.baseUrl;
+      if (c.model) p.api_model = c.model;
+      if (c.jevKey) p.jev_api_key = c.jevKey;
+      return p;
+    }
+
+    /** Override payload from the settings form — used by the test button. */
+    function testLLMOverride() {
+      const p = {};
+      const key = document.getElementById('apiKeyInput').value.trim();
+      if (key) p.api_key = key;
+      const base = document.getElementById('apiBaseInput').value.trim();
+      if (base) p.api_base = base;
+      const model = document.getElementById('apiModelInput').value.trim();
+      if (model) p.api_model = model;
+      const jevKey = document.getElementById('jevKeyInput').value.trim();
+      if (jevKey) p.jev_api_key = jevKey;
+      const visionKey = document.getElementById('visionKeyInput').value.trim();
+      if (visionKey) p.vision_api_key = visionKey;
+      return p;
+    }
+
+    function openApiConfig() {
+      const c = getStoredLLM();
+      document.getElementById('apiKeyInput').value = c.apiKey;
+      document.getElementById('apiBaseInput').value = c.baseUrl;
+      document.getElementById('apiModelInput').value = c.model;
+      document.getElementById('jevKeyInput').value = c.jevKey;
+      document.getElementById('visionKeyInput').value = c.visionKey;
+      hideApiMsg();
+      document.getElementById('apiConfigOverlay').classList.remove('hidden');
+      document.getElementById('apiKeyInput').focus();
+    }
+
+    function closeApiConfig() {
+      document.getElementById('apiConfigOverlay').classList.add('hidden');
+    }
+
+    function toggleKeyVisibility() {
+      const input = document.getElementById('apiKeyInput');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function showApiMsg(type, text) {
+      const el = document.getElementById('apiConfigMsg');
+      el.className = 'text-xs rounded px-2 py-1.5 border ' +
+        (type === 'ok' ? 'bg-emerald-950 text-emerald-300 border-emerald-800' :
+         type === 'warn' ? 'bg-amber-950 text-amber-300 border-amber-800' :
+         'bg-red-950 text-red-300 border-red-800');
+      el.innerHTML = text;
+      el.classList.remove('hidden');
+    }
+
+    function hideApiMsg() {
+      document.getElementById('apiConfigMsg').classList.add('hidden');
+    }
+
+    async function testApiConnection() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      if (!key) { showApiMsg('warn', '请先填写 API Key。'); return; }
+      showApiMsg('warn', '正在测试连接…');
+      try {
+        const r = await fetch(`${API_BASE}/api/llm/test`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(testLLMOverride()),
+        });
+        const j = await r.json();
+        if (j.success) showApiMsg('ok', '✓ 连接成功（模型 ' + esc(j.model || '') + '）。可以保存使用了。');
+        else showApiMsg('error', '✗ ' + esc(llmErrorText(j.reason, j.message)));
+      } catch (e) {
+        showApiMsg('error', '✗ 测试请求失败：' + esc(e.message));
+      }
+    }
+
+    function saveApiConfig() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      const base = document.getElementById('apiBaseInput').value.trim();
+      const model = document.getElementById('apiModelInput').value.trim();
+      const jevKey = document.getElementById('jevKeyInput').value.trim();
+      const visionKey = document.getElementById('visionKeyInput').value.trim();
+      if (key) localStorage.setItem(LS_KEY, key); else localStorage.removeItem(LS_KEY);
+      if (base) localStorage.setItem(LS_BASE, base); else localStorage.removeItem(LS_BASE);
+      if (model) localStorage.setItem(LS_MODEL, model); else localStorage.removeItem(LS_MODEL);
+      if (jevKey) localStorage.setItem(LS_JEV, jevKey); else localStorage.removeItem(LS_JEV);
+      if (visionKey) localStorage.setItem(LS_VISION, visionKey); else localStorage.removeItem(LS_VISION);
+      showApiMsg('ok', '已保存。Key 仅存于本设备浏览器，不会写入代码或打包文件。');
+      updateKeyIndicator();
+      setTimeout(closeApiConfig, 700);
+    }
+
+    function clearApiConfig() {
+      localStorage.removeItem(LS_KEY);
+      localStorage.removeItem(LS_BASE);
+      localStorage.removeItem(LS_MODEL);
+      localStorage.removeItem(LS_JEV);
+      localStorage.removeItem(LS_VISION);
+      document.getElementById('apiKeyInput').value = '';
+      document.getElementById('apiBaseInput').value = '';
+      document.getElementById('apiModelInput').value = '';
+      document.getElementById('jevKeyInput').value = '';
+      document.getElementById('visionKeyInput').value = '';
+      showApiMsg('warn', '已清除。AI 回答将退回表格降级模式。');
+      updateKeyIndicator();
+    }
+
+    function updateKeyIndicator() {
+      const btn = document.getElementById('apiConfigBtn');
+      if (getStoredLLM().apiKey) {
+        btn.className = 'text-emerald-300 hover:text-emerald-200 p-1';
+        btn.title = 'API 已配置（本机 Key）— 点击修改';
+      } else if (SERVER_HAS_KEY) {
+        btn.className = 'text-amber-300 hover:text-amber-200 p-1';
+        btn.title = '服务端已预配置 Key — 点击查看';
+      } else {
+        btn.className = 'text-red-400 hover:text-red-300 p-1';
+        btn.title = '未配置 API Key — 点击配置';
+      }
+    }
+
+    /** Translate a stable LLM error reason into a friendly, actionable message. */
+    function llmErrorText(reason, msg) {
+      const map = {
+        no_api_key: '尚未配置 DeepSeek API Key，已用表格形式展示结果。点击「去配置」填入你自己的 Key 即可启用完整 AI 回答。',
+        invalid_api_key: 'API Key 无效（可能填错或已失效）。请到「设置」里检查并重新填写。',
+        insufficient_balance: '该 API Key 账户余额不足。请为 DeepSeek 账户充值后再试。',
+        forbidden: '该 Key 无权限访问此模型，请检查账户权限。',
+        rate_limited: '请求过于频繁，请稍后重试。',
+        provider_error: 'DeepSeek 服务暂时异常，请稍后重试。',
+        timeout: '连接 DeepSeek 超时，请检查网络后重试。',
+        network: '无法连接到 DeepSeek 服务，请检查网络。',
+      };
+      if (map[reason]) return map[reason];
+      if (reason && reason.indexOf('http_') === 0) return `DeepSeek 返回错误（HTTP ${reason.slice(5)}）：${msg || ''}`;
+      return msg || `调用失败（${reason || '未知'}）`;
+    }
+
+    /* ─────────────────────── battle engine UI ─────────────────────── */
+
+    const battleTeam = [];       // { name, no, sprite, types, typeNames, moves? }
+    let battleSession = null;    // current session id
+    let battleChampion = null;   // selected champion
+    let battleAutoTimer = null;  // auto-battle interval
+    let battleMode = 'elite';    // 'elite' | 'custom'
+    const battleEnemyTeam = [];  // { name, no, sprite, types, typeNames, moves? } for custom enemy
+
+    // ── move picker state ──
+    let movePickerTarget = null;     // { side: 'player'|'enemy', index }
+    let movePickerMoves = [];        // full move list for the picked Pokémon
+    let movePickerSelected = [];     // currently selected move names
+
+    const BATTLE_QUICK = ['喷火龙','巨沼怪','蜥蜴王','超梦','烈空坐','暴飞龙','班基拉斯','巨金怪','沙奈朵','卡比兽','雷公','水君'];
+
+    function initBattle() {
+      if (document.getElementById('battleTeamGrid').dataset.loaded) return;
+      document.getElementById('battleTeamGrid').dataset.loaded = '1';
+      renderBattleTeam();
+      renderChampions();
+      renderBattleQuickPicks();
+      setupBattlePickInput();
+      setupBattleEnemyInput();
+    }
+
+    function renderBattleTeam() {
+      const grid = document.getElementById('battleTeamGrid');
+      const slots = [];
+      for (let i = 0; i < 6; i++) {
+        const p = battleTeam[i];
+        if (p) {
+          const moveBadge = p.moves?.length
+            ? `<div class="vt-font text-[9px] text-amber-300 truncate w-full text-center" title="${esc(p.moves.join('、'))}">${esc(p.moves.slice(0,2).join(' / '))}${p.moves.length > 2 ? '…' : ''}</div>`
+            : `<div class="vt-font text-[9px] text-slate-500 w-full text-center">自动配招</div>`;
+          slots.push(`<div class="battle-team-slot filled flex flex-col items-center relative" onclick="removeBattleTeam(${i})" title="点击移除">
+            <button class="absolute top-0 right-0 text-[10px] text-amber-400 hover:text-amber-200 leading-none p-0.5" onclick="event.stopPropagation(); openMovePicker('player',${i})" title="配置招式"><i class="fa-solid fa-bolt"></i></button>
+            <img src="${spriteSrc(p.sprite)}" alt="${esc(p.name)}">
+            <div class="vt-font text-[10px] text-emerald-200 truncate w-full text-center">${esc(p.name)}</div>
+            ${moveBadge}
+          </div>`);
+        } else {
+          slots.push(`<div class="battle-team-slot flex items-center justify-center text-slate-600 text-xl" onclick="document.getElementById('battlePickInput').focus()">+</div>`);
+        }
+      }
+      grid.innerHTML = slots.join('');
+      document.getElementById('battleTeamCount').textContent = `${battleTeam.length} / 6`;
+    }
+
+    function addBattleTeam(p) {
+      if (battleTeam.length >= 6) return;
+      if (battleTeam.some((t) => t.no === p.no)) return;
+      battleTeam.push({ name: p.name, no: p.no, sprite: p.sprite, types: p.types, typeNames: p.typeNames });
+      renderBattleTeam();
+    }
+
+    function removeBattleTeam(i) {
+      battleTeam.splice(i, 1);
+      renderBattleTeam();
+    }
+
+    function renderBattleQuickPicks() {
+      const box = document.getElementById('battleQuickPicks');
+      box.innerHTML = BATTLE_QUICK.map((n) =>
+        `<button class="tag" onclick="quickAddBattle('${esc(n)}')">${esc(n)}</button>`
+      ).join('');
+    }
+
+    async function quickAddBattle(name) {
+      try {
+        const r = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(name)}&limit=1`);
+        const j = await r.json();
+        if (j.results?.[0]) addBattleTeam(j.results[0]);
+      } catch (e) {}
+    }
+
+    function setupBattlePickInput() {
+      const input = document.getElementById('battlePickInput');
+      const sug = document.getElementById('battlePickSug');
+      let timer;
+      input.addEventListener('input', () => {
+        clearTimeout(timer);
+        const q = input.value.trim();
+        if (!q) { sug.classList.add('hidden'); return; }
+        timer = setTimeout(async () => {
+          try {
+            const r = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(q)}&limit=8`);
+            const j = await r.json();
+            const results = j.results || [];
+            if (!results.length) {
+              sug.innerHTML = `<div class="vt-font text-sm text-slate-800 p-2">无匹配</div>`;
+            } else {
+              sug.innerHTML = results.map((p) =>
+                `<div class="cmp-sug" onclick="pickBattleAdd('${esc(p.name)}')">
+                   <img src="${esc(spriteSrc(p.sprite))}" alt="">
+                   <div class="min-w-0 flex-1">
+                     <div class="vt-font text-base font-bold text-slate-900 truncate">${esc(p.name)} <span class="text-[10px] text-slate-600">No.${esc(p.no)}</span></div>
+                     <div class="vt-font text-[11px] text-slate-700 truncate">${esc((p.typeNames || []).join('/'))} · 总和${p.total}</div>
+                   </div>
+                 </div>`).join('');
+            }
+            sug.classList.remove('hidden');
+          } catch (e) { sug.classList.add('hidden'); }
+        }, 180);
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#battlePickInput') && !e.target.closest('#battlePickSug')) sug.classList.add('hidden');
+      });
+    }
+
+    async function pickBattleAdd(name) {
+      document.getElementById('battlePickSug').classList.add('hidden');
+      document.getElementById('battlePickInput').value = '';
+      try {
+        const r = await fetch(`${API_BASE}/api/pokemon/${encodeURIComponent(name)}`);
+        const j = await r.json();
+        if (j.pokemon) addBattleTeam(j.pokemon);
+      } catch (e) {}
+    }
+
+    /* ── 自定义敌方阵容 ─────────────────────────────── */
+
+    function setBattleMode(mode) {
+      battleMode = mode;
+      document.getElementById('battleModeElite').classList.toggle('on', mode === 'elite');
+      document.getElementById('battleModeCustom').classList.toggle('on', mode === 'custom');
+      document.getElementById('battleEliteList').classList.toggle('hidden', mode !== 'elite');
+      document.getElementById('battleCustomEnemy').classList.toggle('hidden', mode !== 'custom');
+      if (mode === 'custom') renderBattleEnemy();
+    }
+
+    function renderBattleEnemy() {
+      const grid = document.getElementById('battleEnemyGrid');
+      const slots = [];
+      for (let i = 0; i < 6; i++) {
+        const p = battleEnemyTeam[i];
+        if (p) {
+          const moveBadge = p.moves?.length
+            ? `<div class="vt-font text-[9px] text-amber-300 truncate w-full text-center" title="${esc(p.moves.join('、'))}">${esc(p.moves.slice(0,2).join(' / '))}${p.moves.length > 2 ? '…' : ''}</div>`
+            : `<div class="vt-font text-[9px] text-slate-500 w-full text-center">自动配招</div>`;
+          slots.push(`<div class="battle-enemy-slot filled flex flex-col items-center relative" onclick="removeBattleEnemy(${i})" title="点击移除">
+            <button class="absolute top-0 right-0 text-[10px] text-amber-400 hover:text-amber-200 leading-none p-0.5" onclick="event.stopPropagation(); openMovePicker('enemy',${i})" title="配置招式"><i class="fa-solid fa-bolt"></i></button>
+            <img src="${spriteSrc(p.sprite)}" alt="${esc(p.name)}">
+            <div class="vt-font text-[10px] text-red-300 truncate w-full text-center">${esc(p.name)}</div>
+            ${moveBadge}
+          </div>`);
+        } else {
+          slots.push(`<div class="battle-enemy-slot flex items-center justify-center text-slate-600 text-xl" onclick="document.getElementById('battleEnemyInput').focus()">+</div>`);
+        }
+      }
+      grid.innerHTML = slots.join('');
+      document.getElementById('battleEnemyCount').textContent = `${battleEnemyTeam.length} / 6`;
+    }
+
+    function addBattleEnemy(p) {
+      if (battleEnemyTeam.length >= 6) return;
+      if (battleEnemyTeam.some((t) => t.no === p.no)) return;
+      battleEnemyTeam.push({ name: p.name, no: p.no, sprite: p.sprite, types: p.types, typeNames: p.typeNames });
+      renderBattleEnemy();
+    }
+
+    function removeBattleEnemy(i) {
+      battleEnemyTeam.splice(i, 1);
+      renderBattleEnemy();
+    }
+
+    function setupBattleEnemyInput() {
+      const input = document.getElementById('battleEnemyInput');
+      const sug = document.getElementById('battleEnemySug');
+      let timer;
+      input.addEventListener('input', () => {
+        clearTimeout(timer);
+        const q = input.value.trim();
+        if (!q) { sug.classList.add('hidden'); return; }
+        timer = setTimeout(async () => {
+          try {
+            const r = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(q)}&limit=8`);
+            const j = await r.json();
+            const results = j.results || [];
+            if (!results.length) {
+              sug.innerHTML = `<div class="vt-font text-sm text-slate-800 p-2">无匹配</div>`;
+            } else {
+              sug.innerHTML = results.map((p) =>
+                `<div class="cmp-sug" onclick="pickBattleEnemyAdd('${esc(p.name)}')">
+                   <img src="${esc(spriteSrc(p.sprite))}" alt="">
+                   <div class="min-w-0 flex-1">
+                     <div class="vt-font text-base font-bold text-slate-900 truncate">${esc(p.name)} <span class="text-[10px] text-slate-600">No.${esc(p.no)}</span></div>
+                     <div class="vt-font text-[11px] text-slate-700 truncate">${esc((p.typeNames || []).join('/'))} · 总和${p.total}</div>
+                   </div>
+                 </div>`).join('');
+            }
+            sug.classList.remove('hidden');
+          } catch (e) { sug.classList.add('hidden'); }
+        }, 180);
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#battleEnemyInput') && !e.target.closest('#battleEnemySug')) sug.classList.add('hidden');
+      });
+    }
+
+    async function pickBattleEnemyAdd(name) {
+      document.getElementById('battleEnemySug').classList.add('hidden');
+      document.getElementById('battleEnemyInput').value = '';
+      try {
+        const r = await fetch(`${API_BASE}/api/pokemon/${encodeURIComponent(name)}`);
+        const j = await r.json();
+        if (j.pokemon) addBattleEnemy(j.pokemon);
+      } catch (e) {}
+    }
+
+    /* ── 手动指定招式（move picker） ────────────────── */
+
+    // 招式类型 → 颜色（用于招式选择器的左边框）
+    const MOVE_TYPE_COLORS = {
+      normal:'#A8A878', fire:'#F08030', water:'#6890F0', electric:'#F8D030', grass:'#78C850',
+      ice:'#98D8D8', fighting:'#C03028', poison:'#A040A0', ground:'#E0C068', flying:'#A890F0',
+      psychic:'#F85888', bug:'#A8B820', rock:'#B8A038', ghost:'#705898', dragon:'#7038F8',
+      dark:'#705848', steel:'#B8B8D0', fairy:'#EE99AC',
+    };
+
+    async function openMovePicker(side, index) {
+      const team = side === 'player' ? battleTeam : battleEnemyTeam;
+      const p = team[index];
+      if (!p) return;
+
+      movePickerTarget = { side, index };
+      movePickerSelected = [...(p.moves || [])];
+
+      document.getElementById('movePickerTitle').innerHTML =
+        `<i class="fa-solid fa-bolt mr-1"></i>${esc(p.name)} 的招式（${side === 'player' ? '我方' : '敌方'}）`;
+
+      // 拉取该宝可梦能学的招式列表
+      try {
+        const r = await fetch(`${API_BASE}/api/pokemon/${encodeURIComponent(p.name)}`);
+        const j = await r.json();
+        const list = j.moves?.list || [];
+        // 去重、按威力降序（威力为0的变化招式排最后）
+        const seen = new Set();
+        movePickerMoves = list
+          .filter((m) => { const k = m.name; if (seen.has(k)) return false; seen.add(k); return true; })
+          .sort((a, b) => (b.power || 0) - (a.power || 0));
+      } catch (e) {
+        movePickerMoves = [];
+      }
+
+      renderMovePicker();
+      document.getElementById('movePickerOverlay').classList.remove('hidden');
+    }
+
+    function renderMovePicker() {
+      const box = document.getElementById('movePickerList');
+      if (!movePickerMoves.length) {
+        box.innerHTML = `<div class="col-span-2 vt-font text-sm text-slate-500 p-2">该宝可梦暂无可用招式数据</div>`;
+        return;
+      }
+      box.innerHTML = movePickerMoves.map((m) => {
+        const on = movePickerSelected.includes(m.name);
+        const typeColor = MOVE_TYPE_COLORS[m.type] || '#A8A878';
+        return `<button class="battle-move-btn ${on ? 'ring-2 ring-amber-400' : ''}" style="border-left:4px solid ${typeColor}" onclick="toggleMoveSelect('${esc(m.name)}')">
+          <div class="flex justify-between">
+            <span class="font-bold">${esc(m.name)}</span>
+            <span class="text-[9px] text-slate-400">威力${m.power || '—'}</span>
+          </div>
+          <div class="text-[9px] text-slate-400">${esc(m.type_cn || '')} · ${m.category === 'physical' ? '物理' : m.category === 'special' ? '特殊' : '变化'}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function toggleMoveSelect(name) {
+      const idx = movePickerSelected.indexOf(name);
+      if (idx >= 0) {
+        movePickerSelected.splice(idx, 1);
+      } else {
+        if (movePickerSelected.length >= 4) {
+          document.getElementById('movePickerHint').textContent = '最多选择 4 个招式（已满）';
+          document.getElementById('movePickerHint').classList.add('text-red-400');
+          return;
+        }
+        movePickerSelected.push(name);
+      }
+      document.getElementById('movePickerHint').textContent = `已选 ${movePickerSelected.length}/4 个招式；不选则自动配招。`;
+      document.getElementById('movePickerHint').classList.remove('text-red-400');
+      renderMovePicker();
+    }
+
+    function saveMovePicker() {
+      if (!movePickerTarget) return;
+      const { side, index } = movePickerTarget;
+      const team = side === 'player' ? battleTeam : battleEnemyTeam;
+      if (team[index]) {
+        team[index].moves = movePickerSelected.length ? [...movePickerSelected] : undefined;
+      }
+      closeMovePicker();
+      if (side === 'player') renderBattleTeam(); else renderBattleEnemy();
+    }
+
+    function clearMovePicker() {
+      if (!movePickerTarget) return;
+      const { side, index } = movePickerTarget;
+      const team = side === 'player' ? battleTeam : battleEnemyTeam;
+      if (team[index]) team[index].moves = undefined;
+      movePickerSelected = [];
+      document.getElementById('movePickerHint').textContent = '已改为自动配招。';
+      document.getElementById('movePickerHint').classList.remove('text-red-400');
+      renderMovePicker();
+      if (side === 'player') renderBattleTeam(); else renderBattleEnemy();
+    }
+
+    function closeMovePicker() {
+      document.getElementById('movePickerOverlay').classList.add('hidden');
+      movePickerTarget = null;
+      movePickerMoves = [];
+      movePickerSelected = [];
+    }
+
+    async function renderChampions() {
+      const list = document.getElementById('championList');
+      try {
+        const r = await fetch(`${API_BASE}/api/battle/elite`);
+        const j = await r.json();
+        if (!j.success) { list.innerHTML = '<p class="text-red-400 text-xs">天王数据加载失败</p>'; return; }
+        battleChampion = battleChampion || j.champions[0];
+        list.innerHTML = j.champions.map((c) => `
+          <div class="flex items-center gap-2 border border-slate-700 rounded p-1.5 cursor-pointer hover:bg-slate-800 ${battleChampion?.id === c.id ? 'bg-slate-800 border-amber-400' : ''}"
+               onclick="selectChampion('${c.id}')">
+            <div class="flex-1 min-w-0">
+              <div class="vt-font text-sm font-bold text-emerald-200">${esc(c.name)} <span class="text-[10px] text-slate-400">${esc(c.title)}</span></div>
+              <div class="vt-font text-[10px] text-slate-400 truncate">${c.team.map((t) => esc(t.name)).join(' · ')}</div>
+            </div>
+            <div class="flex -space-x-2">
+              ${c.team.slice(0, 4).map((t) => `<img src="${spriteSrc(t.sprite)}" class="w-8 h-8 object-contain sprite-pix" title="${esc(t.name)}">`).join('')}
+            </div>
+          </div>`).join('');
+      } catch (e) {
+        list.innerHTML = '<p class="text-red-400 text-xs">无法加载天王数据</p>';
+      }
+    }
+
+    function selectChampion(id) {
+      battleChampion = null;
+      // re-fetch to get the fresh champion object
+      fetch(`${API_BASE}/api/battle/elite`).then(r => r.json()).then(j => {
+        battleChampion = j.champions.find((c) => c.id === id) || j.champions[0];
+        renderChampions();
+      });
+    }
+
+    async function startBattle() {
+      if (!battleTeam.length) { alert('请先选择至少 1 只宝可梦组成阵容'); return; }
+
+      let body;
+      let enemyLabel;
+      if (battleMode === 'custom') {
+        if (!battleEnemyTeam.length) { alert('请先选择至少 1 只宝可梦组成敌方阵容'); return; }
+        const enemy_team = battleEnemyTeam.map((t) => ({ name: t.name, level: 100, ...(t.moves?.length ? { moves: t.moves } : {}) }));
+        body = { team: battleTeam.map((t) => ({ name: t.name, level: 100, ...(t.moves?.length ? { moves: t.moves } : {}) })), enemy_team, seed: Math.floor(Math.random() * 0xffffffff) };
+        enemyLabel = `自定义对手（${battleEnemyTeam.map((t) => t.name).join('、')}）`;
+      } else {
+        if (!battleChampion) { alert('请选择挑战对象'); return; }
+        body = { team: battleTeam.map((t) => ({ name: t.name, level: 100, ...(t.moves?.length ? { moves: t.moves } : {}) })), champion_id: battleChampion.id, seed: Math.floor(Math.random() * 0xffffffff) };
+        enemyLabel = `${battleChampion.name}（${battleChampion.title}）`;
+      }
+
+      const btn = document.getElementById('battleStartBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs mr-1"></i>创建对战中...';
+
+      try {
+        const r = await fetch(`${API_BASE}/api/battle/new`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const j = await r.json();
+        if (!j.success) { alert(j.error || '创建对战失败'); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-bolt text-xs mr-1"></i>开始挑战'; return; }
+
+        battleSession = j.session_id;
+        document.getElementById('battleSetup').classList.add('hidden');
+        document.getElementById('battleSetup').classList.remove('flex');
+        document.getElementById('battleField').classList.remove('hidden');
+        document.getElementById('battleField').classList.add('flex');
+        document.getElementById('battleChampionName').textContent = `VS ${enemyLabel}`;
+        document.getElementById('battleLog').innerHTML = '';
+        battleLog(`挑战开始！对手：${enemyLabel}`, 'amber');
+        renderBattleField(j.state);
+      } catch (e) {
+        alert('创建对战失败: ' + e.message);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bolt text-xs mr-1"></i>开始挑战';
+      }
+    }
+
+    function renderBattleField(state) {
+      const pa = state.player_active;
+      const ea = state.enemy_active;
+      document.getElementById('battleTurnNo').textContent = `回合 ${state.turn}`;
+      renderFighter('player', pa);
+      renderFighter('enemy', ea);
+      renderBattleMoves(pa);
+      if (state.over) endBattle(state.winner);
+    }
+
+    function renderFighter(side, f) {
+      if (!f) return;
+      const isPlayer = side === 'player';
+      document.getElementById(`${side}Sprite`).src = spriteSrc(f.sprite);
+      document.getElementById(`${side}Name`).textContent = `${f.name} Lv.${f.level}`;
+      const pct = Math.max(0, f.hp / f.maxHp * 100);
+      document.getElementById(`${side}HpText`).textContent = `${f.hp} / ${f.maxHp}`;
+      const bar = document.getElementById(`${side}HpBar`);
+      bar.style.width = pct + '%';
+      bar.className = 'battle-hp-fill' + (isPlayer ? (pct < 25 ? ' low' : '') : ' enemy');
+    }
+
+    function renderBattleMoves(f) {
+      const box = document.getElementById('battleMoves');
+      if (!f || !f.moves?.length) { box.innerHTML = ''; return; }
+      box.innerHTML = f.moves.map((m) => {
+        const eff = typeEffectLabel(m.type, null);
+        return `<button class="battle-move-btn" onclick="doBattleMove('${esc(m.name)}')">
+          <div class="flex justify-between">
+            <span class="font-bold">${esc(m.name)}</span>
+            <span class="text-[9px] text-slate-400">威力${m.power || '—'}</span>
+          </div>
+          <div class="text-[9px] text-slate-400">${esc(m.type_cn)} · ${m.category === 'physical' ? '物理' : m.category === 'special' ? '特殊' : '变化'}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function typeEffectLabel(typeCn, _target) {
+      return typeCn;
+    }
+
+    function battleLog(msg, color = 'slate') {
+      const log = document.getElementById('battleLog');
+      const colors = { red: 'text-red-300', green: 'text-emerald-300', amber: 'text-amber-300', slate: 'text-slate-300' };
+      const d = document.createElement('div');
+      d.className = colors[color] || colors.slate;
+      d.textContent = msg;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    async function doBattleMove(move) {
+      if (!battleSession) return;
+      setBattleMovesDisabled(true);
+      try {
+        const r = await fetch(`${API_BASE}/api/battle/turn`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: battleSession, move }),
+        });
+        const j = await r.json();
+        if (!j.success) { battleLog('回合执行失败: ' + (j.error || ''), 'red'); setBattleMovesDisabled(false); return; }
+        renderTurn(j);
+        renderBattleField(j.state);
+      } catch (e) {
+        battleLog('网络错误: ' + e.message, 'red');
+        setBattleMovesDisabled(false);
+      }
+    }
+
+    function renderTurn(j) {
+      for (const ev of j.turn.events) {
+        const sideLabel = ev.side === 'player' ? '你' : '对手';
+        const effTxt = ev.effLabel ? `【${ev.effLabel}】` : '';
+        const stabTxt = ev.stab ? '（本系加成）' : '';
+        battleLog(`${sideLabel}的${ev.attacker}使用了「${ev.move}」，造成 ${ev.damage} 点伤害${effTxt}${stabTxt}`, ev.side === 'player' ? 'green' : 'red');
+        if (ev.fainted) battleLog(`${ev.side === 'player' ? '你的' : '对手的'}${ev.attacker}倒下了！`, 'amber');
+      }
+      if (j.turn.playerSwitchedTo) battleLog(`你派出了「${j.turn.playerSwitchedTo}」！`, 'green');
+      if (j.turn.enemySwitchedTo) battleLog(`对手派出了「${j.turn.enemySwitchedTo}」！`, 'red');
+    }
+
+    function setBattleMovesDisabled(disabled) {
+      document.querySelectorAll('#battleMoves .battle-move-btn').forEach((b) => (b.disabled = disabled));
+    }
+
+    function endBattle(winner) {
+      setBattleMovesDisabled(true);
+      clearInterval(battleAutoTimer);
+      const isWin = winner === 'player';
+      battleLog('', '');
+      battleLog(isWin ? '🎉 恭喜你战胜了对手！' : '💀 你被击败了...', isWin ? 'green' : 'red');
+    }
+
+    function toggleAutoBattle() {
+      const btn = document.getElementById('battleAutoBtn');
+      if (battleAutoTimer) {
+        clearInterval(battleAutoTimer);
+        battleAutoTimer = null;
+        btn.innerHTML = '<i class="fa-solid fa-forward text-xs mr-1"></i>自动战斗';
+        return;
+      }
+      btn.innerHTML = '<i class="fa-solid fa-pause text-xs mr-1"></i>停止自动';
+      battleAutoTimer = setInterval(async () => {
+        if (!battleSession) { clearInterval(battleAutoTimer); return; }
+        try {
+          const r = await fetch(`${API_BASE}/api/battle/turn`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ session_id: battleSession, move: null }),
+          });
+          const j = await r.json();
+          if (!j.success) return;
+          renderTurn(j);
+          renderBattleField(j.state);
+          if (j.over) { clearInterval(battleAutoTimer); battleAutoTimer = null; document.getElementById('battleAutoBtn').innerHTML = '<i class="fa-solid fa-forward text-xs mr-1"></i>自动战斗'; }
+        } catch (e) {}
+      }, 900);
+    }
+
+    function quitBattle() {
+      clearInterval(battleAutoTimer);
+      battleAutoTimer = null;
+      battleSession = null;
+      document.getElementById('battleField').classList.add('hidden');
+      document.getElementById('battleField').classList.remove('flex');
+      document.getElementById('battleSetup').classList.remove('hidden');
+      document.getElementById('battleSetup').classList.add('flex');
+      document.getElementById('battleStartBtn').disabled = false;
+      document.getElementById('battleStartBtn').innerHTML = '<i class="fa-solid fa-bolt text-xs mr-1"></i>开始挑战';
+    }
+
+    document.getElementById('battleStartBtn').addEventListener('click', startBattle);
+    document.getElementById('battleAutoBtn').addEventListener('click', toggleAutoBattle);
+    document.getElementById('battleQuitBtn').addEventListener('click', quitBattle);
+
+    /* ────────────────────────── bootstrap ────────────────────────── */
+
+    function resetToInitialState() {
+      resetTopScreen();
+      document.getElementById('candidateArea').innerHTML = '';
+      resetPipeline();
+      if (MODE === 'compare') clearCompare();
+    }
+
+    sendBtn.addEventListener('click', handleUserSend);
+    userInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleUserSend(); });
+
+    // Report engine capability so the user knows which image tier is live.
+    fetch(`${API_BASE}/api/health`).then(r => r.json()).then(j => {
+      const el = document.getElementById('statusIndicator');
+      if (!j?.image) return;
+      const vision = j.image.vision_enabled;
+      el.textContent = vision ? 'LOCAL + VISION' : 'LOCAL ENGINE';
+      el.title = `图片识别：${vision ? '视觉模型 + 离线感知' : '离线感知匹配'}（指纹库 ${j.image.library} 条）`;
+      if (j.dataset) {
+        el.title += `\n图鉴：${j.dataset.total_pokemon} 只（镜像 ${j.dataset.mirror_records}）／别名 ${j.dataset.aliases_count} 条`;
+      }
+    }).catch(() => {
+      const el = document.getElementById('statusIndicator');
+      if (el) { el.textContent = 'OFFLINE'; el.title = '后端未连接，请运行 node server.js'; }
+      appendChatMessage('system',
+        '⚠️ 后端服务未连接。请在项目目录运行 <code>node server.js</code>，' +
+        '然后通过 <code>http://localhost:3456</code> 打开页面。', true);
+    });
+
+    // Detect whether a server-side key is pre-configured, then decide how the
+    // settings gear looks and whether to nudge the user to add their own key.
+    fetch(`${API_BASE}/api/llm/config`).then(r => r.json()).then(j => {
+      SERVER_HAS_KEY = !!j.hasServerKey;
+      updateKeyIndicator();
+      if (!getStoredLLM().apiKey && !SERVER_HAS_KEY) {
+        appendChatMessage('system',
+          '提示：当前未配置 DeepSeek API Key，AI 回答将使用本地表格降级。' +
+          '点击右上角齿轮「设置」，填入你自己的 Key 即可启用完整 AI 回答（Key 仅存本机）。' +
+          ' <button class="underline font-bold text-amber-900" onclick="openApiConfig()">去配置</button>', true);
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

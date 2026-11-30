@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口袋妖怪 绿宝石386 · 游戏内直达</title>
+<style>
+  :root{
+    --bg:#0d1117;--panel:#161b22;--panel2:#1c232c;--line:#2b3440;
+    --text:#e6edf3;--dim:#8b949e;--accent:#e0556a;--blue:#3b6ea5;--ok:#3fb950;--warn:#d29922;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--text);overflow:hidden;
+    font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+  #app{display:flex;height:100%}
+
+  /* 左：画面 */
+  #stageWrap{flex:1;display:flex;flex-direction:column;min-width:0}
+  #bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);
+    border-bottom:1px solid var(--line);flex-wrap:wrap}
+  #sceneTag{font-size:12px;color:var(--dim)}
+  #sceneTag b{color:var(--accent)}
+  .grow{flex:1}
+  .btn{background:#21262d;color:var(--text);border:1px solid var(--line);border-radius:6px;
+    padding:5px 9px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .btn:hover{background:#30363d}
+  .btn:active{transform:scale(.96)}
+  .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  #stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000}
+  #screen{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:block;background:#000}
+  #overlay{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:12px;background:rgba(6,9,13,.93);padding:20px;text-align:center}
+  #overlay.hide{display:none}
+  #bar2{width:min(320px,80%);height:5px;background:#21262d;border-radius:3px;overflow:hidden}
+  #bar2>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#f0883e);transition:.15s}
+  #omsg{font-size:13px}#odet{font-size:11px;color:#5b6572;max-width:420px;word-break:break-all}
+  .cta{background:var(--accent);border:none;color:#fff;font-size:15px;font-weight:600;
+    padding:11px 32px;border-radius:26px;cursor:pointer;font-family:inherit}
+  #toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,10px);z-index:30;
+    background:rgba(22,27,34,.96);border:1px solid var(--line);border-radius:8px;padding:8px 14px;
+    font-size:12.5px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 右侧面板 */
+  #side{width:330px;flex:0 0 330px;background:var(--panel);border-left:1px solid var(--line);
+    display:flex;flex-direction:column;overflow:hidden}
+  .sec{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .sec h3{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em;
+    text-transform:uppercase;margin-bottom:8px}
+  .row{display:flex;gap:6px;align-items:center;margin-bottom:7px}
+  select,input[type=text]{background:#21262d;color:var(--text);border:1px solid var(--line);
+    border-radius:6px;padding:5px 7px;font-size:12px;font-family:inherit;min-width:0}
+  select{flex:1}
+  .pill{font-size:11px;padding:2px 7px;border-radius:9px;background:#21262d;border:1px solid var(--line);color:var(--dim)}
+  .pill.rec{background:#3d1116;border-color:#7a2530;color:#ff8a9b}
+  #steps{flex:1;overflow:auto;padding:8px 12px;font:11px/1.6 ui-monospace,Consolas,monospace;color:#9aa4b0}
+  #steps .st{padding:2px 6px;border-radius:4px;margin-bottom:2px;white-space:pre}
+  #steps .st.cur{background:#1f6feb33;color:#cfe4ff}
+  #steps .st.done{color:#4b5563}
+  #steps b{color:#e0556a;font-weight:600}
+  .muted{font-size:11px;color:#5b6572;line-height:1.6}
+  .kbd{display:inline-block;background:#242b35;border:1px solid #38414e;border-radius:3px;
+    padding:0 4px;font-size:10px;color:#c9d1d9}
+  #pad{display:none;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line);
+    justify-content:space-between;align-items:center}
+  #pad.show{display:flex}
+  .dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:2px}
+  .k{background:#242b35;border:1px solid #38414e;border-radius:7px;display:flex;
+    align-items:center;justify-content:center;font-size:15px;color:#c9d1d9;touch-action:none}
+  .k:active{background:var(--blue)}
+  .k.blank{background:none;border:none}
+  .k.u{grid-area:1/2}.k.l{grid-area:2/1}.k.r{grid-area:2/3}.k.d{grid-area:3/2}
+  .round{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:#fff;touch-action:none}
+  .round.a{background:#8a1c3c}.round.b{background:#1c4a8a}
+  @media (max-width:860px){
+    #app{flex-direction:column}
+    #side{width:100%;flex:0 0 auto;max-height:42%;border-left:none;border-top:1px solid var(--line)}
+    #pad{display:flex}
+  }
+  @media (pointer:coarse){#pad{display:flex}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stageWrap">
+    <div id="bar">
+      <span id="sceneTag">场景：<b id="sceneName">自由游玩</b></span>
+      <span class="grow"></span>
+      <button class="btn" id="b-pause">暂停</button>
+      <button class="btn" id="b-ff">快进</button>
+      <button class="btn" id="b-vol">🔊</button>
+      <button class="btn" id="b-shot">截图</button>
+      <button class="btn" id="b-full">全屏</button>
+      <button class="btn" id="b-help">?</button>
+    </div>
+    <div id="stage">
+      <canvas id="screen" width="240" height="160"></canvas>
+      <div id="overlay">
+        <div style="font-size:15px;font-weight:600">口袋妖怪 绿宝石386 · 游戏内直达</div>
+        <div id="bar2"><i></i></div>
+        <div id="omsg">正在加载模拟器…</div>
+        <div id="odet"></div>
+        <button class="cta" id="ostart" style="display:none">点击开始</button>
+        <button class="btn" id="opick" style="display:none">选择本机 .gba 文件</button>
+      </div>
+      <div id="toast"></div>
+    </div>
+    <div id="pad">
+      <div class="dpad">
+        <div class="k u" data-btn="Up">▲</div><div class="k l" data-btn="Left">◀</div>
+        <div class="k r" data-btn="Right">▶</div><div class="k d" data-btn="Down">▼</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-direction:column">
+        <div class="k" data-btn="Select" style="width:54px;height:22px;font-size:10px">SEL</div>
+        <div class="k" data-btn="Start" style="width:54px;height:22px;font-size:10px">START</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div class="round b" data-btn="B">B</div>
+        <div class="round a" data-btn="A">A</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="side">
+    <div class="sec" style="border-bottom:none">
+      <div class="muted">
+        <span class="kbd">方向键</span> 移动 · <span class="kbd">Z</span> A · <span class="kbd">X</span> B ·
+        <span class="kbd">Q</span> L · <span class="kbd">E</span> R ·
+        <span class="kbd">Shift</span> SELECT · <span class="kbd">Enter</span> START<br><br>
+        <span class="kbd">空格</span> 快进开关 · <span class="kbd">P</span> 暂停<br><br>
+        首次打开已自动载入项目内置存档（rom.sa1）。
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file-rom" accept=".gba,.bin" hidden>
+
+<script type="module">
+import mGBA from './mgba.js';
+
+const $ = (id) => document.getElementById(id);
+const canvas = $('screen');
+const qs = new URLSearchParams(location.search);
+
+let M = null, paused = false, ff = false;
+
+/* 轻量按键 shim：直接调 mGBA 核心的 buttonPress/buttonUnpress */
+const auto = {
+  press: (b) => { try{ M?.buttonPress(b); }catch{} },
+  release: (b) => { try{ M?.buttonUnpress(b); }catch{} },
+};
+
+/* ---------- 界面小工具 ---------- */
+let toastTimer;
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1900); }
+function progress(p,msg,det){ $('bar2').firstElementChild.style.width=(p*100)+'%';
+  if(msg!==undefined)$('omsg').textContent=msg; if(det!==undefined)$('odet').textContent=det; }
+function fatal(msg,err){ $('omsg').style.color='#e0556a'; $('omsg').textContent=msg;
+  $('odet').textContent=err?String(err.message||err):''; $('opick').style.display='inline-block';
+  $('ostart').style.display='none'; console.error(msg,err); }
+
+/* ---------- 启动 ---------- */
+async function boot(){
+  try{
+    if(location.protocol==='file:') throw new Error('请通过 http:// 打开（npm start 后访问 /game/）');
+    if(!self.crossOriginIsolated) throw new Error('缺少 COOP/COEP 响应头，非隔离环境无法启用 SharedArrayBuffer');
+
+    progress(.05,'初始化核心…');
+    M = await mGBA({ canvas });
+    progress(.15,'挂载文件系统…');
+    await M.FSInit();
+
+    let rom = null;
+    try{
+      progress(.2,'读取 ROM…');
+      const res = await fetch('./rom.gba');
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const total = Number(res.headers.get('content-length')||0);
+      const reader = res.body.getReader(); const chunks=[]; let got=0;
+      for(;;){ const {done,value}=await reader.read(); if(done)break;
+        chunks.push(value); got+=value.length;
+        progress(.2+(total?got/total:0)*.55,'读取 ROM…',`${(got/1048576).toFixed(1)} MB`); }
+      rom = new Uint8Array(got); let off=0;
+      for(const c of chunks){ rom.set(c,off); off+=c.length; }
+    }catch(e){
+      console.warn('ROM 不可用：',e.message);
+      fatal('未找到 rom.gba', new Error('把游戏 ROM 放到 public/game/rom.gba，或点下面的按钮手动选择'));
+      return;
+    }
+
+    const paths = M.filePaths();
+    const romPath = paths.gamePath + '/emerald-386.gba';
+    const savePath = paths.savePath + '/emerald-386.sav';
+    progress(.8,'写入虚拟文件系统…');
+    try{ if(M.FS.analyzePath(romPath).exists) M.FS.unlink(romPath); }catch{}
+    M.FS.writeFile(romPath, rom);
+
+    // 预置初始存档：浏览器里还没有电池存档时，fetch 项目内置的 rom.sa1（mGBA 电池存档，用户真实进度）
+    // 「重置为初始存档」按钮也会调用同一逻辑。
+    window.__presetSave = async function(force){
+      const p = savePath;
+      if(!force && M.FS.analyzePath(p).exists) return false;   // 已有进度，不动
+      try{
+        const res = await fetch('./rom.sa1', { cache: 'no-cache' });
+        if(!res.ok) return false;
+        const buf = new Uint8Array(await res.arrayBuffer());
+        if(buf.length < 0x8000) return false;   // 太小不是有效存档
+        M.FS.writeFile(p, buf);
+        return true;
+      }catch(e){ console.warn('预置存档加载失败:', e); return false; }
+    };
+    const presetLoaded = await window.__presetSave(false);
+    if(presetLoaded) progress(.85,'已载入预置存档');
+
+    M.setCoreSettings({
+      videoSync:false, audioSync:true, frameSkip:0, rewindEnable:false,
+      autoSaveStateEnable:true, autoSaveStateTimerIntervalSeconds:30,
+      restoreAutoSaveStateOnLoad:false, allowOpposingDirections:false,
+    });
+    progress(.9,'启动游戏…');
+    if(!M.loadGame(romPath, savePath)) throw new Error('ROM 加载失败');
+
+    bindInput();
+    progress(1,'就绪', `${M.version.projectName} ${M.version.projectVersion}`);
+    $('omsg').textContent='就绪';
+    $('ostart').style.display='inline-block';
+    window.__gba = { M };   // 便于调试
+  }catch(e){ fatal('启动失败', e); }
+}
+
+/* ---------- 输入 ---------- */
+const BTN={ArrowUp:'Up',ArrowDown:'Down',ArrowLeft:'Left',ArrowRight:'Right',
+  z:'A',Z:'A',Enter:'A',x:'B',X:'B',Backspace:'B',q:'L',Q:'L',e:'R',R:'R',
+  Shift:'Select',Tab:'Select'};
+const held=new Set();
+
+function bindInput(){
+  window.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Tab'].includes(e.key)) e.preventDefault();
+    if(e.key===' '){ if(!e.repeat) toggleFF(); return; }   // 空格 = 快进开关
+    if(e.key==='p'||e.key==='P'){ if(!e.repeat) togglePause(); return; }
+    const n=BTN[e.key];
+    if(n && !held.has(n)){ held.add(n); auto.press(n); }
+  });
+  window.addEventListener('keyup',e=>{
+    const n=BTN[e.key];
+    if(n && held.has(n)){ held.delete(n); auto.release(n); }
+  });
+  window.addEventListener('blur',()=>{ [...held].forEach(n=>auto.release(n)); held.clear(); });
+
+  document.querySelectorAll('[data-btn]').forEach(el=>{
+    const n=el.dataset.btn;
+    const d=e=>{e.preventDefault(); el.style.background='#3b6ea5'; auto.press(n);};
+    const u=e=>{e.preventDefault(); el.style.background=''; auto.release(n);};
+    el.addEventListener('touchstart',d,{passive:false});
+    el.addEventListener('touchend',u,{passive:false});
+    el.addEventListener('mousedown',d);
+    el.addEventListener('mouseup',u);
+    el.addEventListener('mouseleave',u);
+  });
+}
+
+function togglePause(){ if(!M)return; paused=!paused;
+  paused?M.pauseGame():M.resumeGame();
+  $('b-pause').classList.toggle('on',paused); $('b-pause').textContent=paused?'继续':'暂停'; }
+function setFF(on){ if(!M||ff===on)return; ff=on; M.setFastForwardMultiplier(on?4:1);
+  $('b-ff').classList.toggle('on',on); }
+function toggleFF(){
+  if(!M) return;
+  // 以核心实际倍率为准：自动化脚本的 ff 指令改过倍率后，开关也能正确翻转
+  let cur=false; try{ cur=(M.getFastForwardMultiplier?.()??1)>1; }catch{}
+  setFF(!cur);
+  toast(ff?'快进开 ×4':'快进关');
+}
+
+$('b-pause').onclick=togglePause;
+/* 快进 = 开关：点一下持续快进，再点恢复原速（替代旧的长按逻辑） */
+$('b-ff').onclick=()=>{ if(M) toggleFF(); };
+let volIdx=0; const VOLS=[1,.6,.25,0];
+$('b-vol').onclick=()=>{ if(!M)return; volIdx=(volIdx+1)%4; const v=VOLS[volIdx];
+  M.setVolume(v); $('b-vol').textContent=v===0?'🔇':v<.5?'🔉':'🔊'; toast('音量 '+Math.round(v*100)+'%'); };
+
+$('b-shot').onclick=()=>{
+  if(!M)return;
+  try{
+    M.screenshot('shot.png');
+    const p=M.filePaths().screenshotsPath+'/shot.png';
+    const bytes=M.FS.analyzePath(p).exists?M.FS.readFile(p):null;
+    if(!bytes){toast('截图失败');return;}
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+    a.download='emerald-386-'+Date.now()+'.png'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    toast('截图已下载');
+  }catch(e){toast('截图失败：'+e.message);}
+};
+
+$('b-full').onclick=()=>{
+  const el=$('stage');
+  if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.();
+};
+
+$('b-help').onclick=()=>alert(
+`【操作】方向键移动，Z=A，X=B，Q=L，E=R，Shift=SELECT，Enter=START，空格=快进开关，P=暂停
+【快进】点按钮或按空格切换：开→持续 ×4 快进，再点/再按恢复原速
+【存档】首次打开自动载入项目内置存档（rom.sa1），进度自动保存在浏览器中。`);
+
+
+/* ---------- 启动入口 ---------- */
+$('ostart').onclick = () => {
+  try{ M?.resumeGame?.(); }catch{}
+  $('overlay').classList.add('hide');
+};
+
+/* 兜底：本地没有 rom.gba 时允许手动选择 .gba 文件 */
+$('opick').onclick = () => $('file-rom').click();
+$('file-rom').onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value='';
+  if(!f || !M) return;
+  try{
+    const rom = new Uint8Array(await f.arrayBuffer());
+    const paths = M.filePaths();
+    const romPath = paths.gamePath + '/emerald-386.gba';
+    try{ if(M.FS.analyzePath(romPath).exists) M.FS.unlink(romPath); }catch{}
+    M.FS.writeFile(romPath, rom);
+    await window.__presetSave?.(false);
+    if(M.loadGame(romPath, paths.savePath + '/emerald-386.sav')){
+      $('overlay').classList.add('hide');
+    }else{
+      fatal('ROM 加载失败', new Error('所选文件无法作为 GBA ROM 加载'));
+    }
+  }catch(err){ fatal('加载失败', err); }
+};
+
+boot();
+</script>
+</body>
+</html>
